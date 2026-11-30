@@ -93,14 +93,14 @@ S.append(f'''<section class="slide" data-sec="Ⅱ · 기본 운영" data-title="
 # 4 Activity
 S.append(f'''<section class="slide" data-sec="1 · SM-ART" data-title="활동 경험">
   <h2><span class="tag ex">Activity</span>실험실 밖까지 이어진 탐구</h2>
-  {photos([('act_research','과학과제연구 프로젝트'),('act_fair','제72회 전라남도과학전람회'),('act_camp','창의과학캠프 (7. 11.)'),('act_jnu','전남대-동아리 연계 특강·실습')], h=196, cols=4)}
+  {photos([('act_research','과학과제연구 프로젝트'),('act_fair','제72회 전라남도과학전람회'),('act_camp','창의과학캠프'),('act_jnu','전남대-동아리 연계 특강·실습')], h=196, cols=4)}
   <div class="sp1-nums" style="margin-top:12px">
-    <div><b>148</b><span>동아리 탐구활동 참여(교사주도 42 · 학생주도 106)</span></div>
     <div><b>59</b><span>과학과제연구 프로젝트·발표회</span></div>
+    <div><b>3</b><span>제72회 전라남도과학전람회 출품 (5. 29.)</span></div>
+    <div><b>29</b><span>창의과학캠프 참가 (7. 11.)</span></div>
     <div><b>7회</b><span>전남대-동아리 연계 특강·실습</span></div>
-    <div><b>351</b><span>1·2학년 심화주제탐구활동</span></div>
   </div>
-  <p class="f21" style="margin-top:8px"><b>수상</b> 전라남도학생과학발명품경진대회 발명인재상 · 전라남도청소년과학탐구대회(융합과학) 장려상</p>
+  <p class="f21" style="margin-top:8px">동아리 탐구활동 <b>148명</b>(교사주도 42 · 학생주도 106) · 1·2학년 심화주제탐구 <b>351명</b><br><b>수상</b> 전라남도학생과학발명품경진대회 발명인재상 · 제72회 전라남도과학전람회 장려상</p>
   {src('Ⅱ-2-나 SM-Activity, 2026년 비교과 활동 성과 · 단위: 명')}
 </section>''')
 
@@ -110,8 +110,8 @@ S.append(f'''<section class="slide" data-sec="1 · SM-ART" data-title="함께 �
   {photos([('tog_festival','전남과학축전 부스 운영 도우미'),('tog_middle','여수아리울중학교 「과학의 달」 체험부스'),('tog_campaign','기후위기·탄소중립 인식 확대 캠페인')], h=250)}
   <div class="sp1-nums c3" style="margin-top:12px">
     <div><b>44</b><span>전남과학축전 부스 운영 도우미 (5. 9.~10.)</span></div>
-    <div><b>28</b><span>등교길 친환경 손수건 나눔 캠페인 (6. 1.)</span></div>
     <div><b>2</b><span>여수아리울중학교 과학의 달 체험부스 운영 (5. 19.)</span></div>
+    <div><b>28</b><span>등굣길 친환경 손수건 나눔 캠페인 (6. 1.)</span></div>
   </div>
   {src('Ⅱ-2-나 SM-Together · 단위: 명')}
 </section>''')
