@@ -46,6 +46,23 @@ S.append('''<section class="slide" data-sec="목차" data-title="목차">
   </div>
 </section>''')
 
+# 3 과학중점과정 신청 현황
+S.append(f'''<section class="slide" data-sec="0 · 신청 현황" data-title="과학중점과정 신청 현황">
+  <h2><span class="tag alt">신청 현황</span>신입생 10명 중 4명이 과학중점과정을 선택</h2>
+  <div class="row" style="align-items:center">
+    <div class="col" style="flex:0 0 640px">{bars([('2023',31.86),('2024',43.78),('2025',37.79),('2026',38.17)], w=640, h=330, unit='%', hl=3, label='연도별 과학중점과정 지원 비율', maxv=55)}</div>
+    <div class="col">
+      <table class="tight"><tr><th>연도</th><th>지원자</th><th>1학년</th><th>비율</th></tr>
+        <tr><td>2023</td><td>65</td><td>204</td><td>31.86%</td></tr>
+        <tr><td>2024</td><td>81</td><td>185</td><td>43.78%</td></tr>
+        <tr><td>2025</td><td>65</td><td>172</td><td>37.79%</td></tr>
+        <tr style="background:#EAF6EF"><td><b>2026</b></td><td><b>71</b></td><td><b>186</b></td><td><b>38.17%</b></td></tr></table>
+      <div class="note" style="margin-top:12px">전체 학생의 <b>70% 이상</b>이 이공계열 과목 이수를 희망, 상위 10% 이내 학생은 과학중점 교육과정 이수를 희망</div>
+    </div>
+  </div>
+  {src('Ⅱ-1-다 과학중점과정 학생 선정 결과 · 단위: 명')}
+</section>''')
+
 # 8 SM-ART 구조
 S.append(f'''<section class="slide" data-sec="Ⅱ · 기본 운영" data-title="SM-ART 비교과 프로그램">
   <h2><span class="no">1</span>SM-ART — 과학·수학·창작을 경험하고, 나누고, 진로로</h2>
@@ -70,7 +87,7 @@ S.append(f'''<section class="slide" data-sec="Ⅱ · 기본 운영" data-title="
       <div class="note" style="margin-top:14px">활동 뒤 느낀 점·어려움과 극복 방법을 기록 → 학기말 탐구 보고서 피드백으로 <b>과학 진로 지향도</b> 향상</div>
     </div>
   </div>
-  {src('Ⅱ-2-나 비교과활동 편성 및 운영 · 도식은 다시 그림 · 과학중점과정 지원율 38.17%(2026, 71명)')}
+  {src('Ⅱ-2-나 비교과활동 편성 및 운영 · 도식은 다시 그림')}
 </section>''')
 
 # 4 Activity
