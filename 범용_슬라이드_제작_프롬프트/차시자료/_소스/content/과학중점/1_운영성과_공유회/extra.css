@@ -86,3 +86,5 @@
 .sp1-qa{background:#fff !important}
 .sp1-qawrap{position:absolute;left:96px;right:96px;top:220px;text-align:center}
 .sp1-qabig{font-size:120px;font-weight:800;letter-spacing:-.03em;color:var(--ink);line-height:1.1;margin-bottom:24px}
+.sp1-nums.c3{grid-template-columns:repeat(3,1fr)}
+.sp1-acro.sm > div{font-size:24px;padding:8px 12px} .sp1-acro.sm > div > b{font-size:36px} .sp1-acro.sm .d{font-size:18px}
