@@ -340,17 +340,47 @@ S.append(f'''<section class="slide" data-sec="Ⅳ · 특색 사업" data-title="
   {src('Ⅳ-3 사업 결과 및 시사점')}
 </section>''')
 
-# 20 만족도 조사 (진행 중)
-qs = [('1-가', '해양환경·기후변화 특성화 프로그램이 지역 특색을 반영한 교육과정으로 가치가 있다'),
-      ('1-나', '지역 연계 탐구 활동이 기후위기 이해와 환경보전 실천 태도에 도움이 되었다'),
-      ('1-다', '프로그램 참여로 해양환경·기후변화 분야 진로에 관심을 갖게 되었다')]
-qq = ''.join(f'<div class="q"><span class="code">{a}</span><p>{b}</p><div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>' for a, b in qs)
+# 20 만족도 조사 결과 — 원형 도표 3개 + 오른쪽 범례 (응답 66명, 비율은 보고서 표기값)
+import math
+CATS = [('매우 긍정', RD, '#fff'), ('약간 긍정', '#5FB0C4', INK), ('보통', '#CFD8E1', INK), ('약간 부정', '#F2A7B1', INK), ('매우 부정', PLUS, '#fff')]
+SURV = [('1-가', '지역 특색을 반영한 교육과정으로서 가치가 있다', [(52, 79), (9, 14), (3, 5), (0, 0), (2, 3)]),
+        ('1-나', '기후위기 이해와 환경보전 실천 태도에 도움이 되었다', [(50, 76), (10, 15), (3, 5), (0, 0), (3, 5)]),
+        ('1-다', '해양환경·기후변화 분야 진로를 탐색하거나 관심을 갖게 되었다', [(51, 77), (8, 12), (5, 8), (0, 0), (2, 3)])]
+def pie(data, k):
+    cx, cy, r = 96, 140, 84
+    tot = sum(n for n, _ in data)
+    small = sum(n for n, _ in data[2:]) / tot
+    a0 = -360 * (1 - small / 2)          # 작은 조각(보통·부정)이 오른쪽(3시)에 모이도록 시작각을 정함
+    g, a = [], a0
+    mids = []
+    for (n, pc), (nm, col, tc) in zip(data, CATS):
+        sw = 360 * n / tot
+        if n:
+            x1, y1 = cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))
+            x2, y2 = cx + r * math.cos(math.radians(a + sw)), cy + r * math.sin(math.radians(a + sw))
+            g.append(f'<path d="M{cx} {cy} L{x1:.1f} {y1:.1f} A{r} {r} 0 {1 if sw > 180 else 0} 1 {x2:.1f} {y2:.1f} Z" fill="{col}" stroke="#fff" stroke-width="2"/>')
+        mids.append((a + sw / 2, n, pc, col, tc))
+        a += sw
+    out = [f'<g data-anim="scale" data-from="0.2,0.2" data-o="{cx},{cy}" data-dur="0.8" data-delay="{k*0.15:.2f}" data-ease="out">' + ''.join(g) + '</g>']
+    # 큰 조각: 안쪽 라벨
+    for m, n, pc, col, tc in mids[:2]:
+        rr = r * (0.55 if n / tot > 0.5 else 0.68)
+        x, y = cx + rr * math.cos(math.radians(m)), cy + rr * math.sin(math.radians(m))
+        out.append(tx(x, y - 4, f'{n}명', 22 if n / tot > 0.5 else 18, 'middle', '800', tc) + tx(x, y + 18, f'({pc}%)', 18, 'middle', '700', tc))
+    # 작은 조각: 오른쪽에 세로로 쌓은 라벨 + 지시선
+    ys = [cy - 32, cy, cy + 32]
+    for (m, n, pc, col, tc), ly in zip(mids[2:], ys):
+        ex, ey = cx + r * math.cos(math.radians(m)), cy + r * math.sin(math.radians(m))
+        out.append(f'<polyline points="{ex:.1f},{ey:.1f} {cx+r+14},{ly} {cx+r+22},{ly}" fill="none" stroke="{MUTED}" stroke-width="1.5"/>')
+        out.append(f'<circle cx="{cx+r+29}" cy="{ly}" r="6" fill="{col}"/>' + tx(cx + r + 39, ly + 7, f'{n}명 ({pc}%)', 18, 'start', '700'))
+    return f'<svg class="fig" viewBox="0 0 300 280" style="width:300px" aria-label="문항 {k+1} 응답 원형 도표">' + ''.join(out) + '</svg>'
+panels = ''.join(f'<div class="pp"><p class="qq"><span class="code">{a}</span>{b}</p>{pie(d, k)}</div>' for k, (a, b, d) in enumerate(SURV))
+legend = ''.join(f'<li><i style="background:{c}"></i>{n}</li>' for n, c, _ in CATS)
 S.append(f'''<section class="slide" data-sec="Ⅳ · 특색 사업" data-title="만족도 조사">
-  <h2><span class="tag alt">진행 중</span>학생 만족도 조사 — 결과는 집계 후 반영</h2>
-  <div class="sp1-survey">{qq}</div>
-  <div class="sp1-legend" style="margin-top:6px"><span><i style="background:{RD}"></i>매우 긍정</span><span><i style="background:#5FB0C4"></i>약간 긍정</span><span><i style="background:#CFD8E1"></i>보통</span><span><i style="background:#F2A7B1"></i>약간 부정</span><span><i style="background:{PLUS}"></i>매우 부정</span></div>
-  <div class="note puzzle" style="margin-top:12px">대상: 특색 프로그램에 참여한 1·2학년 학생 · <b>조사 진행 중</b> — 응답 수와 비율은 집계 후 이 장에 넣습니다.</div>
-  {src('Ⅳ-3-라 성과 및 만족도 조사')}
+  <h2><span class="no">13</span>참여 학생 66명 중 59~61명이 '긍정'</h2>
+  <div class="sp1-pies">{panels}<ul class="lg"><li class="t">응답</li>{legend}<li class="t" style="margin-top:14px">응답자</li><li>각 66명</li></ul></div>
+  <div class="note" style="margin-top:6px">매우 긍정만 76~79% — 지역 해양·생태 인프라를 활용한 <b>체험·실천 중심</b> 환경교육이 흥미와 참여를 높였다고 분석</div>
+  {src('Ⅳ-3-라 성과 및 만족도 조사(특색 프로그램 참여 1·2학년) · 비율은 보고서 표기값(반올림)')}
 </section>''')
 
 # 21 성과와 다음 과제
@@ -361,7 +391,7 @@ S.append(f'''<section class="slide" data-sec="마무리" data-title="성과와 �
       <li>최근 3년 지원율 <b>38~44%</b>(2026: 71명)</li>
       <li>SM-ART 비교과로 활동 경험·나눔·진로를 하나의 흐름으로</li>
       <li>과제연구 <b>22팀</b>, 지역 주제(전지·부식·해양) 탐구</li>
-      <li>학교-대학-지역 연계 해양 환경 교육 운영</li></ul></div>
+      <li>학교-대학-지역 연계 해양 환경 교육 — 참여 학생 <b>66명 중 59~61명 긍정</b></li></ul></div>
     <div class="col pane minus"><h3 style="color:var(--minus)">다음 과제</h3><ul class="f21">
       <li>해양 쓰레기 성상 분석 데이터를 <b>축적</b>하고 교과 연계 탐구로 발전</li>
       <li>과학과제 연구의 공동교육과정 운영 안착</li>
