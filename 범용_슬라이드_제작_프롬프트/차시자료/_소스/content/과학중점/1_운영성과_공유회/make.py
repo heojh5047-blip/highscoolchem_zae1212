@@ -267,7 +267,7 @@ S.append(f'''<section class="slide" data-sec="Ⅱ · 기본 운영" data-title="
     <div class="col" style="flex:0 0 680px"><svg class="fig" viewBox="0 0 680 290" style="width:680px" aria-label="항목별 예산과 지출 비교 막대그래프">{''.join(bg)}</svg></div>
     <div class="col">
       <div class="sp1-stats c1">
-        <div class="st"><b>103,505<small>천원</small></b><span>체험활동비 10,000 · 대응투자 52,000 · 실험보조원 인건비 41,505</span></div>
+        <div class="st"><b>103,505<small>천원</small></b><span>교육청 지원 62,000(체험활동비 10,000 + 대응투자 52,000) + 과학실험보조원 인건비 41,505</span></div>
         <div class="st"><b>93,348<small>천원</small></b><span>지출(집행률 90.19%)</span></div>
       </div>
       <div class="note" style="margin-top:10px">잔액은 12~2월 MBL 지능형 과학실험교실, 동아리 연계 특강, 필요 물품 구입에 사용 예정</div>
