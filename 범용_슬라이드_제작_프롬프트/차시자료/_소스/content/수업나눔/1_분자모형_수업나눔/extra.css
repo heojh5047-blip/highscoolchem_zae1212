@@ -1,16 +1,6 @@
 /* 수업나눔페스타 (접두어 fs-) */
 .fs-muted{color:var(--muted)} .fs-src{margin-top:10px;color:var(--muted)} .fs-ok{color:var(--field)} .fs-no{color:var(--plus)}
 .fs-pill{display:inline-block;padding:6px 16px;border-radius:999px;font-size:19px;font-weight:700;background:#fff;color:var(--minus);border:1.5px solid #C5D8F2}
-/* 표지 — 리플릿 느낌 */
-.fs-cover{background:linear-gradient(135deg,#EAF3FC 0%,#D6E8F8 100%) !important}
-.fs-cover .wrap{position:absolute;left:84px;top:96px;width:680px}
-.fs-cover h1{font-size:62px;line-height:1.18;letter-spacing:-.02em;margin:22px 0 14px}
-.fs-cover h1 .acc{color:#E8612C}
-.fs-cover .sub{font-size:23px;color:var(--muted)}
-.fs-cover .who{position:absolute;top:470px;font-size:21px;font-weight:700}
-.fs-cover .fig{position:absolute;right:50px;top:110px}
-.fs-info{display:flex;flex-direction:column;gap:8px;margin-top:26px}
-.fs-info > span{font-size:21px} .fs-info b{display:inline-block;width:64px;color:var(--minus)}
 /* 접속 */
 .fs-wifi h3{margin-bottom:10px}
 .slide td.fs-big{font-size:34px;font-weight:800;color:var(--minus);letter-spacing:.04em}
@@ -60,3 +50,31 @@
 .fs-end .wrap{position:absolute;left:96px;right:96px;top:210px;text-align:center}
 .fs-end .big{font-size:110px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:20px}
 .fs-end .thanks{font-size:20px;color:var(--muted);margin-top:60px}
+
+/* ── 시안 C(질문형) 전체 적용: 흰 바탕 · 파란색 하나 ── */
+.slide{background:#fff !important}
+.slide h2 .tag,.slide h2 .tag.alt,.slide h2 .tag.q,.slide h2 .tag.ex,.slide h2 .tag.ink{background:#1F6FD1}
+.slide h2 .no{background:#1F6FD1}
+.slide > h2{padding-bottom:12px;border-bottom:3px solid #1F6FD1}
+/* 표지 */
+.fs-cover .bg{position:absolute;inset:0}
+.fs-cover .wrap{position:absolute;left:96px;top:70px;width:720px}
+.fs-cover .q{font-size:70px;font-weight:800;line-height:1.15;letter-spacing:-.03em;color:#16233D} .fs-cover .q b{color:#1F6FD1}
+.fs-cover .line{width:90px;height:6px;background:#1F6FD1;border-radius:3px;margin:24px 0 16px}
+.fs-cover h1{font-size:34px;line-height:1.3;color:#16233D;margin:0} .fs-cover .sub{font-size:20px;color:var(--muted);margin-top:6px}
+.fs-cover .facts{position:absolute;left:96px;right:96px;top:500px;display:grid;grid-template-columns:1fr 0.7fr 1fr 1.5fr;gap:0;border-top:1.5px solid #E3E7EE}
+.fs-cover .facts > div{padding:12px 16px 0 0}
+.fs-cover .facts .k{font-size:17px;font-weight:700;color:#1F6FD1;letter-spacing:.02em}
+.fs-cover .facts .v{font-size:20px;font-weight:700;line-height:1.4;color:#16233D}
+.fs-cover .foot{position:absolute;left:96px;right:96px;bottom:40px;font-size:19px;font-weight:700;color:var(--muted);text-align:right}
+/* 강조색 통일 */
+.fs-steps .it.hl{border-color:#1F6FD1;background:#EEF4FC} .fs-steps .it p.q{color:#1F6FD1}
+.fs-flow > div{--c:#1F6FD1 !important}
+.fs-time > div.hl{border-top-color:#1F6FD1;background:#EEF4FC} .fs-time > div.hl > b{color:#1F6FD1}
+.fs-quote{border-left-color:#1F6FD1} .fs-quote.t{border-left-color:#16233D} .fs-quote .by{color:#1F6FD1}
+.fs-lesson .tg{background:#1F6FD1 !important}
+/* 마무리 */
+.fs-end .wrap{position:absolute;left:96px;right:96px;top:200px;text-align:center}
+.fs-end .big{font-size:110px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:20px;color:#16233D}
+.fs-end .thanks{font-size:20px;color:var(--muted);margin-top:50px}
+.fs-end .org{font-size:20px;font-weight:700;margin-top:10px;color:#1F6FD1}

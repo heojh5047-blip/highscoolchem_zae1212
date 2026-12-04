@@ -32,29 +32,24 @@ def mol(cx, cy, center, outer, bonds, lps, ccol, ocol, label, ang, key):
     return ''.join(g)
 S = []
 
-# 1 표지
-S.append(f'''<section class="slide cover fs-cover" data-sec="표지" data-title="표지">
-  <div class="wrap">
-    <span class="fs-pill">2026. 제1회 <span data-audit="skip">K-교육특별시</span> 중등 수업나눔페스타</span>
-    <h1>3D 모델링 프로그램을 통한<br><span class="acc">분자 모형 만들기</span></h1>
-    <p class="sub">직접 만든 웹앱으로 '왜 그런 구조인가'를 설명하는 화학 수업</p>
-    <div class="fs-info"><span><b>일시</b>2026. 12. 5.(토) 10:00 · 11:00 (각 60분)</span><span><b>장소</b>순천고 C동 독행관 2층 1-6 교실</span></div>
-    <p class="who">여수고등학교 화학 · 화학을사랑하는사람들의모임</p>
-  </div>
-  <svg class="fig" viewBox="0 0 520 520" width="480" height="480" aria-hidden="true" data-audit="skip">
-    <rect x="60" y="150" width="400" height="250" rx="22" fill="#16233D"/><rect x="80" y="172" width="360" height="206" rx="10" fill="#1E2F52"/>
-    <rect x="20" y="400" width="480" height="22" rx="11" fill="#CFD8E1"/>
-    <g data-anim="spin" data-o="260,275" data-speed="0.12">
-      <circle cx="260" cy="275" r="96" fill="none" stroke="#FFFFFF" stroke-opacity=".18" stroke-width="2" stroke-dasharray="6 6"/>
-    </g>
-    <g data-anim="rot" data-from="-20" data-o="260,275" data-dur="1.6" data-rep="damp">
-      <line x1="260" y1="275" x2="260" y2="195" stroke="#8C99A6" stroke-width="9"/><line x1="260" y1="275" x2="190" y2="315" stroke="#8C99A6" stroke-width="9"/>
-      <line x1="260" y1="275" x2="330" y2="315" stroke="#8C99A6" stroke-width="9"/><line x1="260" y1="275" x2="285" y2="335" stroke="#8C99A6" stroke-width="7"/>
-      <circle cx="260" cy="195" r="20" fill="#fff"/><circle cx="190" cy="315" r="20" fill="#fff"/><circle cx="330" cy="315" r="20" fill="#fff"/><circle cx="285" cy="335" r="15" fill="#D7DCE4"/>
-      <circle cx="260" cy="275" r="32" fill="#E8612C"/><circle cx="250" cy="265" r="9" fill="#fff" opacity=".5"/>
-    </g>
-    <g fill="none" stroke="#1F6FD1" stroke-width="3"><path d="M90 70 l26 -15 l26 15 v30 l-26 15 l-26 -15 z"/><path d="M400 60 l20 -12 l20 12 v24 l-20 12 l-20 -12 z"/></g>
+# 1 표지 — 시안 C(질문형)
+S.append('''<section class="slide cover fs-cover" data-sec="표지" data-title="표지">
+  <svg class="bg" viewBox="0 0 1280 720" width="1280" height="720" aria-hidden="true" data-audit="skip">
+    <g data-anim="rot" data-from="20" data-o="1030,300" data-dur="2" data-rep="damp"><line x1="1030" y1="300" x2="1030.0" y2="100.5" stroke="#CBD5E1" stroke-width="21.0" stroke-linecap="round"/><line x1="1030" y1="300" x2="840.5" y2="389.8" stroke="#CBD5E1" stroke-width="21.0" stroke-linecap="round"/><line x1="1030" y1="300" x2="1219.5" y2="389.8" stroke="#CBD5E1" stroke-width="21.0" stroke-linecap="round"/><line x1="1030" y1="300" x2="1085.9" y2="443.6" stroke="#CBD5E1" stroke-width="21.0" stroke-linecap="round"/><circle cx="1030.0" cy="100.5" r="42.0" fill="#fff" stroke="#16233D" stroke-opacity=".25" stroke-width="2"/><circle cx="840.5" cy="389.8" r="42.0" fill="#fff" stroke="#16233D" stroke-opacity=".25" stroke-width="2"/><circle cx="1219.5" cy="389.8" r="42.0" fill="#fff" stroke="#16233D" stroke-opacity=".25" stroke-width="2"/><circle cx="1085.9" cy="443.6" r="33.6" fill="#fff" stroke="#16233D" stroke-opacity=".25" stroke-width="2"/><circle cx="1030" cy="300" r="71.4" fill="#1F6FD1"/><circle cx="1009.0" cy="276.9" r="18.9" fill="#fff" opacity=".45"/></g>
   </svg>
+  <div class="wrap">
+    <p class="q">분자는 <b>왜</b><br>이러한 구조를<br>이루는가?</p>
+    <div class="line"></div>
+    <h1>3D 모델링 프로그램을 통한 분자 모형 만들기</h1>
+    <p class="sub">2026. 제1회 <span data-audit="skip">K-교육특별시</span> 중등 수업나눔페스타</p>
+  </div>
+  <div class="facts">
+    <div><p class="k">수업 대상</p><p class="v">여수고 2학년 5반 (20명)</p></div>
+    <div><p class="k">수업 교사</p><p class="v">허재형</p></div>
+    <div><p class="k">수업일</p><p class="v">2026. 11. 6.(금) 5교시</p></div>
+    <div><p class="k">나눔</p><p class="v">2026. 12. 5.(토) 10:00 · 11:00<br>순천고 C동 독행관 2층 1-6 교실</p></div>
+  </div>
+  <div class="foot"><span>여수고등학교 &amp; 화학을사랑하는사람들의모임</span></div>
 </section>''')
 
 # 2 접속 안내
@@ -174,7 +169,7 @@ S.append(f'''<section class="slide" data-sec="3 · 체험" data-title="체험 �
 </section>''')
 
 # 10 결합각 비교
-svg = ('<svg class="fig" viewBox="0 0 1100 420" style="width:1100px" aria-label="메테인, 암모니아, 물의 구조와 결합각 비교">'
+svg = ('<svg class="fig" viewBox="0 0 1100 420" style="width:1000px;display:block;margin:0 auto" aria-label="메테인, 암모니아, 물의 구조와 결합각 비교">'
        + mol(190, 150, 'C', 'H', [(-90, 1), (30, 1), (150, 1), (90, .7)], [], '#3A3F4A', '#FFFFFF', '$\\ce{CH4}$ · 정사면체', '109.5°', 'a1')
        + mol(550, 150, 'N', 'H', [(30, 1), (150, 1), (90, .7)], [-90], '#1F6FD1', '#FFFFFF', '$\\ce{NH3}$ · 삼각뿔', '107°', 'a2')
        + mol(910, 150, 'O', 'H', [(35, 1), (145, 1)], [-120, -60], '#D7263D', '#FFFFFF', '$\\ce{H2O}$ · 굽은 형', '104.5°', 'a3') + '</svg>')
@@ -263,6 +258,7 @@ S.append('''<section class="slide fs-end" data-sec="마무리" data-title="질�
     <p class="big">질문과 나눔</p>
     <p class="f22 fs-muted">분자 구조의 시각화를 넘어, 원리의 이해로</p>
     <p class="thanks">도움을 주신 분 — 화학을사랑하는사람들의모임 회원 일동 · 여수고등학교 교직원 일동</p>
+    <p class="org">여수고등학교 &amp; 화학을사랑하는사람들의모임</p>
   </div>
 </section>''')
 
