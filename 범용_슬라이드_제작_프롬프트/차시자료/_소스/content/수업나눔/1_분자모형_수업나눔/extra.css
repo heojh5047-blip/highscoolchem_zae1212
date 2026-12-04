@@ -78,3 +78,8 @@
 .fs-end .big{font-size:110px;font-weight:800;letter-spacing:-.03em;line-height:1.1;margin-bottom:20px;color:#16233D}
 .fs-end .thanks{font-size:20px;color:var(--muted);margin-top:50px}
 .fs-end .org{font-size:20px;font-weight:700;margin-top:10px;color:#1F6FD1}
+.fs-time > div > em{display:block;font-style:normal;font-size:16px;color:var(--muted);margin-top:8px}
+.fs-sessions{display:flex;gap:12px;margin-top:26px;align-items:center}
+.fs-sessions > div{font-size:22px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 18px}
+.fs-sessions > div > b{color:#1F6FD1;margin-right:10px}
+.fs-sessions > div.brk{border-style:dashed;color:var(--muted);font-size:19px}
