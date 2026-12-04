@@ -1,0 +1,65 @@
+/* 공통 */
+.slide .note2{position:absolute;left:84px;right:84px;bottom:40px;font-size:18px;color:var(--muted);text-align:center}
+/* A 리플릿형 */
+.thA{background:linear-gradient(135deg,#EAF3FC 0%,#D3E6F8 100%) !important}
+.thA.cover .wrap{position:absolute;left:84px;top:96px;width:660px}
+.thA .pill{display:inline-block;padding:6px 16px;border-radius:999px;background:#fff;color:#1F4FA8;font-size:18px;font-weight:700}
+.thA h1{font-size:60px;line-height:1.18;letter-spacing:-.02em;margin:22px 0 22px;color:#1A2E5A}
+.slide.cover.thA h1 .acc{color:#E8612C}
+.thA .subbox{display:flex;gap:14px;align-items:stretch;background:#fff;border-radius:14px;padding:14px 20px;width:fit-content;box-shadow:0 6px 18px rgba(31,79,168,.12)}
+.thA .subbox i{width:6px;border-radius:3px;background:#2E9E6A} .thA .subbox p{font-size:22px;font-weight:700;line-height:1.45;color:#1A2E5A}
+.thA .fig{position:absolute;right:40px;top:110px}
+.thA .foot{position:absolute;left:84px;right:84px;bottom:54px;border-top:2px dotted #9DB6D8;padding-top:14px}
+.thA .foot p{font-size:20px;line-height:1.6} .thA .foot b{color:#1F4FA8;margin-right:8px} .thA .foot .org{position:absolute;right:0;bottom:0;font-weight:700;color:#1A2E5A}
+.thA .hxh{color:#1A2E5A} .thA .hxh small{margin-left:12px;font-size:22px;color:#E8612C;font-weight:700}
+.thA .hx{display:inline-block;width:54px;height:60px;line-height:60px;text-align:center;vertical-align:6px;margin-right:12px;background:#1F4FA8;color:#fff;font-size:22px;font-weight:800;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.thA .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:20px}
+.thA .cards .c{background:#fff;border-radius:16px;padding:18px;box-shadow:0 6px 18px rgba(31,79,168,.10)}
+.thA .cards .c h3{font-size:26px;color:#1A2E5A;margin:10px 0 6px} .thA .cards .c p{font-size:19px;line-height:1.5}
+.thA .cards .c:nth-child(1) .hx{background:#2E9E6A} .thA .cards .c:nth-child(3) .hx{background:#E8612C}
+/* B 실험실 다크 */
+.thB{background:radial-gradient(ellipse at 70% 50%,#1B2B4D 0%,#0B1428 70%) !important;color:#E2E8F0}
+.thB .band{color:rgba(255,255,255,.45)}
+.thB .bg{position:absolute;inset:0}
+.thB.cover .wrap{position:absolute;left:84px;top:150px;width:720px}
+.thB .pill{display:inline-block;padding:6px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);font-size:18px;color:#CBD5E1}
+.thB h1{font-size:58px;line-height:1.18;letter-spacing:-.02em;margin:26px 0 18px;color:#fff} .thB .acc,.slide.cover.thB h1 .acc{color:#FB923C}
+.thB .sub{font-size:26px;color:#93C5FD}
+.thB .foot{position:absolute;left:84px;right:84px;bottom:56px;display:flex;gap:28px;font-size:20px;color:#CBD5E1} .thB .foot .org{margin-left:auto}
+.thB h2{color:#fff}
+.thB .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px}
+.thB .cards .c{background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.16);border-radius:16px;padding:18px}
+.thB .cards .c .n{display:inline-block;width:40px;height:40px;line-height:40px;text-align:center;border-radius:50%;background:#FB923C;color:#0B1428;font-weight:800}
+.thB .cards .c h3{font-size:26px;color:#fff;margin:10px 0 6px} .thB .cards .c p{font-size:19px;line-height:1.5;color:#CBD5E1}
+.thB .note2{color:#94A3B8}
+/* C 질문형 */
+.thC{background:#fff !important}
+.thC .bg{position:absolute;inset:0}
+.thC.cover .wrap{position:absolute;left:96px;top:90px;width:700px}
+.thC .q{font-size:76px;font-weight:800;line-height:1.15;letter-spacing:-.03em;color:#16233D} .thC .q b{color:#1F6FD1}
+.thC .line{width:90px;height:6px;background:#1F6FD1;border-radius:3px;margin:30px 0 20px}
+.thC h1{font-size:34px;line-height:1.3;color:#16233D} .thC .sub{font-size:20px;color:var(--muted);margin-top:8px}
+.thC .foot{position:absolute;left:96px;right:96px;bottom:56px;display:flex;justify-content:space-between;font-size:19px;color:var(--muted);border-top:1.5px solid #E3E7EE;padding-top:12px}
+.thC .kick{font-size:20px;font-weight:700;color:#1F6FD1;letter-spacing:.04em}
+.thC h2{font-size:48px;margin-top:4px}
+.thC .rail{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:30px;border-top:4px solid #1F6FD1}
+.thC .rail .c{padding:20px 22px 0 0} .thC .rail .c b{display:block;font-size:34px;color:#1F6FD1;margin-bottom:8px} .thC .rail .c p{font-size:20px;line-height:1.55}
+/* D 워크숍형 */
+.thD{background:#fff !important}
+.thD .left{position:absolute;left:84px;top:96px;width:640px}
+.thD .pill{display:inline-block;padding:6px 16px;border-radius:8px;background:#EAF6EF;color:#2E9E6A;font-size:18px;font-weight:700}
+.thD h1{font-size:58px;line-height:1.18;letter-spacing:-.02em;margin:22px 0 16px} .thD .acc,.slide.cover.thD h1 .acc{color:#2E9E6A}
+.thD .sub{font-size:22px;color:var(--muted)}
+.thD .meta{margin-top:30px} .thD .meta p{font-size:21px;line-height:1.7} .thD .meta b{display:inline-block;width:60px;color:#2E9E6A}
+.thD .org{position:absolute;top:510px;font-size:19px;font-weight:700}
+.thD .right{position:absolute;right:0;top:0;bottom:0;width:440px;background:#16233D;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.thD .cta{font-size:28px;font-weight:800;color:#86EFAC}
+.thD .qrimg{width:240px;height:240px;border-radius:14px;background:#fff;padding:10px;image-rendering:pixelated}
+.thD .qrcap{font-size:21px;font-weight:700}
+.thD .wifi{font-size:18px;background:rgba(255,255,255,.1);border-radius:10px;padding:8px 14px}
+.thD .topbar{display:block;background:#EAF6EF;border-radius:10px;padding:8px 14px;font-size:20px;font-weight:700;color:#1F6B45;margin-bottom:14px;width:fit-content}
+.thD .topbar .tg{margin-right:10px;background:#2E9E6A;color:#fff;border-radius:6px;padding:2px 10px}
+.thD .cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}
+.thD .cards .c{border:2px solid #E3E7EE;border-radius:14px;padding:16px}
+.thD .cards .c:nth-child(2){border-color:#2E9E6A;background:#F1F8F4}
+.thD .cards .c .n{font-size:16px;font-weight:800;color:#2E9E6A;letter-spacing:.06em} .thD .cards .c h3{font-size:26px;margin:6px 0} .thD .cards .c p{font-size:19px;line-height:1.5}

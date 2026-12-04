@@ -69,7 +69,7 @@ S.append(f'''<section class="slide" data-sec="시작 전에" data-title="접속 
         <tr><th class="l">인증서</th><td class="l">선택 안 함</td></tr></table>
       <div class="note" style="margin-top:14px">노트북·태블릿 권장(휴대폰도 가능). 접속이 어려우면 옆 선생님과 함께 체험해 주세요.</div>
     </div>
-    <div class="col fs-qrbox">{qr('lab', '분자 모형 제작 연구소', 260)}</div>
+    <div class="col fs-qrbox">{qr('lab_share', '분자 모형 제작 연구소 (배포용)', 260)}</div>
   </div>
 </section>''')
 
@@ -141,7 +141,7 @@ S.append(f'''<section class="slide" data-sec="3 · 체험" data-title="체험 �
   <div class="row">
     <div class="col">
       <ol class="goals f22" style="margin-top:0">
-        <li>QR로 <b>분자 모형 제작 연구소</b>에 접속합니다.</li>
+        <li>QR로 <b>분자 모형 제작 연구소(배포용)</b>에 접속합니다.</li>
         <li><b>원자 선택</b> — C 1개, O 2개</li>
         <li><b>배치·결합</b> — 중심 원자 C에 O를 이중 결합으로 연결</li>
         <li><b>모형 생성</b> 후 회전·확대</li>
@@ -149,7 +149,7 @@ S.append(f'''<section class="slide" data-sec="3 · 체험" data-title="체험 �
       </ol>
       <div class="card q" style="margin-top:14px"><p class="f21">Q. $\\ce{{CO2}}$의 중심 원자 주위에서 결합 전자쌍이 차지하는 공간은 어떻게 배치되어 있나요?</p><p class="f21 step">→ 두 방향, 서로 반대쪽 — <b>직선형, 180°</b></p></div>
     </div>
-    <div class="col" style="flex:0 0 320px">{qr('lab', '분자 모형 제작 연구소', 220)}{TIMER(5)}</div>
+    <div class="col" style="flex:0 0 320px">{qr('lab_share', '분자 모형 제작 연구소 (배포용)', 220)}{TIMER(5)}</div>
   </div>
   {src('과정안 Ⅶ 전개 — 디지털 분자 모델링 실습①')}
 </section>''')
