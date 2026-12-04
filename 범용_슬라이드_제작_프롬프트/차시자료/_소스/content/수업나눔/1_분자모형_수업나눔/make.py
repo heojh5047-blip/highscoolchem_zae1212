@@ -74,9 +74,9 @@ S.append('''<section class="slide" data-sec="오늘의 흐름" data-title="오�
   <div class="fs-time">
     <div style="flex:5"><b>5분</b><span>여는 이야기<br>와이파이·웹앱 접속</span><em>1~3</em></div>
     <div style="flex:8"><b>8분</b><span>수업 설계 이야기<br>왜 웹앱을 만들었나</span><em>4~7</em></div>
-    <div class="hl" style="flex:25"><b>25분</b><span>웹앱 체험<br>둘러보기 3분 → $\\ce{CO2}$ 따라 하기 5분 → 분자 카드 미션 12분 → 결합각 비교 5분</span><em>8~11</em></div>
-    <div style="flex:7"><b>7분</b><span>수업의 실제<br>현장 적용</span><em>12~15</em></div>
-    <div style="flex:5"><b>5분</b><span>자료 나눔<br>질의</span><em>16~17</em></div>
+    <div class="hl" style="flex:25"><b>25분</b><span>웹앱 체험<br>웹앱 소개 4분 → $\\ce{CO2}$ 따라 하기 5분 → 분자 카드 미션 12분 → 결합각 비교 4분</span><em>8~12</em></div>
+    <div style="flex:7"><b>7분</b><span>수업의 실제<br>현장 적용</span><em>13~16</em></div>
+    <div style="flex:5"><b>5분</b><span>자료 나눔<br>질의</span><em>17~18</em></div>
   </div>
   <div class="fs-sessions">
     <div><b>1회</b>10:00 ~ 10:50</div><div class="brk">쉬는 시간 10분</div><div><b>2회</b>11:00 ~ 11:50</div>
@@ -132,10 +132,29 @@ S.append(f'''<section class="slide" data-sec="2 · 웹앱" data-title="수업에
   {src('리플릿 02 수업에서 활용한 웹앱 · 과정안 Ⅴ')}
 </section>''')
 
+# 8 세 가지 모드와 교사 기능
+S.append(f'''<section class="slide" data-sec="3 · 체험" data-title="모드와 교사 기능">
+  <h2><span class="tag">웹앱 소개</span>수준에 따라 고르는 세 가지 모드</h2>
+  <div class="fs-modes">
+    <div class="m"><span class="lv">성취수준 D · E</span><h3>관찰 모드</h3><p>이미 만들어진 분자 모형을 돌려 보며 <b>분자 모형 자체를 이해</b></p></div>
+    <div class="m hl"><span class="lv">모든 학생</span><h3>제작 모드</h3><p>분자 모형을 <b>직접 제작</b>하고 전자 분포를 관찰하며 <b>전자쌍 반발 이론</b>을 이해</p></div>
+    <div class="m"><span class="lv">배운 내용 확인</span><h3>평가 모드</h3><p>문항을 풀면 <b>실시간 AI 피드백</b> 제공</p></div>
+  </div>
+  <div class="fs-teacher">
+    <h3>교사 가입 · 로그인하면</h3>
+    <ul>
+      <li><b>실시간 수합</b> — 학생들이 제작 모드에서 만든 분자 모형, 평가 모드 결과를 한 번에</li>
+      <li><b>문항 운영</b> — 필요하면 교사가 문제를 선정하거나 랜덤 지정</li>
+      <li><b>실시간 정답률</b> — 학생들의 정답률을 바로 확인하고 피드백</li>
+    </ul>
+  </div>
+  <p class="f21" style="margin-top:12px">교사 가입 주소 <b data-audit="skip">chem-molelab-new.firebaseapp.com</b></p>
+</section>''')
+
 # 8 웹앱 둘러보기
 CALL = [(1, 70, 3), (2, 37, 16), (3, 14, 40), (4, 3, 92), (5, 75, 16), (6, 80, 66)]
 dots = ''.join(f'<span class="fs-call" style="left:{x}%;top:{y}%">{n}</span>' for n, x, y in CALL)
-feats = [('탐구 단계 모드', '기초 · 제작 · 관찰 · 심화 · 평가 모드 중 수준에 맞게 선택'),
+feats = [('모드 선택', '관찰 · 제작 · 평가 모드 등을 학생 수준과 활동에 맞게 선택'),
          ('조립 도구', '초기화 · 실행 취소 · 지우개 · 전자점식 보기 · 「완성(분자 모형 생성)」'),
          ('3D 분자 조립 실험대', '원자를 끌어 배치·결합하고 드래그로 회전, 확대·축소'),
          ('원소 보관함', 'H · C · N · O · S · F · Cl · Br 원자를 골라 넣기'),
@@ -143,7 +162,7 @@ feats = [('탐구 단계 모드', '기초 · 제작 · 관찰 · 심화 · 평�
          ('구조 분석', '공유·비공유 전자쌍 수, 분자 모양, 결합각과 원리 해설')]
 fl = ''.join(f'<li><span class="nb">{k+1}</span><div><b>{a}</b><p>{b}</p></div></li>' for k, (a, b) in enumerate(feats))
 S.append(f'''<section class="slide" data-sec="3 · 체험" data-title="웹앱 둘러보기">
-  <h2><span class="tag">웹앱 소개</span>「분자 모형 제작 연구소」 둘러보기 (3분)</h2>
+  <h2><span class="tag">웹앱 소개</span>「분자 모형 제작 연구소」 화면 둘러보기</h2>
   <div class="row">
     <div class="col" style="flex:0 0 560px"><div class="fs-shot"><img src="img/web_lab.jpg" alt="분자 모형 제작 연구소 제작 모드 화면">{dots}</div>
       <p class="small fs-muted" style="margin-top:6px">제작 모드 화면 — 메테인($\\ce{{CH4}}$)을 조립한 모습</p></div>
@@ -185,7 +204,7 @@ S.append(f'''<section class="slide" data-sec="3 · 체험" data-title="체험 �
         <tr><td>관찰</td><td class="l">회전·확대, 전자 분포 보기 → 예측과 비교</td></tr></table>
       <div class="card q" style="margin-top:12px"><p class="f21">Q. $\\ce{{CH4}}$, $\\ce{{NH3}}$, $\\ce{{H2O}}$는 모두 전자쌍이 네 방향인데, 왜 모양과 결합각이 다를까요?</p></div>
     </div>
-    <div class="col" style="flex:0 0 320px">{TIMER(12)}<div class="note" style="margin-top:12px">수업에서는 모둠별로 <b>제작·분석·기록·발표</b> 역할을 나누고 2종 이상 제작했습니다.</div></div>
+    <div class="col" style="flex:0 0 320px">{TIMER(12)}<div class="note" style="margin-top:12px">수업에서는 모둠별로 <b>제작·분석·기록·발표</b> 역할을 나누고 2종 이상 제작했습니다.</div><div class="note puzzle" style="margin-top:10px">먼저 끝나셨다면 <b>평가 모드</b>에서 문항을 풀고 AI 피드백을 받아 보세요.</div></div>
   </div>
   {src('과정안 Ⅶ 전개 — 디지털 분자 모델링 실습② · 나의 배움 노트 「탐색하기」')}
 </section>''')

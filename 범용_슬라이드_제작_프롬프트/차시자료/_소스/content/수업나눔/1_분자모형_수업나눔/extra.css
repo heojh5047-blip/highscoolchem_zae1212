@@ -90,3 +90,12 @@
 .fs-feats li{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px}
 .fs-feats .nb{flex:0 0 30px;height:30px;line-height:30px;border-radius:50%;background:#E8612C;color:#fff;font-weight:800;font-size:17px;text-align:center}
 .fs-feats b{font-size:21px} .fs-feats p{font-size:19px;line-height:1.35;color:var(--muted)}
+.fs-modes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.fs-modes .m{background:#fff;border:1.5px solid var(--line);border-top:8px solid #8EB4EA;border-radius:14px;padding:14px 18px}
+.fs-modes .m.hl{border-top-color:#1F6FD1;background:#EEF4FC}
+.fs-modes .lv{display:inline-block;font-size:16px;font-weight:700;color:#1F6FD1;background:#EEF4FC;border-radius:6px;padding:1px 8px}
+.fs-modes .m.hl .lv{background:#fff}
+.fs-modes h3{font-size:28px;margin:8px 0 6px} .fs-modes p{font-size:20px;line-height:1.5}
+.fs-teacher{margin-top:16px;background:#16233D;color:#fff;border-radius:14px;padding:14px 22px}
+.fs-teacher h3{color:#8EC5FF;font-size:22px;margin-bottom:4px}
+.fs-teacher ul{margin:0;padding-left:1.2em} .fs-teacher li{font-size:20px;line-height:1.6} .fs-teacher b{color:#fff}
