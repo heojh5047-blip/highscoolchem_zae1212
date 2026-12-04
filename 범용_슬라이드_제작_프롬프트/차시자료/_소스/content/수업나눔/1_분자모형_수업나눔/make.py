@@ -124,7 +124,7 @@ S.append(f'''<section class="slide" data-sec="1 · 수업 설계" data-title="�
 S.append(f'''<section class="slide" data-sec="2 · 웹앱" data-title="수업에서 쓴 두 웹앱">
   <h2><span class="no">4</span>수업에서 쓴 두 가지 웹앱</h2>
   <div class="row">
-    <div class="col card">{photo('web_escape', '도입·정리: 학습용 3D 방탈출 게임', 230)}<p class="f21" style="margin-top:8px">전시 학습 확인과 <b>게임형 형성평가</b>. 객관식·OX 미션으로 분자 구조와 결합각을 점검하고 즉시 피드백</p><p class="small fs-muted">※ 전남온라인학교 김우주 선생님 제공 웹앱 — 오늘은 소개만 합니다</p></div>
+    <div class="col card">{photo('web_escape', '도입·정리: 학습용 3D 방탈출 게임', 230)}<p class="f21" style="margin-top:8px">전시 학습 확인과 <b>게임형 형성평가</b>. 객관식·OX 미션으로 분자 구조와 결합각을 점검하고 즉시 피드백</p><p class="small fs-muted">※ 전남온라인학교 김우주 선생님 제공 웹앱</p></div>
     <div class="col card" style="border-color:var(--minus)">{photo('web_lab', '전개: 분자 모형 제작 연구소', 230)}<p class="f21" style="margin-top:8px">루이스 전자점식을 바탕으로 원자를 배치·결합해 <b>3D 분자 모형</b>을 만들고 전자 분포를 관찰</p><p class="small" style="color:var(--minus);font-weight:700">직접 개발 · 오늘 체험합니다</p></div>
   </div>
   {src('리플릿 02 수업에서 활용한 웹앱 · 과정안 Ⅴ')}
@@ -221,9 +221,9 @@ S.append(f'''<section class="slide" data-sec="4 · 수업의 실제" data-title=
   <div class="row">
     <div class="col" style="flex:0 0 360px">{photo('class', '공개수업 (2026. 11. 6. 여수고 2학년)', 380)}</div>
     <div class="col">
-      <div class="fs-quote">말로만 들을 땐 이해가 잘 안 됐는데, 직접 만들면서 여러 경우를 비교하니 분자들이 <b>왜 그러한 구조를 가지는지</b> 이해할 수 있었다.</div>
-      <div class="fs-quote">처음엔 '또 외워야겠네' 했는데, 디지털 모델링으로 직접 만들어 보니 <b>분자 구조와 결합각 사이의 관계</b>를 이해하게 되었다.</div>
-      <div class="fs-quote">$\\ce{{H2O}}$나 $\\ce{{NH3}}$처럼 비공유 전자쌍이 있는 분자에서 <b>왜 결합각이 좁아지는지</b>까지 이해할 수 있어 편리했다.</div>
+      <div class="fs-quote">말로만 들을 땐 이해가 잘 안 됐는데, 직접 만들면서 여러 경우를 비교하니 분자들이 <b>왜 그러한 구조를 가지는지</b> 이해할 수 있었다.<span class="by">여수고 2학년 고재훈</span></div>
+      <div class="fs-quote">처음엔 '또 외워야겠네' 했는데, 디지털 모델링으로 직접 만들어 보니 <b>분자 구조와 결합각 사이의 관계</b>를 이해하게 되었다.<span class="by">여수고 2학년 우종건</span></div>
+      <div class="fs-quote">$\\ce{{H2O}}$나 $\\ce{{NH3}}$처럼 비공유 전자쌍이 있는 분자에서 <b>왜 결합각이 좁아지는지</b>까지 이해할 수 있어 편리했다.<span class="by">여수고 2학년 윤희건</span></div>
     </div>
   </div>
   {src('리플릿 03 학생 수업 소감(요약)')}
@@ -234,9 +234,9 @@ S.append(f'''<section class="slide" data-sec="4 · 수업의 실제" data-title=
   <h2><span class="tag ex">참관 소감</span>동료 선생님들이 본 수업</h2>
   <div class="row">
     <div class="col">
-      <div class="fs-quote t">바이브 코딩과 3D 방탈출 게임으로 창의적인 수업을 구성, 학생들이 <b>분자 구조를 직접 제작하고 3D로 확인</b>하는 점이 좋았음.<span class="by">여수아리울중학교 교사</span></div>
-      <div class="fs-quote t">보기 힘든 개념을 학생들이 <b>직접 제작하며 정교화</b>하는 수업. 개별 지도와 형성평가로 모두가 적극적으로 참여함.<span class="by">영암낭주고등학교 교사</span></div>
-      <div class="fs-quote t">모든 학생에게 디지털 기기와 과제를 주어 <b>모두가 참여</b>. 필요한 학생에게 적절한 비계를 제공하고 AI 프로그램을 효율적으로 활용함.<span class="by">고흥도화중학교 교사</span></div>
+      <div class="fs-quote t">바이브 코딩과 3D 방탈출 게임으로 창의적인 수업을 구성, 학생들이 <b>분자 구조를 직접 제작하고 3D로 확인</b>하는 점이 좋았음.<span class="by">여수아리울중학교 교사 양은표</span></div>
+      <div class="fs-quote t">보기 힘든 개념을 학생들이 <b>직접 제작하며 정교화</b>하는 수업. 개별 지도와 형성평가로 모두가 적극적으로 참여함.<span class="by">영암낭주고등학교 교사 정혜민</span></div>
+      <div class="fs-quote t">모든 학생에게 디지털 기기와 과제를 주어 <b>모두가 참여</b>. 필요한 학생에게 적절한 비계를 제공하고 AI 프로그램을 효율적으로 활용함.<span class="by">고흥도화중학교 교사 설혜진</span></div>
     </div>
     <div class="col" style="flex:0 0 420px">{photo('meet1', '수업 협의회', 170)}<div style="height:10px"></div>{photo('meet2', '수업 협의회', 170)}</div>
   </div>
