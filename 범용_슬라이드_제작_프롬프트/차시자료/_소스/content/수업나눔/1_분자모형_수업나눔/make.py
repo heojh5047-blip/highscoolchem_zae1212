@@ -74,9 +74,9 @@ S.append('''<section class="slide" data-sec="오늘의 흐름" data-title="오�
   <div class="fs-time">
     <div style="flex:5"><b>5분</b><span>여는 이야기<br>와이파이·웹앱 접속</span><em>1~3</em></div>
     <div style="flex:8"><b>8분</b><span>수업 설계 이야기<br>왜 웹앱을 만들었나</span><em>4~7</em></div>
-    <div class="hl" style="flex:25"><b>25분</b><span>웹앱 체험<br>① $\\ce{CO2}$ 따라 하기 5분 → ② 분자 카드 미션 15분 → 결합각 비교 5분</span><em>8~10</em></div>
-    <div style="flex:7"><b>7분</b><span>수업의 실제<br>현장 적용</span><em>11~14</em></div>
-    <div style="flex:5"><b>5분</b><span>자료 나눔<br>질의</span><em>15~16</em></div>
+    <div class="hl" style="flex:25"><b>25분</b><span>웹앱 체험<br>둘러보기 3분 → $\\ce{CO2}$ 따라 하기 5분 → 분자 카드 미션 12분 → 결합각 비교 5분</span><em>8~11</em></div>
+    <div style="flex:7"><b>7분</b><span>수업의 실제<br>현장 적용</span><em>12~15</em></div>
+    <div style="flex:5"><b>5분</b><span>자료 나눔<br>질의</span><em>16~17</em></div>
   </div>
   <div class="fs-sessions">
     <div><b>1회</b>10:00 ~ 10:50</div><div class="brk">쉬는 시간 10분</div><div><b>2회</b>11:00 ~ 11:50</div>
@@ -132,6 +132,26 @@ S.append(f'''<section class="slide" data-sec="2 · 웹앱" data-title="수업에
   {src('리플릿 02 수업에서 활용한 웹앱 · 과정안 Ⅴ')}
 </section>''')
 
+# 8 웹앱 둘러보기
+CALL = [(1, 70, 3), (2, 37, 16), (3, 14, 40), (4, 3, 92), (5, 75, 16), (6, 80, 66)]
+dots = ''.join(f'<span class="fs-call" style="left:{x}%;top:{y}%">{n}</span>' for n, x, y in CALL)
+feats = [('탐구 단계 모드', '기초 · 제작 · 관찰 · 심화 · 평가 모드 중 수준에 맞게 선택'),
+         ('조립 도구', '초기화 · 실행 취소 · 지우개 · 전자점식 보기 · 「완성(분자 모형 생성)」'),
+         ('3D 분자 조립 실험대', '원자를 끌어 배치·결합하고 드래그로 회전, 확대·축소'),
+         ('원소 보관함', 'H · C · N · O · S · F · Cl · Br 원자를 골라 넣기'),
+         ('가장 안정한 분자 구조', '완성하면 3D 모형이 나타나 회전·확대·이미지 저장'),
+         ('구조 분석', '공유·비공유 전자쌍 수, 분자 모양, 결합각과 원리 해설')]
+fl = ''.join(f'<li><span class="nb">{k+1}</span><div><b>{a}</b><p>{b}</p></div></li>' for k, (a, b) in enumerate(feats))
+S.append(f'''<section class="slide" data-sec="3 · 체험" data-title="웹앱 둘러보기">
+  <h2><span class="tag">웹앱 소개</span>「분자 모형 제작 연구소」 둘러보기 (3분)</h2>
+  <div class="row">
+    <div class="col" style="flex:0 0 560px"><div class="fs-shot"><img src="img/web_lab.jpg" alt="분자 모형 제작 연구소 제작 모드 화면">{dots}</div>
+      <p class="small fs-muted" style="margin-top:6px">제작 모드 화면 — 메테인($\\ce{{CH4}}$)을 조립한 모습</p></div>
+    <div class="col"><ol class="fs-feats">{fl}</ol></div>
+  </div>
+  {src('리플릿 02 · 과정안 Ⅴ 에듀테크 활용 방안 · 웹앱 화면')}
+</section>''')
+
 # 8 체험 ① 따라 하기
 S.append(f'''<section class="slide" data-sec="3 · 체험" data-title="체험 ① 따라 하기">
   <h2><span class="tag">체험 ①</span>$\\ce{{CO2}}$로 기본 조작을 익혀 봅시다 (5분)</h2>
@@ -155,7 +175,7 @@ S.append(f'''<section class="slide" data-sec="3 · 체험" data-title="체험 �
 cards = [('CH4', '메테인'), ('NH3', '암모니아'), ('H2O', '물'), ('BF3', '삼플루오린화 붕소')]
 cc = ''.join(f'<div class="fs-card"><b>$\\ce{{{f}}}$</b><span>{n}</span></div>' for f, n in cards)
 S.append(f'''<section class="slide" data-sec="3 · 체험" data-title="체험 ② 미션">
-  <h2><span class="tag">체험 ②</span>미션 — 분자 카드를 골라 직접 만들어 보세요 (15분)</h2>
+  <h2><span class="tag">체험 ②</span>미션 — 분자 카드를 골라 직접 만들어 보세요 (12분)</h2>
   <div class="row">
     <div class="col">
       <div class="fs-cards">{cc}</div>
@@ -165,7 +185,7 @@ S.append(f'''<section class="slide" data-sec="3 · 체험" data-title="체험 �
         <tr><td>관찰</td><td class="l">회전·확대, 전자 분포 보기 → 예측과 비교</td></tr></table>
       <div class="card q" style="margin-top:12px"><p class="f21">Q. $\\ce{{CH4}}$, $\\ce{{NH3}}$, $\\ce{{H2O}}$는 모두 전자쌍이 네 방향인데, 왜 모양과 결합각이 다를까요?</p></div>
     </div>
-    <div class="col" style="flex:0 0 320px">{TIMER(15)}<div class="note" style="margin-top:12px">수업에서는 모둠별로 <b>제작·분석·기록·발표</b> 역할을 나누고 2종 이상 제작했습니다.</div></div>
+    <div class="col" style="flex:0 0 320px">{TIMER(12)}<div class="note" style="margin-top:12px">수업에서는 모둠별로 <b>제작·분석·기록·발표</b> 역할을 나누고 2종 이상 제작했습니다.</div></div>
   </div>
   {src('과정안 Ⅶ 전개 — 디지털 분자 모델링 실습② · 나의 배움 노트 「탐색하기」')}
 </section>''')

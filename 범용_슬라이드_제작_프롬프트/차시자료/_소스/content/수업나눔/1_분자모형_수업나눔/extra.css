@@ -83,3 +83,10 @@
 .fs-sessions > div{font-size:22px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 18px}
 .fs-sessions > div > b{color:#1F6FD1;margin-right:10px}
 .fs-sessions > div.brk{border-style:dashed;color:var(--muted);font-size:19px}
+.fs-shot{position:relative;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.fs-shot img{display:block;width:100%}
+.fs-call{position:absolute;width:30px;height:30px;line-height:30px;border-radius:50%;background:#E8612C;color:#fff;font-weight:800;font-size:17px;text-align:center;box-shadow:0 0 0 3px #fff}
+.fs-feats{list-style:none;padding:0;margin:0}
+.fs-feats li{display:flex;gap:12px;align-items:flex-start;margin-bottom:6px}
+.fs-feats .nb{flex:0 0 30px;height:30px;line-height:30px;border-radius:50%;background:#E8612C;color:#fff;font-weight:800;font-size:17px;text-align:center}
+.fs-feats b{font-size:21px} .fs-feats p{font-size:19px;line-height:1.35;color:var(--muted)}
