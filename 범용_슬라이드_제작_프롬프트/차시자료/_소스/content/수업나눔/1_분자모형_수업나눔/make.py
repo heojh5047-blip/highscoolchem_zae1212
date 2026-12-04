@@ -7,7 +7,9 @@ def tx(x, y, t, size=20, anchor='start', weight=None, fill=None):
     w = f' data-weight="{weight}"' if weight else ''; f = f' fill="{fill}"' if fill else ''
     return f'<text class="tex" x="{x}" y="{y}" data-mix="{t}" data-size="{size}" data-anchor="{anchor}"{w}{f}></text>'
 def src(t): return f'<p class="small fs-src">출처: {t}</p>'
-def qr(k, cap, px=200): return f'<figure class="fs-qr"><img src="img/qr_{k}.png" alt="{cap} QR" style="width:{px}px;height:{px}px"><figcaption>{cap}</figcaption></figure>'
+def qr(k, cap, px=200, link=None):
+    lk = f'<span class="fs-link" data-audit="skip">{link}</span>' if link else ''
+    return f'<figure class="fs-qr"><img src="img/qr_{k}.png" alt="{cap} QR" style="width:{px}px;height:{px}px"><figcaption>{cap}{lk}</figcaption></figure>'
 def photo(f, cap, h): return f'<figure class="fs-ph"><img src="img/{f}.jpg" alt="{cap}" style="height:{h}px"><figcaption>{cap}</figcaption></figure>'
 TIMER = lambda m: f'''<div class="lab" data-lab="fs1timer" data-min="{m}" style="display:block">
       <div class="lab-ctl" style="flex:1 1 auto"><div class="res"><div class="small">남은 시간</div><div class="big"><output data-o="t">{m:02d}:00</output></div><output class="kind" data-o="msg">시작을 누르세요</output></div>
@@ -64,7 +66,7 @@ S.append(f'''<section class="slide" data-sec="시작 전에" data-title="접속 
         <tr><th class="l">인증서</th><td class="l">선택 안 함</td></tr></table>
       <div class="note" style="margin-top:14px">노트북·태블릿 권장(휴대폰도 가능). 접속이 어려우면 옆 선생님과 함께 체험해 주세요.</div>
     </div>
-    <div class="col fs-qrbox">{qr('lab_share', '분자 모형 제작 연구소 (배포용)', 260)}</div>
+    <div class="col fs-qrbox">{qr('lab_share', '분자 모형 제작 연구소 (배포용)', 240, '숏.한국/화학1/')}</div>
   </div>
 </section>''')
 
@@ -184,7 +186,7 @@ S.append(f'''<section class="slide" data-sec="3 · 체험" data-title="체험 �
       </ol>
       <div class="card q" style="margin-top:14px"><p class="f21">Q. $\\ce{{CO2}}$의 중심 원자 주위에서 결합 전자쌍이 차지하는 공간은 어떻게 배치되어 있나요?</p><p class="f21 step">→ 두 방향, 서로 반대쪽 — <b>직선형, 180°</b></p></div>
     </div>
-    <div class="col" style="flex:0 0 320px">{qr('lab_share', '분자 모형 제작 연구소 (배포용)', 220)}{TIMER(5)}</div>
+    <div class="col" style="flex:0 0 320px">{qr('lab_share', '분자 모형 제작 연구소 (배포용)', 200, '숏.한국/화학1/')}{TIMER(5)}</div>
   </div>
   {src('과정안 Ⅶ 전개 — 디지털 분자 모델링 실습①')}
 </section>''')
