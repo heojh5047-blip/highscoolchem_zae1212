@@ -127,48 +127,47 @@ S.append(f'''<section class="slide" data-sec="2 · 웹앱" data-title="수업에
   <h2><span class="no">4</span>수업에서 쓴 두 가지 웹앱</h2>
   <div class="row">
     <div class="col card">{photo('web_escape', '도입·정리: 학습용 3D 방탈출 게임', 230)}<p class="f21" style="margin-top:8px">전시 학습 확인과 <b>게임형 형성평가</b>. 객관식·OX 미션으로 분자 구조와 결합각을 점검하고 즉시 피드백</p><p class="small fs-muted">※ 전남온라인학교 김우주 선생님 제공 웹앱</p></div>
-    <div class="col card" style="border-color:var(--minus)">{photo('web_lab', '전개: 분자 모형 제작 연구소', 230)}<p class="f21" style="margin-top:8px">루이스 전자점식을 바탕으로 원자를 배치·결합해 <b>3D 분자 모형</b>을 만들고 전자 분포를 관찰</p><p class="small" style="color:var(--minus);font-weight:700">직접 개발 · 오늘 체험합니다</p></div>
+    <div class="col card" style="border-color:var(--minus)">{photo('app_home_c', '전개: 분자 모형 제작 연구소', 230)}<p class="f21" style="margin-top:8px">루이스 전자점식을 바탕으로 원자를 배치·결합해 <b>3D 분자 모형</b>을 만들고 전자 분포를 관찰</p><p class="small" style="color:var(--minus);font-weight:700">직접 개발 · 오늘 체험합니다</p></div>
   </div>
   {src('리플릿 02 수업에서 활용한 웹앱 · 과정안 Ⅴ')}
 </section>''')
 
 # 8 세 가지 모드와 교사 기능
 S.append(f'''<section class="slide" data-sec="3 · 체험" data-title="모드와 교사 기능">
-  <h2><span class="tag">웹앱 소개</span>수준에 따라 고르는 세 가지 모드</h2>
+  <h2><span class="tag">웹앱 소개</span>관찰 → 제작 → 평가, 세 가지 모드</h2>
   <div class="fs-modes">
-    <div class="m"><span class="lv">성취수준 D · E</span><h3>관찰 모드</h3><p>이미 만들어진 분자 모형을 돌려 보며 <b>분자 모형 자체를 이해</b></p></div>
-    <div class="m hl"><span class="lv">모든 학생</span><h3>제작 모드</h3><p>분자 모형을 <b>직접 제작</b>하고 전자 분포를 관찰하며 <b>전자쌍 반발 이론</b>을 이해</p></div>
-    <div class="m"><span class="lv">배운 내용 확인</span><h3>평가 모드</h3><p>문항을 풀면 <b>실시간 AI 피드백</b> 제공</p></div>
+    <div class="m"><span class="lv">성취수준 D · E</span><img class="fs-mshot" src="img/app_observe_c.jpg" alt="관찰 모드 화면"><h3>관찰 모드</h3><p>이미 만들어진 분자 모형을 돌려 보며 <b>분자 모형 자체를 이해</b></p></div>
+    <div class="m hl"><span class="lv">모든 학생</span><img class="fs-mshot" src="img/app_make_c.jpg" alt="제작 모드 화면"><h3>제작 모드</h3><p>분자 모형을 <b>직접 제작</b>하고 전자 분포를 관찰하며 <b>전자쌍 반발 이론</b>을 이해</p></div>
+    <div class="m"><span class="lv">배운 내용 확인</span><img class="fs-mshot" src="img/app_eval_c.jpg" alt="평가 모드 화면"><h3>평가 모드</h3><p>객관식 3 + 단답형 1 형성평가, <b>실시간 AI 피드백</b></p></div>
   </div>
   <div class="fs-teacher">
-    <h3>교사 가입 · 로그인하면</h3>
+    <h3>교사 가입 · 로그인하면 <span class="url" data-audit="skip">chem-molelab-new.firebaseapp.com</span></h3>
     <ul>
       <li><b>실시간 수합</b> — 학생들이 제작 모드에서 만든 분자 모형, 평가 모드 결과를 한 번에</li>
       <li><b>문항 운영</b> — 필요하면 교사가 문제를 선정하거나 랜덤 지정</li>
       <li><b>실시간 정답률</b> — 학생들의 정답률을 바로 확인하고 피드백</li>
     </ul>
   </div>
-  <p class="f21" style="margin-top:12px">교사 가입 주소 <b data-audit="skip">chem-molelab-new.firebaseapp.com</b></p>
 </section>''')
 
 # 8 웹앱 둘러보기
-CALL = [(1, 70, 3), (2, 37, 16), (3, 14, 40), (4, 3, 92), (5, 75, 16), (6, 80, 66)]
+CALL = [(1, 71, 0.5), (2, 28, 34), (3, 4, 42), (4, 28, 70), (5, 79, 27), (6, 86, 6)]
 dots = ''.join(f'<span class="fs-call" style="left:{x}%;top:{y}%">{n}</span>' for n, x, y in CALL)
-feats = [('모드 선택', '관찰 · 제작 · 평가 모드 등을 학생 수준과 활동에 맞게 선택'),
-         ('조립 도구', '초기화 · 실행 취소 · 지우개 · 전자점식 보기 · 「완성(분자 모형 생성)」'),
-         ('3D 분자 조립 실험대', '원자를 끌어 배치·결합하고 드래그로 회전, 확대·축소'),
-         ('원소 보관함', 'H · C · N · O · S · F · Cl · Br 원자를 골라 넣기'),
-         ('가장 안정한 분자 구조', '완성하면 3D 모형이 나타나 회전·확대·이미지 저장'),
-         ('구조 분석', '공유·비공유 전자쌍 수, 분자 모양, 결합각과 원리 해설')]
+feats = [('모드 전환', '관찰 · 제작 · 평가 모드, 「관리자 수업실」은 교사용'),
+         ('조립 도구', '초기화 · 실행 취소 · 선택 원자 삭제 · 지우개 · 정렬 · 「완성」'),
+         ('결합 편집', '결합선을 탭한 뒤 단일 · 이중 · 삼중 결합으로 바꾸거나 제거'),
+         ('3D 조립', '원자를 놓고 두 원자를 탭해 결합, 드래그로 회전·확대'),
+         ('가장 안정한 분자 구조', '「완성」을 누르면 모양·결합각을 3D로 확인'),
+         ('참여 설정', '우리 반 코드로 참여하면 교사에게 결과가 전송(개인 연습은 미전송)')]
 fl = ''.join(f'<li><span class="nb">{k+1}</span><div><b>{a}</b><p>{b}</p></div></li>' for k, (a, b) in enumerate(feats))
 S.append(f'''<section class="slide" data-sec="3 · 체험" data-title="웹앱 둘러보기">
   <h2><span class="tag">웹앱 소개</span>「분자 모형 제작 연구소」 화면 둘러보기</h2>
   <div class="row">
-    <div class="col" style="flex:0 0 560px"><div class="fs-shot"><img src="img/web_lab.jpg" alt="분자 모형 제작 연구소 제작 모드 화면">{dots}</div>
-      <p class="small fs-muted" style="margin-top:6px">제작 모드 화면 — 메테인($\\ce{{CH4}}$)을 조립한 모습</p></div>
+    <div class="col" style="flex:0 0 560px"><div class="fs-shot"><img src="img/app_make.jpg" alt="분자 모형 제작 연구소 제작 모드 화면">{dots}</div>
+      <p class="small fs-muted" style="margin-top:6px">제작 모드 화면</p></div>
     <div class="col"><ol class="fs-feats">{fl}</ol></div>
   </div>
-  {src('리플릿 02 · 과정안 Ⅴ 에듀테크 활용 방안 · 웹앱 화면')}
+  
 </section>''')
 
 # 8 체험 ① 따라 하기
