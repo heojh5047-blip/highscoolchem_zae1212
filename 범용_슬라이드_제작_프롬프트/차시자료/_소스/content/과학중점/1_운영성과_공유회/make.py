@@ -93,9 +93,9 @@ S.append(f'''<section class="slide" data-sec="Ⅱ · 기본 운영" data-title="
 # 4 Activity
 S.append(f'''<section class="slide" data-sec="1 · SM-ART" data-title="활동 경험">
   <h2><span class="tag ex">Activity</span>실험실 밖까지 이어진 탐구</h2>
-  {photos([('act_research','과학과제연구 프로젝트'),('act_fair','제72회 전라남도과학전람회'),('act_camp','창의과학캠프'),('act_jnu','전남대-동아리 연계 특강·실습')], h=196, cols=4)}
+  {photos([('act_present','2026. 과제연구 발표회 (9. 4.)'),('act_fair','제72회 전라남도과학전람회'),('act_camp','창의과학캠프'),('act_jnu','전남대-동아리 연계 특강·실습')], h=196, cols=4)}
   <div class="sp1-nums" style="margin-top:12px">
-    <div><b>59</b><span>과학과제연구 프로젝트·발표회</span></div>
+    <div><b>59</b><span>과학과제연구 프로젝트(1~3차)·발표회</span></div>
     <div><b>3</b><span>제72회 전라남도과학전람회 출품 (5. 29.)</span></div>
     <div><b>29</b><span>창의과학캠프 참가 (7. 11.)</span></div>
     <div><b>7회</b><span>전남대-동아리 연계 특강·실습</span></div>
@@ -107,11 +107,13 @@ S.append(f'''<section class="slide" data-sec="1 · SM-ART" data-title="활동 �
 # 5 Together
 S.append(f'''<section class="slide" data-sec="1 · SM-ART" data-title="함께 나눔">
   <h2><span class="tag ex">Together</span>배운 과학을 지역과 나눕니다</h2>
-  {photos([('tog_festival','전남과학축전 부스 운영 도우미'),('tog_middle','여수아리울중학교 「과학의 달」 체험부스'),('tog_campaign','기후위기·탄소중립 인식 확대 캠페인')], h=250)}
-  <div class="sp1-nums c3" style="margin-top:12px">
-    <div><b>44</b><span>전남과학축전 부스 운영 도우미 (5. 9.~10.)</span></div>
-    <div><b>2</b><span>여수아리울중학교 과학의 달 체험부스 운영 (5. 19.)</span></div>
-    <div><b>28</b><span>등굣길 친환경 손수건 나눔 캠페인 (6. 1.)</span></div>
+  <div class="sp1-hero"><b>534명</b><span>전교생이 함께한 <b>기후행동 1.5℃ 스쿨챌린지</b> (4~11월, 앱으로 실천 기록)</span></div>
+  {photos([('tog_festival','전남과학축전 부스 운영 도우미'),('tog_middle','여수아리울중학교 「과학의 달」 체험부스'),('tog_campaign','기후위기·탄소중립 인식 확대 캠페인'),('tog_plogging','해양 쓰레기 플로깅')], h=180, cols=4)}
+  <div class="sp1-nums" style="margin-top:10px">
+    <div><b>44</b><span>과학축전 부스 운영 (5. 9.~10.)</span></div>
+    <div><b>2</b><span>중학교 과학의 달 체험부스 (5. 19.)</span></div>
+    <div><b>28</b><span>친환경 손수건 나눔 캠페인 (6. 1.)</span></div>
+    <div><b>5</b><span>오동도 해양 쓰레기 플로깅 (9. 18.~19.)</span></div>
   </div>
   {src('Ⅱ-2-나 SM-Together · 단위: 명')}
 </section>''')
@@ -119,14 +121,14 @@ S.append(f'''<section class="slide" data-sec="1 · SM-ART" data-title="함께 �
 # 6 Route
 S.append(f'''<section class="slide" data-sec="1 · SM-ART" data-title="꿈꾸는 진로">
   <h2><span class="tag ex">Route</span>지역 산업과 대학에서 진로를 묻습니다</h2>
-  {photos([('route_univ','고교-대학 진로탐색프로그램 (63명)'),('route_industry','석유화학·이차전지 산업체 견학 (36명)'),('route_ocean','여수 해양 창업 진로페스타 (22명)')], h=230)}
+  {photos([('route_ebs','EBS 진로캠프 (351명)'),('route_univ','고교-대학 진로탐색프로그램 (63명)'),('route_industry','석유화학·이차전지 산업체 견학 (36명)'),('route_ocean','여수 해양 창업 진로페스타 (22명)')], h=185, cols=4)}
   <div class="sp1-steps c4" style="margin-top:14px">
     <div class="it"><span class="n">1</span><h3>진로 열기</h3><p>적성·전공 탐색 검사</p></div>
     <div class="it"><span class="n">2</span><h3>진로 묻기</h3><p>전문가 초청 강연</p></div>
     <div class="it"><span class="n">3</span><h3>진로 확장</h3><p>대학 연계 프로그램</p></div>
     <div class="it hl"><span class="n">4</span><h3>진로 설정</h3><p>입학설명회·면접 캠프</p></div>
   </div>
-  {src('Ⅱ-2-나 SM-Route, Ⅱ-4 진로 지도 · EBS 진로캠프 351명 · 12월 GIST 연계 특강 등 예정')}
+  {src('Ⅱ-2-나 SM-Route, Ⅱ-4 진로 지도 · 석유화학·이차전지 인재 양성 과학캠프(11월) · 12월 GIST 연계 특강 등 예정')}
 </section>''')
 
 # 16 과제연구 주제
@@ -173,8 +175,25 @@ S.append(f'''<section class="slide" data-sec="3 · 특색 사업" data-title="Y.
     <div><b>Y</b>eosu<span class="d">여수에 대한 애정</span></div><div><b>E</b>co<span class="d">생태환경교육</span></div><div><b>O</b>cean<span class="d">해양 생태계 보전</span></div>
     <div><b>S</b>ociety<span class="d">지역 사회 연계</span></div><div><b>U</b>niversity<span class="d">대학 연계</span></div>
   </div>
-  <div style="margin-top:12px">{photos([('eco_campaign','기후위기·탄소중립 캠페인 (6. 1.)'),('eco_plogging','오동도 해양 쓰레기 플로깅·성상 분석 (9. 18.~19.)'),('eco_island','2026 여수세계섬박람회 연계 교육 (10. 12.)')], h=215)}</div>
-  {src('Ⅳ 특색 사업(운영 2026. 4.~2027. 2.)')}
+  <div class="sp1-eco">
+    <div>{photos([('eco_campaign','캠페인 활동 (6. 1.)')], h=170, cols=2)}<h3>① 기후위기 인식 확대 캠페인</h3><p>동아리 학생들이 기후변화·일회용품 문제를 사전 조사하고 <b>친환경 손수건 나눔</b>을 기획·운영</p></div>
+    <div>{photos([('eco_plogging','해양 환경 탐구 (9. 18.~19.)')], h=170, cols=2)}<h3>② 탄소중립 · 해양 환경 탐구</h3><p>오동도 <b>플로깅</b> 후 해양 쓰레기를 재질·종류별로 <b>분류·성상 분석</b>, 원인과 자원순환 탐구</p></div>
+    <div>{photos([('eco_island','지역연계 활동 (10. 12.)')], h=170, cols=2)}<h3>③ 여수세계섬박람회 연계</h3><p>1·2학년이 해수면 상승·수온 변화를 <b>사전 조사</b>하고 주제를 정해 현장에서 탐구</p></div>
+  </div>
+  {src('Ⅳ 특색 사업(운영 2026. 4.~2027. 2., 희망 학생·동아리원)')}
+</section>''')
+
+# 10 학생 면담
+VO = [('주영광', '손수건 나눔 캠페인', '일회용품을 줄이는 작은 행동도 탄소중립에 도움이 된다는 것을 알았고, 개인의 실천뿐 아니라 <b>공동체의 참여</b>도 중요하다는 것을 느꼈다.'),
+      ('김동현', '오동도 플로깅', '아름답다고 생각한 해안가에 쓰레기가 많아 놀랐다. 일상에서 버리는 쓰레기가 <b>해양 생물에 영향</b>을 준다는 것을 깨달았다.'),
+      ('김유찬', '쓰레기 성상 분석', '쓰레기를 분류·분석하면 해양 오염의 원인을 <b>과학적으로 탐구</b>할 수 있었다. 데이터를 쌓으면 오염의 변화도 분석할 수 있을 것이다.'),
+      ('강주현', '여수세계섬박람회', '기후 위기를 먼 미래의 문제로 여겼는데, <b>우리 여수와 밀접한 문제</b>임을 깨닫고 해양 생태계 보전에 관심을 갖게 되었다.')]
+vv = ''.join(f'<div class="v"><span class="tg">{t}</span><p>{q}</p><span class="by">{n}</span></div>' for n, t, q in VO)
+S.append(f'''<section class="slide" data-sec="3 · 특색 사업" data-title="학생들의 목소리">
+  <h2><span class="tag ex">학생 면담</span>"우리 바다의 문제로 기후 위기를 만났습니다"</h2>
+  <div class="sp1-voice">{vv}</div>
+  <div class="note" style="margin-top:12px">추상적이던 기후 위기·탄소중립·해양 오염을 <b>여수의 실제 환경 문제</b>와 연결해 이해하고, 개인의 실천과 공동체의 노력이 모두 중요함을 인식</div>
+  {src('Ⅳ-3-라 학생 면담(요약)')}
 </section>''')
 
 # 20 만족도 조사 결과 — 원형 도표 3개 + 오른쪽 범례 (응답 66명, 비율은 보고서 표기값)
@@ -225,7 +244,7 @@ S.append(f'''<section class="slide" data-sec="4 · 성과와 과제" data-title=
   <h2><span class="tag ink">정리</span>2026년 학생들이 만든 성과, 2027년의 과제</h2>
   <div class="row stretch">
     <div class="col pane elec"><h3 style="color:var(--field)">성과</h3><ul class="f21">
-      <li>SM-ART로 <b>경험 → 나눔 → 진로</b>가 한 흐름으로</li>
+      <li>SM-ART로 <b>경험 → 나눔 → 진로</b>가 한 흐름으로 · 스쿨챌린지 <b>534명</b></li>
       <li>과제연구 <b>22팀</b>, 바다·전지·부식 등 지역 주제 탐구</li>
       <li>특색 프로그램 참여 학생 <b>66명 중 59~61명 긍정</b></li></ul></div>
     <div class="col pane minus"><h3 style="color:var(--minus)">다음 과제</h3><ul class="f21">
