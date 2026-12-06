@@ -7,7 +7,7 @@ BF, RD = '#7B4FC8', '#0E7490'
 def tx(x, y, t, size=20, anchor='start', weight=None, fill=None):
     w = f' data-weight="{weight}"' if weight else ''; f = f' fill="{fill}"' if fill else ''
     return f'<text class="tex" x="{x}" y="{y}" data-mix="{t}" data-size="{size}" data-anchor="{anchor}"{w}{f}></text>'
-def src(t): return f'<p class="small sp1-src">출처: 운영성과 보고서 {t}</p>'
+def src(t): return ''
 def photos(items, h=230, cols=3):
     return f'<div class="sp1-photos c{cols}">' + ''.join(f'<figure><img src="img/{f}.jpg" alt="{c}" style="height:{h}px"><figcaption>{c}</figcaption></figure>' for f, c in items) + '</div>'
 def bars(data, w=560, h=300, maxv=None, unit='', color=MINUS, hl=None, label=None, fmt=lambda v: f'{v}'):
@@ -30,7 +30,7 @@ S.append('''<section class="slide cover sp1-cover" data-sec="표지" data-title=
     <span class="sp1-pill">여수고등학교 운영 사례 발표</span>
     <h1>2026. 과학중점학교<br>운영성과 공유회</h1>
     <div class="bar"></div>
-    <p class="who"><b>여수고등학교</b> · 교사 허재형</p>
+    <p class="who"><img src="img/logo.png" alt="여수고등학교 교표" class="sp1-logo"><b>여수고등학교</b></p>
   </div>
   <div class="foot"><span>2026. 12. 11.(금)</span><span class="sp1-muted">여수고등학교 과학중점학교 운영 사례</span></div>
 </section>''')
@@ -67,27 +67,31 @@ S.append(f'''<section class="slide" data-sec="0 · 신청 현황" data-title="�
 S.append(f'''<section class="slide" data-sec="Ⅱ · 기본 운영" data-title="SM-ART 비교과 프로그램">
   <h2><span class="no">1</span>SM-ART — 과학·수학·창작을 경험하고, 나누고, 진로로</h2>
   <div class="row">
-    <div class="col" style="flex:0 0 520px">
-      <svg class="fig" viewBox="0 0 520 380" style="width:520px" aria-label="SM-ART 프로그램 구성: Activity, Route, Together와 Science, Math, Making">
-        <g data-anim="pop" data-o="260,190" data-dur="0.8">
-        <circle cx="260" cy="140" r="105" fill="{PLUS}" opacity=".22"/><circle cx="195" cy="245" r="105" fill="{BF}" opacity=".22"/><circle cx="325" cy="245" r="105" fill="{FIELD}" opacity=".22"/></g>
-        {tx(260,100,'Route',26,'middle','800',PLUS)}{tx(260,128,'꿈꾸는 진로',20,'middle')}
-        {tx(160,270,'Activity',26,'middle','800',BF)}{tx(160,298,'활동 경험',20,'middle')}
-        {tx(360,270,'Together',26,'middle','800',FIELD)}{tx(360,298,'함께 나눔',20,'middle')}
-        {tx(260,208,'SMART',22,'middle','800',INK)}{tx(260,234,'인재',22,'middle','800',INK)}
-        {tx(30,60,'Science 과학',20,'start','700',MINUS)}{tx(490,60,'Making 창작',20,'end','700',MINUS)}{tx(260,372,'Math 수학',20,'middle','700',MINUS)}
+    <div class="col" style="flex:0 0 600px">
+      <svg class="fig" viewBox="0 0 600 470" style="width:600px" aria-label="SM-ART 프로그램: 과학 진로 및 교과 흥미 신장, 흥미·선호, 가치인식, 정보 검색">
+        {tx(300,30,'과학 진로 및 교과 흥미 신장',26,'middle','800','#D6338A')}
+        <path d="M70 70 q0 -20 20 -20 h180 q20 0 30 -14 q10 14 30 14 h180 q20 0 20 20" fill="none" stroke="{MUTED}" stroke-width="3"/>
+        <path d="M0 470 C60 380 60 330 40 300 L130 300 C150 360 200 420 300 420 C400 420 450 360 470 300 L560 300 C540 330 540 380 600 470 Z" fill="{FIELD}" opacity=".10"/>
+        <ellipse cx="300" cy="245" rx="260" ry="165" fill="#fff" stroke="{MINUS}" stroke-width="3"/>
+        <g data-anim="pop" data-o="300,245" data-dur="0.8">
+        <circle cx="300" cy="190" r="82" fill="{PLUS}" opacity=".22"/><circle cx="248" cy="282" r="82" fill="{BF}" opacity=".22"/><circle cx="352" cy="282" r="82" fill="{FIELD}" opacity=".22"/></g>
+        {tx(300,160,'Route',24,'middle','800',PLUS)}{tx(300,186,'꿈꾸는 진로',19,'middle')}
+        {tx(222,300,'Activity',24,'middle','800',BF)}{tx(222,326,'활동 경험',19,'middle')}
+        {tx(378,300,'Together',24,'middle','800',FIELD)}{tx(378,326,'함께 나눔',19,'middle')}
+        {tx(300,236,'SMART',20,'middle','800',INK)}{tx(300,260,'인재',20,'middle','800',INK)}
+        {tx(110,236,'Science',22,'middle','800',MINUS)}{tx(110,262,'과학',19,'middle')}
+        {tx(490,236,'Making',22,'middle','800',MINUS)}{tx(490,262,'창작',19,'middle')}
+        {tx(70,372,'흥미',26,'middle','800',MINUS)}{tx(70,402,'선호',26,'middle','800',MINUS)}
+        {tx(530,372,'정보',26,'middle','800',FIELD)}{tx(530,402,'검색',26,'middle','800',FIELD)}
+        {tx(300,458,'가치인식',26,'middle','800',RD)}
       </svg>
     </div>
     <div class="col">
-      <p class="f21">창의적 체험활동 4개 영역을 <b>활동 경험(자율·동아리) · 함께 나눔(봉사) · 꿈꾸는 진로(진로)</b>로 구조화</p>
-      <div class="sp1-steps" style="margin-top:16px">
-        <div class="it"><span class="n">1</span><p>테마별 계획 수립</p></div><div class="it"><span class="n">2</span><p>홍보·참가자 모집</p></div>
-        <div class="it"><span class="n">3</span><p>테마별 활동 실시</p></div><div class="it"><span class="n">4</span><p>설문·문제 발견</p></div><div class="it hl"><span class="n">5</span><p>포트폴리오 피드백</p></div>
-      </div>
-      <div class="note" style="margin-top:14px">활동 뒤 느낀 점·어려움과 극복 방법을 기록 → 학기말 탐구 보고서 피드백으로 <b>과학 진로 지향도</b> 향상</div>
+      <p class="f21">창의적 체험활동을 <b>활동 경험(자율·동아리) · 함께 나눔(봉사) · 꿈꾸는 진로(진로)</b>로 구조화</p>
+      <div class="sp1-def"><span class="k">과학 진로지향도란?</span><p>과학 관련 진로에 대한 <b>선호도</b> — 과학 학습 선호도, 과학 진로 선호도, 과학 진로에 대한 <b>가치 인식</b>, 과학 진로 <b>정보의 필요성</b>을 포함 <span class="c">(박기수, 2013)</span></p></div>
+      <div class="note" style="margin-top:12px">활동 뒤 느낀 점·어려움과 극복 방법을 기록하고 학기말 탐구 보고서로 피드백하여 <b>과학 진로지향도</b>를 높임</div>
     </div>
   </div>
-  {src('Ⅱ-2-나 비교과활동 편성 및 운영 · 도식은 다시 그림')}
 </section>''')
 
 # 4 Activity
@@ -177,8 +181,8 @@ S.append(f'''<section class="slide" data-sec="3 · 특색 사업" data-title="Y.
   </div>
   <div class="sp1-eco">
     <div>{photos([('eco_campaign','캠페인 활동 (6. 1.)')], h=170, cols=2)}<h3>① 기후위기 인식 확대 캠페인</h3><p>동아리 학생들이 기후변화·일회용품 문제를 사전 조사하고 <b>친환경 손수건 나눔</b>을 기획·운영</p></div>
-    <div>{photos([('eco_plogging','해양 환경 탐구 (9. 18.~19.)')], h=170, cols=2)}<h3>② 탄소중립 · 해양 환경 탐구</h3><p>오동도 <b>플로깅</b> 후 해양 쓰레기를 재질·종류별로 <b>분류·성상 분석</b>, 원인과 자원순환 탐구</p></div>
-    <div>{photos([('eco_island','지역연계 활동 (10. 12.)')], h=170, cols=2)}<h3>③ 여수세계섬박람회 연계</h3><p>1·2학년이 해수면 상승·수온 변화를 <b>사전 조사</b>하고 주제를 정해 현장에서 탐구</p></div>
+    <div>{photos([('eco_plogging','해양 환경 탐구 (9. 18.~19.)')], h=170, cols=2)}<h3>② 탄소 중립과 지속 가능한 사회 만들기</h3><p>오동도 <b>플로깅</b> 후 해양 쓰레기를 재질·종류별로 <b>분류·성상 분석</b>, 원인과 자원순환 탐구</p></div>
+    <div>{photos([('eco_island','지역연계 활동 (10. 12.)')], h=170, cols=2)}<h3>③ 기후 위기 대응 및 해양 생태환경교육 프로그램</h3><p>1·2학년이 해수면 상승·수온 변화를 <b>사전 조사</b>하고 주제를 정해 현장에서 탐구</p></div>
   </div>
   {src('Ⅳ 특색 사업(운영 2026. 4.~2027. 2., 희망 학생·동아리원)')}
 </section>''')
