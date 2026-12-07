@@ -52,12 +52,14 @@ S.append(f'''<section class="slide" data-sec="0 · 신청 현황" data-title="�
   <div class="row" style="align-items:center">
     <div class="col" style="flex:0 0 640px">{bars([('2023',31.86),('2024',43.78),('2025',37.79),('2026',38.17)], w=640, h=330, unit='%', hl=3, label='연도별 과학중점과정 지원 비율', maxv=55)}</div>
     <div class="col">
-      <table class="tight"><tr><th>연도</th><th>지원자</th><th>1학년</th><th>비율</th></tr>
+      <table class="tight sp1-cmp"><tr><th>연도</th><th>지원자</th><th>1학년</th><th>비율</th></tr>
         <tr><td>2023</td><td>65</td><td>204</td><td>31.86%</td></tr>
         <tr><td>2024</td><td>81</td><td>185</td><td>43.78%</td></tr>
         <tr><td>2025</td><td>65</td><td>172</td><td>37.79%</td></tr>
         <tr style="background:#EAF6EF"><td><b>2026</b></td><td><b>71</b></td><td><b>186</b></td><td><b>38.17%</b></td></tr></table>
-      <div class="note" style="margin-top:12px">전체 학생의 <b>70% 이상</b>이 이공계열 과목 이수를 희망, 상위 10% 이내 학생은 과학중점 교육과정 이수를 희망</div>
+      <div class="note" style="margin-top:10px">이공계열 과목 이수 희망 <b>70% 이상</b> · 상위 10% 이내 학생은 과학중점 과정 희망</div>
+      <div class="sp1-why"><span class="k">선호도와 기대감이 이어지는 이유</span>
+        <ul><li><b>다양한 비교과 체험활동</b> (SM-ART)</li><li>과학중점과정에 대한 <b>적극적인 홍보</b></li><li><b>이공 계열</b>에 대한 관심도 상승</li></ul></div>
     </div>
   </div>
   {src('Ⅱ-1-다 과학중점과정 학생 선정 결과 · 단위: 명')}

@@ -111,3 +111,7 @@
 .sp1-career ul{list-style:none;padding:0;margin:4px 0 0}
 .sp1-career li{font-size:19px;line-height:1.4;font-weight:700}
 .sp1-career li .f{display:inline-block;width:100px;font-weight:500;color:var(--muted)}
+.sp1-why{margin-top:12px;background:#EEF4FC;border:1.5px solid #C5D8F2;border-radius:12px;padding:10px 16px}
+.sp1-why .k{font-size:19px;font-weight:800;color:var(--minus)}
+.sp1-why ul{margin:4px 0 0;padding-left:1.1em} .sp1-why li{font-size:20px;line-height:1.5}
+.slide table.sp1-cmp td,.slide table.sp1-cmp th{padding:5px 12px}
