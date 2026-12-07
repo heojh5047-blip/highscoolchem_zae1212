@@ -103,3 +103,11 @@
 .sp1-def p{font-size:20px;line-height:1.55} .sp1-def .c{font-size:17px;color:var(--muted)}
 .sp1-steps.eq{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .sp1-steps.eq .it{padding:20px 4px 10px}
+.sp1-career{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:20px}
+.sp1-career .it{position:relative;background:#fff;border:2px solid var(--minus);border-radius:12px;padding:20px 14px 10px}
+.sp1-career .it.hl{border-color:var(--field);background:#F1F8F4}
+.sp1-career .it .n{position:absolute;top:-15px;left:14px;width:30px;height:30px;line-height:30px;border-radius:50%;background:var(--ink);color:#fff;text-align:center;font-weight:800;font-size:17px}
+.sp1-career h3{font-size:23px;margin-bottom:4px} .sp1-career p{font-size:19px;line-height:1.4} .sp1-career p.s{color:var(--muted)}
+.sp1-career ul{list-style:none;padding:0;margin:4px 0 0}
+.sp1-career li{font-size:19px;line-height:1.4;font-weight:700}
+.sp1-career li .f{display:inline-block;width:100px;font-weight:500;color:var(--muted)}

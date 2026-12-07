@@ -128,14 +128,13 @@ S.append(f'''<section class="slide" data-sec="1 · SM-ART" data-title="함께 �
 # 6 Route
 S.append(f'''<section class="slide" data-sec="1 · SM-ART" data-title="꿈꾸는 진로">
   <h2><span class="tag ex">Route</span>지역 산업과 대학에서 진로를 묻습니다</h2>
-  {photos([('route_ebs','EBS 진로캠프 (351명)'),('route_univ','고교-대학 진로탐색프로그램 (63명)'),('route_industry','석유화학·이차전지 산업체 견학 (36명)'),('route_ocean','여수 해양 창업 진로페스타 (22명)')], h=185, cols=4)}
-  <div class="sp1-steps c4" style="margin-top:14px">
-    <div class="it"><span class="n">1</span><h3>진로 열기</h3><p>적성·전공 탐색 검사</p></div>
-    <div class="it"><span class="n">2</span><h3>진로 묻기</h3><p>전문가 초청 강연</p></div>
-    <div class="it"><span class="n">3</span><h3>진로 확장</h3><p>대학 연계 프로그램</p></div>
-    <div class="it hl"><span class="n">4</span><h3>진로 설정</h3><p>입학설명회·면접 캠프</p></div>
+  {photos([('route_ebs','EBS 진로캠프 (351명)'),('route_univ','고교-대학 진로탐색프로그램 (63명)'),('route_industry','석유화학·이차전지 산업체 견학 (36명)'),('route_ocean','여수 해양 창업 진로페스타 (22명)')], h=150, cols=4)}
+  <div class="sp1-career">
+    <div class="it"><span class="n">1</span><h3>진로 열기</h3><p>SMART 학습 종합 검사 · 전공 탐색 검사 (1·2학년)</p></div>
+    <div class="it"><span class="n">2</span><h3>진로 묻기</h3><p class="s">전문가 초청 진로 강연</p><ul><li><span class="f">의료</span>김성훈</li><li><span class="f">AI</span>김병오</li><li><span class="f">석유화학</span>신광수</li><li><span class="f">수소에너지</span>김상채</li><li><span class="f">화학</span>최경민</li><li><span class="f">생명과학</span>서종배</li></ul></div>
+    <div class="it"><span class="n">3</span><h3>진로 확장</h3><p><b>전남대-동아리 연계 실습</b> 1·2학년, 7회</p><p style="margin-top:6px"><b>2026학년도 대입 정보 박람회</b> 3학년, 입시요강·학과·전공 상담</p></div>
+    <div class="it hl"><span class="n">4</span><h3>진로 설정</h3><p>수시 대비 실전 면접 캠프 (9~12월)</p><p style="margin-top:6px">대학별 입학설명회 (연중)</p></div>
   </div>
-  {src('Ⅱ-2-나 SM-Route, Ⅱ-4 진로 지도 · 석유화학·이차전지 인재 양성 과학캠프(11월) · 12월 GIST 연계 특강 등 예정')}
 </section>''')
 
 # 16 과제연구 주제
