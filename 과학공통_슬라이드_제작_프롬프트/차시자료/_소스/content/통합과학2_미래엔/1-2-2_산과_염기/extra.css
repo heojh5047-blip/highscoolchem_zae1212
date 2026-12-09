@@ -1,0 +1,11 @@
+/* 1-2-2 산과 염기 — 덱 전용 (.is2122-) */
+.slide.cover h1.is2122-h1{font-size:96px}
+.is2122-btns{display:flex;flex-wrap:wrap;gap:6px}
+.is2122-btns .btn{font-size:19px;padding:5px 12px}
+.is2122-btns .btn.on{background:#2E9E6A;color:#fff;border-color:#2E9E6A}
+.is2122-msg{display:block;font-size:19px;line-height:1.45;margin-top:8px}
+.is2122-ac{color:#D7263D;font-weight:700}
+.is2122-ba{color:#1F6FD1;font-weight:700}
+.is2122-sw{display:inline-block;width:18px;height:18px;border-radius:50%;vertical-align:-3px;border:1.5px solid #5B6B7F;margin-right:4px}
+.is2122-warn{border-color:#E5A0A8;background:#FFF6F7}
+.stages.is2122-c4{grid-template-columns:repeat(4,1fr);gap:14px}

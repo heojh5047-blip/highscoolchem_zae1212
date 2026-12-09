@@ -1,0 +1,7 @@
+{"findings":[
+{"slide":6,"severity":"major","rule":"D8","problem":"비커 아래 라벨이 viewBox 밖으로 잘림","fix":"viewBox 높이 300"},
+{"slide":18,"severity":"major","rule":"D8","problem":"비커 이름 라벨 잘림","fix":"viewBox 높이 266"},
+{"slide":13,"severity":"minor","rule":"겹침","problem":"이온 4개일 때 서로 겹치고 색 띠가 이온보다 짧음","fix":"간격 47, 이동 28, 색 띠 폭에 이온 퍼짐 반영"},
+{"slide":16,"severity":"minor","rule":"잘림","problem":"홈 제목이 그림 왼쪽 밖으로 잘림","fix":"왼쪽 정렬"},
+{"slide":15,"severity":"minor","rule":"줄바꿈","problem":"제목이 두 줄로 넘어감","fix":"제목 축약"}
+],"summary":"시각 5건 반영. 넘침 0, 16px 미만 0, 콘솔 오류 0."}
