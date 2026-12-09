@@ -1,0 +1,1 @@
+{"findings":[{"slide":17,"severity":"minor","rule":"가독성","problem":"활용 예 4개가 3열 격자에서 1개만 다음 줄로 떨어짐","fix":"2열 격자(stages c2)로"},{"slide":10,"severity":"minor","rule":"가독성","problem":"전기 자동차 전환 전 막대의 22 구간 의미가 표시되지 않음","fix":"막대 위에 라벨 추가"}],"summary":"32장 렌더, 자동 점검 0건, 콘솔 오류 0. 실험실 2개 동작 확인."}

@@ -1,0 +1,10 @@
+/* 2-2-3 에너지 효율과 지구 환경 — 덱 전용 (.is2223-) */
+.slide.cover h1.is2223-h1{font-size:80px}
+.is2223-btns{display:flex;flex-wrap:wrap;gap:6px}
+.is2223-btns .btn{font-size:18px;padding:5px 10px}
+.is2223-btns .btn.on{background:#2E9E6A;color:#fff;border-color:#2E9E6A}
+.is2223-btns .btn.n{background:#7A5AB8;color:#fff;border-color:#7A5AB8}
+.is2223-btns .btn.r{background:#2E9E6A;color:#fff;border-color:#2E9E6A}
+.is2223-btns .btn.x{background:#5B6B7F;color:#fff;border-color:#5B6B7F}
+.is2223-msg{display:block;font-size:19px;line-height:1.45;margin-top:8px}
+.is2223-eq{font-size:26px;text-align:center;padding:12px 0}
