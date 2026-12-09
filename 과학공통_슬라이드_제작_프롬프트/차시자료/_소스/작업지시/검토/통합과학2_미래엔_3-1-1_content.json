@@ -1,0 +1,1 @@
+{"findings":[{"slide":21,"severity":"low","rule":"범위","problem":"덱이 24장으로 권장 범위(25–35) 아래","fix":"확인 문제 슬라이드 추가(25장)"},{"slide":19,"severity":"low","rule":"정확성","problem":"PCR 증폭은 이론값 2배 가정","fix":"슬라이드 주석과 plan.md 5에 기록"}],"summary":"성취기준 10통과2-03-01, 필수 탐구 통2-탐09 반영. 정답 검산 완료."}

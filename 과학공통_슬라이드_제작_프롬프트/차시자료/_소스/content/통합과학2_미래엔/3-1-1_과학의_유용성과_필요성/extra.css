@@ -1,0 +1,7 @@
+/* 3-1-1 과학의 유용성과 필요성 — 덱 전용 (.is2311-) */
+.slide.cover h1.is2311-h1{font-size:86px}
+.is2311-btns{display:flex;flex-wrap:wrap;gap:6px}
+.is2311-btns .btn{font-size:18px;padding:5px 12px}
+.is2311-msg{display:block;font-size:19px;line-height:1.45;margin-top:8px}
+.is2311-st{display:block;font-weight:700;color:#C26A00;margin-top:6px}
+.is2311-warn{border-color:#E5A0A8;background:#FFF6F7}

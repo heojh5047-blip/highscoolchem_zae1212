@@ -1,0 +1,1 @@
+{"findings":[{"slide":16,"severity":"low","rule":"D8","problem":"붉은색 생성물 점이 확대 창 제목 글자와 겹침","fix":"점 위치를 아래로 이동"}],"summary":"25장 렌더, 자동 점검 0건, 콘솔 오류 0건."}
