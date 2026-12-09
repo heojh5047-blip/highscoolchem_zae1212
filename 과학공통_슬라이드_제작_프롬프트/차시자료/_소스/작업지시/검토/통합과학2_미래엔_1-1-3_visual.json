@@ -1,0 +1,1 @@
+{"findings":[{"slide":26,"severity":"med","rule":"D8/3.2","problem":"넘침, 지도 라벨 14.7px","fix":"문장 줄이고 라벨 20 — 반영"},{"slide":21,"severity":"low","rule":"잘림","problem":"암모나이트 아래 잘림","fix":"좌표 이동 — 반영"},{"slide":10,"severity":"low","rule":"잘림","problem":"실험실 오른쪽 노드 잘림","fix":"x 485 — 반영"}],"summary":"전체 캡처 확인, 자동 점검 0·콘솔 0, motion 0, ask 0."}
