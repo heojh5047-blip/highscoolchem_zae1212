@@ -1,0 +1,12 @@
+/* 3-2-1 과학기술의 발전과 한계 — 덱 전용 (.is2321-) */
+.slide.cover h1.is2321-h1{font-size:84px}
+.is2321-btns{display:flex;flex-wrap:wrap;gap:6px}
+.is2321-btns .btn{font-size:18px;padding:5px 12px}
+.is2321-btns .btn.on{background:#2E9E6A;border-color:#2E9E6A;color:#FFFFFF}
+.is2321-btns .btn.u{background:#1F6FD1;border-color:#1F6FD1;color:#FFFFFF}
+.is2321-btns .btn.l{background:#C2416B;border-color:#C2416B;color:#FFFFFF}
+.is2321-msg{display:block;font-size:19px;line-height:1.45;margin-top:8px}
+.is2321-st{display:block;font-weight:700;color:#C26A00;margin-top:6px}
+.is2321-list{margin:4px 0 6px;padding-left:0;list-style:none}
+.is2321-list li{margin:2px 0}
+.is2321-say{border:2px solid #9AA6B2;border-radius:16px;padding:8px 12px;background:#FFFFFF}
