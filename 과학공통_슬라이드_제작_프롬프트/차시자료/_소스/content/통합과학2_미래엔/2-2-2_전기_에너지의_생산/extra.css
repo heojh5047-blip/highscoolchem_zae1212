@@ -1,0 +1,7 @@
+/* 2-2-2 전기 에너지의 생산 — 덱 전용 (.is2222-) */
+.slide.cover h1.is2222-h1{font-size:86px}
+.is2222-btns{display:flex;flex-wrap:wrap;gap:6px}
+.is2222-btns .btn{font-size:18px;padding:5px 10px}
+.is2222-btns .btn.on{background:#C26A00;color:#fff;border-color:#C26A00}
+.is2222-msg{display:block;font-size:19px;line-height:1.45;margin-top:8px}
+.is2222-warn{border-color:#E5A0A8;background:#FFF6F7}
