@@ -1,0 +1,7 @@
+/* 2-2-1 태양 에너지의 생성과 전환 — 덱 전용 (.is2221-) */
+.slide.cover h1.is2221-h1{font-size:84px}
+.is2221-btns{display:flex;flex-wrap:wrap;gap:6px}
+.is2221-btns .btn{font-size:19px;padding:5px 12px;border-width:2px}
+.is2221-btns .btn.on{background:#E0A100;color:#1B2430;border-color:#E0A100}
+.is2221-msg{display:block;font-size:19px;line-height:1.45;margin-top:8px}
+.stages.is2221-c3 .stage h3{margin-bottom:4px}
