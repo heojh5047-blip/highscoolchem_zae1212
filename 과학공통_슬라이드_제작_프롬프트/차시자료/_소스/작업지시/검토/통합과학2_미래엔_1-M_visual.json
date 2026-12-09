@@ -1,0 +1,1 @@
+{"findings":[{"slide":4,"severity":"minor","rule":"D8","problem":"시계 눈금 라벨 잘림","fix":"viewBox 확장"},{"slide":5,"severity":"minor","rule":"3.2","problem":"라벨 16px 미만","fix":"data-size 18"},{"slide":9,"severity":"minor","rule":"D8","problem":"(가)~(다) 라벨 잘림","fix":"viewBox 높이 240"}],"summary":"21장 렌더 확인, 콘솔 오류 0, 잘림·작은 글씨 수정 완료."}
