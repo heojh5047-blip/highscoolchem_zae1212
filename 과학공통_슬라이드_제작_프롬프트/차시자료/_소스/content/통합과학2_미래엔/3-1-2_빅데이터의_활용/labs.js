@@ -63,7 +63,8 @@
       let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
       const MODE = [{n: '조용한 자습', b: 22, r: 10}, {n: '모둠 대화', b: 65, r: 16}];
       const EV = {2: {n: '의자 끄는 소리', v: [150, 140]}, 3: {n: '문 세게 닫기', v: [232]}, 4: {n: '박수', v: [118, 124, 112]}};
-      let mode = 0, queue = [], data = [], run = true, over = 0, last = '조용한 자습';
+      let mode = 0, queue = [], data = [], run = true, last = '조용한 자습';
+      let real = null; // 마이크로비트 연결 상태 {port, reader}
       const sample = () => queue.length ? queue.shift() : Math.round(MODE[mode].b + (rnd() - 0.5) * 2 * MODE[mode].r);
       // 시작 기록: 자습 → 대화 → 의자 소리
       for (let i = 0; i < 30; i++) { if (i === 14) mode = 1; if (i === 24) queue.push(150, 140); data.push(sample()); }
@@ -74,7 +75,7 @@
         const th = +I('th').value; O('th').textContent = String(th);
         g.innerHTML = '';
         API.mk('rect', {x: 0, y: 0, width: 560, height: 440, rx: 12, fill: '#F7F9FB'}, g);
-        T(g, 20, 30, '소리 크기 (최근 40초, 1초 간격)', {size: 17, weight: 700});
+        T(g, 20, 30, real ? '소리 크기 — 마이크로비트 실제 측정 (최근 40개)' : '소리 크기 (최근 40초, 1초 간격, 가상)', {size: 17, weight: 700, fill: real ? GR : API.COL.ink});
         const X0 = 56, Y0 = 300, H = 240, BW = 12;
         API.mk('line', {x1: X0, y1: Y0, x2: 540, y2: Y0, stroke: MU, 'stroke-width': 2}, g);
         API.mk('line', {x1: X0, y1: Y0, x2: X0, y2: Y0 - H - 6, stroke: MU, 'stroke-width': 2}, g);
@@ -97,21 +98,58 @@
         API.mk('rect', {x: 420, y: 318, width: 112, height: 112, rx: 10, fill: '#1B1B1B'}, g);
         (alarm ? FROWN : HEART).forEach((row, r) => [...row].forEach((c, k) => API.mk('rect', {x: 430 + k * 19, y: 328 + r * 19, width: 13, height: 13, rx: 2, fill: c === '1' ? '#FF3B3B' : '#3A2A2A'}, g)));
         if (alarm) T(g, 404, 340, '♪', {size: 26, anchor: 'end', fill: RD, weight: 700});
-        O('st').textContent = run ? `측정 중 — 지금 상황: ${last}` : '측정 멈춤';
+        O('st').textContent = real ? (run ? '마이크로비트 연결됨 — 실제 소리 측정 중' : '마이크로비트 연결됨 — 기록 멈춤') : run ? `가상 측정 중 — 지금 상황: ${last}` : '측정 멈춤';
         O('msg').textContent = alarm ? `${cur} > 기준값 ${th} → 경보가 울린다. 기준값을 바꾸면 경보가 울리는 소리가 달라진다.`
           : cnt === 0 ? `최근 40초 동안 기준값 ${th}을 넘은 소리가 없다. 기준값이 너무 높으면 큰 소음도 놓칠 수 있다.`
           : `기준값 ${th}보다 큰 소리가 ${cnt}초 있었다(빨간 막대). 어떤 소리가 기준값을 넘는지 확인해 보자.`;
       }
-      function tick(){ data.push(sample()); if (data.length > 200) data.shift(); draw(); }
-      let id = setInterval(() => { if (run && document.body.contains(root)) tick(); }, 500);
+      function push(v){ data.push(Math.max(0, Math.min(255, Math.round(v)))); if (data.length > 200) data.shift(); draw(); }
+      function tick(){ push(sample()); }
+      let id = setInterval(() => { if (run && !real && document.body.contains(root)) tick(); }, 500);
       O('run').addEventListener('click', () => { run = !run; O('run').textContent = run ? '측정 멈춤' : '측정 시작'; draw(); });
       O('clr').addEventListener('click', () => { data = [0]; draw(); });
       O('ev').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
+        if (real) { O('msg').textContent = '마이크로비트로 측정하는 중이다. 가상 소리 단추 대신 교실에서 실제로 소리를 내 보자.'; return; }
         if (i < 2) { mode = i; last = MODE[i].n; } else { queue.push(...EV[i].v); last = EV[i].n; }
         if (!run) tick(); else draw();
       }));
       I('th').addEventListener('input', draw);
-      root._is2312noise = {tick, set: v => { data.push(v); draw(); }};
+      /* 실제 마이크로비트 V2 연결(Web Serial, USB). 마이크로비트 프로그램:
+         무한 반복 { 시리얼 출력(줄 바꿈) 소리 크기; 일시 중지 1000 ms } — MakeCode 기본 통신 속도 115200 */
+      const say = t => { O('msg').textContent = t; };
+      async function disconnect(){
+        const r = real; real = null;
+        O('conn').textContent = '마이크로비트 연결'; O('conn').classList.remove('on');
+        if (r) { try { r.stop = true; await r.reader.cancel(); } catch (e) {} try { r.reader.releaseLock(); } catch (e) {} try { await r.port.close(); } catch (e) {} }
+        draw();
+      }
+      async function connect(){
+        if (!('serial' in navigator)) { say('이 브라우저는 USB 연결(Web Serial)을 지원하지 않는다. 컴퓨터의 크롬이나 엣지에서 열어 보자. 가상 소리로는 계속 해 볼 수 있다.'); return; }
+        let port;
+        try { port = await navigator.serial.requestPort(); }
+        catch (e) { say('연결할 장치를 고르지 않았다. 다시 ‘마이크로비트 연결’을 누르고 목록에서 mbed Serial Port 또는 BBC micro:bit을 골라 보자.'); return; }
+        try { await port.open({baudRate: 115200}); }
+        catch (e) { say('포트를 열 수 없다. MakeCode 창이 마이크로비트와 연결되어 있으면 그 창을 닫거나 연결을 끊은 뒤 다시 눌러 보자.'); return; }
+        const reader = port.readable.getReader(), dec = new TextDecoder();
+        real = {port, reader, stop: false}; const me = real;
+        data = []; run = true; O('run').textContent = '측정 멈춤';
+        O('conn').textContent = '연결 끊기'; O('conn').classList.add('on');
+        say('연결되었다. 마이크로비트가 1초마다 보내는 소리 크기를 기록한다. 값이 들어오지 않으면 마이크로비트에 측정 프로그램을 넣었는지 확인하자.');
+        draw();
+        let buf = '';
+        try {
+          while (!me.stop) {
+            const {value, done} = await reader.read();
+            if (done) break;
+            buf += dec.decode(value, {stream: true});
+            const lines = buf.split(/\r?\n/); buf = lines.pop();
+            lines.forEach(l => { const v = parseFloat(l); if (!isNaN(v) && run && real === me) push(v); });
+          }
+        } catch (e) { if (real === me) say('마이크로비트 연결이 끊겼다. USB 케이블을 확인하고 다시 연결해 보자.'); }
+        if (real === me) disconnect();
+      }
+      O('conn').addEventListener('click', () => { real ? disconnect() : connect(); });
+      root._is2312noise = {tick, set: push};
       draw();
     },
 

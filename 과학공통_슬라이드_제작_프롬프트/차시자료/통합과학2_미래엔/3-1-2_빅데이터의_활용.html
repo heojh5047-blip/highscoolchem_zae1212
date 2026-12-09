@@ -310,6 +310,7 @@ body.black #black{display:block}
 .is2312-code{font-family:inherit;border:2px solid #5B6B7F;border-radius:10px;padding:8px 12px;background:#FFFFFF}
 .is2312-code .in{margin-left:28px}
 .is2312-code .blk{display:inline-block;border-radius:6px;padding:2px 8px;margin:2px 0;color:#FFFFFF;font-weight:700}
+.is2312-btns .btn.on{background:#2E9E6A;border-color:#2E9E6A;color:#FFFFFF}
 
 /*EXTRA:END*/
 </style>
@@ -569,13 +570,73 @@ body.black #black{display:block}
   <p class="small c-muted mt8">코딩 블록 모양은 블록형 코딩 화면을 단순하게 나타낸 것이다(지도서 228쪽 단계 ③–⑥).</p>
 </section>
 
+<!-- ════════ 16a. 마이크로비트 준비물 ════════ -->
+<section class="slide" data-sec="02 · 탐구 통2-탐10" data-title="마이크로비트 실측: 준비물">
+  <h2><span class="tag ex">실험실</span>마이크로비트로 실제 소리 측정하기 — 준비물</h2>
+  <table class="tight">
+    <thead><tr><th style="width:260px">준비물</th><th>확인할 점</th></tr></thead>
+    <tbody>
+      <tr><td>마이크로비트 <b><span data-audit="skip">V2</span></b></td><td class="l">마이크가 들어 있는 <span data-audit="skip">V2</span>여야 한다(<span data-audit="skip">V1</span>은 마이크가 없음). 앞면 금색 로고 옆에 마이크 표시등이 있으면 <span data-audit="skip">V2</span>이다. 소리 센서는 따로 필요 없다.</td></tr>
+      <tr><td>마이크로 5핀 USB 케이블</td><td class="l"><b>데이터 전송</b>이 되는 케이블(충전 전용 ×). 컴퓨터에 USB-C 단자만 있으면 C to 마이크로 5핀 케이블. 1m 정도가 편하다.</td></tr>
+      <tr><td>컴퓨터 + 크롬·엣지</td><td class="l">윈도·맥·크롬북의 <b>크롬 또는 엣지</b>에서 이 슬라이드를 연다. 아이패드, 사파리, 파이어폭스는 USB 연결을 지원하지 않는다.</td></tr>
+      <tr><td>인터넷(처음 한 번)</td><td class="l">MakeCode(makecode.microbit.org)에서 측정 프로그램을 마이크로비트에 넣을 때 필요하다. 건전지는 필요 없다(USB로 전원 공급).</td></tr>
+    </tbody>
+  </table>
+  <div class="card tip mt16"><p class="f21">소리 크기는 1초마다 0–255 사이의 <b>단위 없는 값</b>으로 전송된다. 기준값을 정할 때는 소음 측정기(dB) 값과 함께 비교해 보자.</p></div>
+</section>
+
+<!-- ════════ 16b. 마이크로비트 연결 방법 ════════ -->
+<section class="slide" data-sec="02 · 탐구 통2-탐10" data-title="마이크로비트 실측: 연결 방법">
+  <h2><span class="tag ex">실험실</span>마이크로비트 연결 방법</h2>
+  <div class="row">
+    <div class="col stack">
+      <ol class="f21" style="margin:0;padding-left:28px;line-height:1.55">
+        <li>makecode.microbit.org에 접속해 <b>새 프로젝트</b>를 만든다.</li>
+        <li>오른쪽 프로그램을 만든다. 시리얼 출력 블록은 <b>고급 → 시리얼</b>에 있다.</li>
+        <li>USB 케이블로 마이크로비트를 연결하고 <b>다운로드</b>를 누른다. (내려받은 .hex 파일을 MICROBIT 드라이브에 끌어다 놓아도 된다.)</li>
+        <li><b>MakeCode 창을 닫는다.</b> 열려 있으면 연결이 겹친다.</li>
+        <li>‘교실 소리 측정기’ 실험실에서 <b>‘마이크로비트 연결’</b>을 누르고, 목록에서 <b>micro:bit</b> 또는 <b>mbed Serial Port</b>가 들어간 항목을 골라 <b>연결</b>을 누른다.</li>
+        <li>그래프 제목이 ‘마이크로비트 실제 측정’으로 바뀌면 교실에서 소리를 내며 측정한다. 끝나면 <b>‘연결 끊기’</b>.</li>
+      </ol>
+    </div>
+    <div class="col stack" style="flex:0 0 470px">
+      <div class="is2312-code f21">
+        <div><span class="blk" style="background:#1F6FD1">무한 반복 실행</span></div>
+        <div class="in"><span class="blk" style="background:#6B4FBB">시리얼 출력(줄 바꿈): 소리 크기</span></div>
+        <div class="in"><span class="blk" style="background:#1F6FD1">일시 중지 1000 ms</span></div>
+      </div>
+      <p class="small c-muted mt8">자바스크립트 화면에 붙여 넣어도 된다.</p>
+      <pre class="card" style="margin:4px 0 0;padding:8px 12px;white-space:pre;font-family:monospace;font-size:17px;line-height:1.45">basic.forever(function () {
+  serial.writeLine("" + input.soundLevel())
+  basic.pause(1000)
+})</pre>
+    </div>
+  </div>
+  <div class="card tip mt12"><p class="f21">연결이 안 되면 다음 장의 ‘연결이 안 될 때’를 확인하자.</p></div>
+</section>
+
+<!-- ════════ 16c. 연결이 안 될 때 ════════ -->
+<section class="slide" data-sec="02 · 탐구 통2-탐10" data-title="마이크로비트 실측: 연결이 안 될 때">
+  <h2><span class="tag ex">실험실</span>연결이 안 될 때</h2>
+  <table class="tight">
+    <thead><tr><th style="width:400px">증상</th><th>해결 방법</th></tr></thead>
+    <tbody>
+      <tr><td class="l" style="width:400px">‘마이크로비트 연결’ 목록에 장치가 없다</td><td class="l">케이블이 충전 전용인지 확인하고 다른 케이블·USB 단자로 바꿔 본다.</td></tr>
+      <tr><td class="l">‘포트를 열 수 없다’고 나온다</td><td class="l">MakeCode 창이 마이크로비트와 연결되어 있다 → 그 창을 닫고 다시 누른다.</td></tr>
+      <tr><td class="l">연결됐는데 그래프가 움직이지 않는다</td><td class="l">측정 프로그램을 넣지 않았거나 다른 프로그램이 들어 있다 → 다음 장의 프로그램을 다시 내려받는다.</td></tr>
+      <tr><td class="l">값이 거의 변하지 않는다</td><td class="l"><span data-audit="skip">V1</span> 보드인지 확인한다. 마이크(앞면 위쪽 작은 구멍)를 손으로 막지 않는다.</td></tr>
+    </tbody>
+  </table>
+  <p class="small c-muted mt12">학교 컴퓨터에서 USB 장치 사용을 막아 둔 경우에는 연결되지 않을 수 있다. 수업 전에 한 대로 먼저 시험해 보자. 연결이 어려우면 가상 소리로 탐구를 진행한다.</p>
+</section>
+
 <!-- ════════ 16. 실험실: 소음 측정 ════════ -->
 <section class="slide" data-sec="02 · 탐구 통2-탐10" data-title="실험실: 실시간 소음 측정">
   <h2><span class="tag ex">실험실</span>교실 소리 측정기와 소음 경보 장치</h2>
   <div class="lab" data-lab="is2312noise">
     <div class="lab-ctl">
-      <div class="small">교실에서 소리를 내고, 소리 크기(0–255)가 1초마다 기록되는 것을 관찰하자.</div>
-      <div class="is2312-btns mt8"><button class="btn" data-o="run">측정 멈춤</button><button class="btn" data-o="clr">기록 지우기</button></div>
+      <div class="small">가상 소리로 해 보거나, 마이크로비트 <span data-audit="skip">V2</span>를 USB로 연결해 실제 소리(0–255)를 측정하자.</div>
+      <div class="is2312-btns mt8"><button class="btn" data-o="conn">마이크로비트 연결</button><button class="btn" data-o="run">측정 멈춤</button><button class="btn" data-o="clr">기록 지우기</button></div>
       <div class="is2312-btns mt8" data-o="ev"><button class="btn">조용한 자습</button><button class="btn">모둠 대화</button><button class="btn">의자 끄는 소리</button><button class="btn">문 세게 닫기</button><button class="btn">박수</button></div>
       <div class="ctl mt8"><div class="lbl"><span>소음 기준값</span><output data-o="th"></output></div><input type="range" min="20" max="250" step="5" value="120" data-i="th" aria-label="소음 기준값"></div>
       <output class="is2312-st" data-o="st"></output>
@@ -1012,7 +1073,8 @@ window.HARNESS_COL={ink:'#16233D',plus:'#D7263D',minus:'#1F6FD1',field:'#2E9E6A'
       let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
       const MODE = [{n: '조용한 자습', b: 22, r: 10}, {n: '모둠 대화', b: 65, r: 16}];
       const EV = {2: {n: '의자 끄는 소리', v: [150, 140]}, 3: {n: '문 세게 닫기', v: [232]}, 4: {n: '박수', v: [118, 124, 112]}};
-      let mode = 0, queue = [], data = [], run = true, over = 0, last = '조용한 자습';
+      let mode = 0, queue = [], data = [], run = true, last = '조용한 자습';
+      let real = null; // 마이크로비트 연결 상태 {port, reader}
       const sample = () => queue.length ? queue.shift() : Math.round(MODE[mode].b + (rnd() - 0.5) * 2 * MODE[mode].r);
       // 시작 기록: 자습 → 대화 → 의자 소리
       for (let i = 0; i < 30; i++) { if (i === 14) mode = 1; if (i === 24) queue.push(150, 140); data.push(sample()); }
@@ -1023,7 +1085,7 @@ window.HARNESS_COL={ink:'#16233D',plus:'#D7263D',minus:'#1F6FD1',field:'#2E9E6A'
         const th = +I('th').value; O('th').textContent = String(th);
         g.innerHTML = '';
         API.mk('rect', {x: 0, y: 0, width: 560, height: 440, rx: 12, fill: '#F7F9FB'}, g);
-        T(g, 20, 30, '소리 크기 (최근 40초, 1초 간격)', {size: 17, weight: 700});
+        T(g, 20, 30, real ? '소리 크기 — 마이크로비트 실제 측정 (최근 40개)' : '소리 크기 (최근 40초, 1초 간격, 가상)', {size: 17, weight: 700, fill: real ? GR : API.COL.ink});
         const X0 = 56, Y0 = 300, H = 240, BW = 12;
         API.mk('line', {x1: X0, y1: Y0, x2: 540, y2: Y0, stroke: MU, 'stroke-width': 2}, g);
         API.mk('line', {x1: X0, y1: Y0, x2: X0, y2: Y0 - H - 6, stroke: MU, 'stroke-width': 2}, g);
@@ -1046,21 +1108,58 @@ window.HARNESS_COL={ink:'#16233D',plus:'#D7263D',minus:'#1F6FD1',field:'#2E9E6A'
         API.mk('rect', {x: 420, y: 318, width: 112, height: 112, rx: 10, fill: '#1B1B1B'}, g);
         (alarm ? FROWN : HEART).forEach((row, r) => [...row].forEach((c, k) => API.mk('rect', {x: 430 + k * 19, y: 328 + r * 19, width: 13, height: 13, rx: 2, fill: c === '1' ? '#FF3B3B' : '#3A2A2A'}, g)));
         if (alarm) T(g, 404, 340, '♪', {size: 26, anchor: 'end', fill: RD, weight: 700});
-        O('st').textContent = run ? `측정 중 — 지금 상황: ${last}` : '측정 멈춤';
+        O('st').textContent = real ? (run ? '마이크로비트 연결됨 — 실제 소리 측정 중' : '마이크로비트 연결됨 — 기록 멈춤') : run ? `가상 측정 중 — 지금 상황: ${last}` : '측정 멈춤';
         O('msg').textContent = alarm ? `${cur} > 기준값 ${th} → 경보가 울린다. 기준값을 바꾸면 경보가 울리는 소리가 달라진다.`
           : cnt === 0 ? `최근 40초 동안 기준값 ${th}을 넘은 소리가 없다. 기준값이 너무 높으면 큰 소음도 놓칠 수 있다.`
           : `기준값 ${th}보다 큰 소리가 ${cnt}초 있었다(빨간 막대). 어떤 소리가 기준값을 넘는지 확인해 보자.`;
       }
-      function tick(){ data.push(sample()); if (data.length > 200) data.shift(); draw(); }
-      let id = setInterval(() => { if (run && document.body.contains(root)) tick(); }, 500);
+      function push(v){ data.push(Math.max(0, Math.min(255, Math.round(v)))); if (data.length > 200) data.shift(); draw(); }
+      function tick(){ push(sample()); }
+      let id = setInterval(() => { if (run && !real && document.body.contains(root)) tick(); }, 500);
       O('run').addEventListener('click', () => { run = !run; O('run').textContent = run ? '측정 멈춤' : '측정 시작'; draw(); });
       O('clr').addEventListener('click', () => { data = [0]; draw(); });
       O('ev').querySelectorAll('button').forEach((b, i) => b.addEventListener('click', () => {
+        if (real) { O('msg').textContent = '마이크로비트로 측정하는 중이다. 가상 소리 단추 대신 교실에서 실제로 소리를 내 보자.'; return; }
         if (i < 2) { mode = i; last = MODE[i].n; } else { queue.push(...EV[i].v); last = EV[i].n; }
         if (!run) tick(); else draw();
       }));
       I('th').addEventListener('input', draw);
-      root._is2312noise = {tick, set: v => { data.push(v); draw(); }};
+      /* 실제 마이크로비트 V2 연결(Web Serial, USB). 마이크로비트 프로그램:
+         무한 반복 { 시리얼 출력(줄 바꿈) 소리 크기; 일시 중지 1000 ms } — MakeCode 기본 통신 속도 115200 */
+      const say = t => { O('msg').textContent = t; };
+      async function disconnect(){
+        const r = real; real = null;
+        O('conn').textContent = '마이크로비트 연결'; O('conn').classList.remove('on');
+        if (r) { try { r.stop = true; await r.reader.cancel(); } catch (e) {} try { r.reader.releaseLock(); } catch (e) {} try { await r.port.close(); } catch (e) {} }
+        draw();
+      }
+      async function connect(){
+        if (!('serial' in navigator)) { say('이 브라우저는 USB 연결(Web Serial)을 지원하지 않는다. 컴퓨터의 크롬이나 엣지에서 열어 보자. 가상 소리로는 계속 해 볼 수 있다.'); return; }
+        let port;
+        try { port = await navigator.serial.requestPort(); }
+        catch (e) { say('연결할 장치를 고르지 않았다. 다시 ‘마이크로비트 연결’을 누르고 목록에서 mbed Serial Port 또는 BBC micro:bit을 골라 보자.'); return; }
+        try { await port.open({baudRate: 115200}); }
+        catch (e) { say('포트를 열 수 없다. MakeCode 창이 마이크로비트와 연결되어 있으면 그 창을 닫거나 연결을 끊은 뒤 다시 눌러 보자.'); return; }
+        const reader = port.readable.getReader(), dec = new TextDecoder();
+        real = {port, reader, stop: false}; const me = real;
+        data = []; run = true; O('run').textContent = '측정 멈춤';
+        O('conn').textContent = '연결 끊기'; O('conn').classList.add('on');
+        say('연결되었다. 마이크로비트가 1초마다 보내는 소리 크기를 기록한다. 값이 들어오지 않으면 마이크로비트에 측정 프로그램을 넣었는지 확인하자.');
+        draw();
+        let buf = '';
+        try {
+          while (!me.stop) {
+            const {value, done} = await reader.read();
+            if (done) break;
+            buf += dec.decode(value, {stream: true});
+            const lines = buf.split(/\r?\n/); buf = lines.pop();
+            lines.forEach(l => { const v = parseFloat(l); if (!isNaN(v) && run && real === me) push(v); });
+          }
+        } catch (e) { if (real === me) say('마이크로비트 연결이 끊겼다. USB 케이블을 확인하고 다시 연결해 보자.'); }
+        if (real === me) disconnect();
+      }
+      O('conn').addEventListener('click', () => { real ? disconnect() : connect(); });
+      root._is2312noise = {tick, set: push};
       draw();
     },
 

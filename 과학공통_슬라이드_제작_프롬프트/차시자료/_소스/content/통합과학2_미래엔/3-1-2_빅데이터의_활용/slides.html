@@ -247,13 +247,73 @@
   <p class="small c-muted mt8">코딩 블록 모양은 블록형 코딩 화면을 단순하게 나타낸 것이다(지도서 228쪽 단계 ③–⑥).</p>
 </section>
 
+<!-- ════════ 16a. 마이크로비트 준비물 ════════ -->
+<section class="slide" data-sec="02 · 탐구 통2-탐10" data-title="마이크로비트 실측: 준비물">
+  <h2><span class="tag ex">실험실</span>마이크로비트로 실제 소리 측정하기 — 준비물</h2>
+  <table class="tight">
+    <thead><tr><th style="width:260px">준비물</th><th>확인할 점</th></tr></thead>
+    <tbody>
+      <tr><td>마이크로비트 <b><span data-audit="skip">V2</span></b></td><td class="l">마이크가 들어 있는 <span data-audit="skip">V2</span>여야 한다(<span data-audit="skip">V1</span>은 마이크가 없음). 앞면 금색 로고 옆에 마이크 표시등이 있으면 <span data-audit="skip">V2</span>이다. 소리 센서는 따로 필요 없다.</td></tr>
+      <tr><td>마이크로 5핀 USB 케이블</td><td class="l"><b>데이터 전송</b>이 되는 케이블(충전 전용 ×). 컴퓨터에 USB-C 단자만 있으면 C to 마이크로 5핀 케이블. 1m 정도가 편하다.</td></tr>
+      <tr><td>컴퓨터 + 크롬·엣지</td><td class="l">윈도·맥·크롬북의 <b>크롬 또는 엣지</b>에서 이 슬라이드를 연다. 아이패드, 사파리, 파이어폭스는 USB 연결을 지원하지 않는다.</td></tr>
+      <tr><td>인터넷(처음 한 번)</td><td class="l">MakeCode(makecode.microbit.org)에서 측정 프로그램을 마이크로비트에 넣을 때 필요하다. 건전지는 필요 없다(USB로 전원 공급).</td></tr>
+    </tbody>
+  </table>
+  <div class="card tip mt16"><p class="f21">소리 크기는 1초마다 0–255 사이의 <b>단위 없는 값</b>으로 전송된다. 기준값을 정할 때는 소음 측정기(dB) 값과 함께 비교해 보자.</p></div>
+</section>
+
+<!-- ════════ 16b. 마이크로비트 연결 방법 ════════ -->
+<section class="slide" data-sec="02 · 탐구 통2-탐10" data-title="마이크로비트 실측: 연결 방법">
+  <h2><span class="tag ex">실험실</span>마이크로비트 연결 방법</h2>
+  <div class="row">
+    <div class="col stack">
+      <ol class="f21" style="margin:0;padding-left:28px;line-height:1.55">
+        <li>makecode.microbit.org에 접속해 <b>새 프로젝트</b>를 만든다.</li>
+        <li>오른쪽 프로그램을 만든다. 시리얼 출력 블록은 <b>고급 → 시리얼</b>에 있다.</li>
+        <li>USB 케이블로 마이크로비트를 연결하고 <b>다운로드</b>를 누른다. (내려받은 .hex 파일을 MICROBIT 드라이브에 끌어다 놓아도 된다.)</li>
+        <li><b>MakeCode 창을 닫는다.</b> 열려 있으면 연결이 겹친다.</li>
+        <li>‘교실 소리 측정기’ 실험실에서 <b>‘마이크로비트 연결’</b>을 누르고, 목록에서 <b>micro:bit</b> 또는 <b>mbed Serial Port</b>가 들어간 항목을 골라 <b>연결</b>을 누른다.</li>
+        <li>그래프 제목이 ‘마이크로비트 실제 측정’으로 바뀌면 교실에서 소리를 내며 측정한다. 끝나면 <b>‘연결 끊기’</b>.</li>
+      </ol>
+    </div>
+    <div class="col stack" style="flex:0 0 470px">
+      <div class="is2312-code f21">
+        <div><span class="blk" style="background:#1F6FD1">무한 반복 실행</span></div>
+        <div class="in"><span class="blk" style="background:#6B4FBB">시리얼 출력(줄 바꿈): 소리 크기</span></div>
+        <div class="in"><span class="blk" style="background:#1F6FD1">일시 중지 1000 ms</span></div>
+      </div>
+      <p class="small c-muted mt8">자바스크립트 화면에 붙여 넣어도 된다.</p>
+      <pre class="card" style="margin:4px 0 0;padding:8px 12px;white-space:pre;font-family:monospace;font-size:17px;line-height:1.45">basic.forever(function () {
+  serial.writeLine("" + input.soundLevel())
+  basic.pause(1000)
+})</pre>
+    </div>
+  </div>
+  <div class="card tip mt12"><p class="f21">연결이 안 되면 다음 장의 ‘연결이 안 될 때’를 확인하자.</p></div>
+</section>
+
+<!-- ════════ 16c. 연결이 안 될 때 ════════ -->
+<section class="slide" data-sec="02 · 탐구 통2-탐10" data-title="마이크로비트 실측: 연결이 안 될 때">
+  <h2><span class="tag ex">실험실</span>연결이 안 될 때</h2>
+  <table class="tight">
+    <thead><tr><th style="width:400px">증상</th><th>해결 방법</th></tr></thead>
+    <tbody>
+      <tr><td class="l" style="width:400px">‘마이크로비트 연결’ 목록에 장치가 없다</td><td class="l">케이블이 충전 전용인지 확인하고 다른 케이블·USB 단자로 바꿔 본다.</td></tr>
+      <tr><td class="l">‘포트를 열 수 없다’고 나온다</td><td class="l">MakeCode 창이 마이크로비트와 연결되어 있다 → 그 창을 닫고 다시 누른다.</td></tr>
+      <tr><td class="l">연결됐는데 그래프가 움직이지 않는다</td><td class="l">측정 프로그램을 넣지 않았거나 다른 프로그램이 들어 있다 → 다음 장의 프로그램을 다시 내려받는다.</td></tr>
+      <tr><td class="l">값이 거의 변하지 않는다</td><td class="l"><span data-audit="skip">V1</span> 보드인지 확인한다. 마이크(앞면 위쪽 작은 구멍)를 손으로 막지 않는다.</td></tr>
+    </tbody>
+  </table>
+  <p class="small c-muted mt12">학교 컴퓨터에서 USB 장치 사용을 막아 둔 경우에는 연결되지 않을 수 있다. 수업 전에 한 대로 먼저 시험해 보자. 연결이 어려우면 가상 소리로 탐구를 진행한다.</p>
+</section>
+
 <!-- ════════ 16. 실험실: 소음 측정 ════════ -->
 <section class="slide" data-sec="02 · 탐구 통2-탐10" data-title="실험실: 실시간 소음 측정">
   <h2><span class="tag ex">실험실</span>교실 소리 측정기와 소음 경보 장치</h2>
   <div class="lab" data-lab="is2312noise">
     <div class="lab-ctl">
-      <div class="small">교실에서 소리를 내고, 소리 크기(0–255)가 1초마다 기록되는 것을 관찰하자.</div>
-      <div class="is2312-btns mt8"><button class="btn" data-o="run">측정 멈춤</button><button class="btn" data-o="clr">기록 지우기</button></div>
+      <div class="small">가상 소리로 해 보거나, 마이크로비트 <span data-audit="skip">V2</span>를 USB로 연결해 실제 소리(0–255)를 측정하자.</div>
+      <div class="is2312-btns mt8"><button class="btn" data-o="conn">마이크로비트 연결</button><button class="btn" data-o="run">측정 멈춤</button><button class="btn" data-o="clr">기록 지우기</button></div>
       <div class="is2312-btns mt8" data-o="ev"><button class="btn">조용한 자습</button><button class="btn">모둠 대화</button><button class="btn">의자 끄는 소리</button><button class="btn">문 세게 닫기</button><button class="btn">박수</button></div>
       <div class="ctl mt8"><div class="lbl"><span>소음 기준값</span><output data-o="th"></output></div><input type="range" min="20" max="250" step="5" value="120" data-i="th" aria-label="소음 기준값"></div>
       <output class="is2312-st" data-o="st"></output>
