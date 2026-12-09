@@ -1,0 +1,5 @@
+{"findings":[
+{"slide":12,"severity":"minor","rule":"표기","problem":"확인 문제 01 밑줄 친 화학식이 \\ce 안 \\underline 때문에 기울임체로 표시됨","fix":"\\underline{\\ce{..}}로 바깥에서 밑줄 처리"},
+{"slide":4,"severity":"minor","rule":"성취기준","problem":"[10통과2-01-03] 문구가 공식 문구와 다름","fix":"공식 문구로 교체"},
+{"slide":17,"severity":"info","rule":"정답","problem":"43쪽 스스로 확인하기·해 보기 정답이 지도서 추출문에서 깨져 있음","fix":"교과서 본문으로 판단하고 plan.md 확인 필요에 기록"}
+],"summary":"내용 3건 반영. 산소/전자 이동 정의, 동시성, 계수 1:2 설명, 뷰테인 원자 수 검산 확인."}
