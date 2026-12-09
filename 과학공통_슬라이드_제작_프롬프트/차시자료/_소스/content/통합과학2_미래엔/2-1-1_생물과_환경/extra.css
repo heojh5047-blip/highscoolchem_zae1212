@@ -1,0 +1,16 @@
+/* 2-1-1 생물과 환경 — 덱 전용 (.is2211-) */
+.slide.cover h1.is2211-h1{font-size:88px}
+.is2211-btns{display:flex;flex-wrap:wrap;gap:6px}
+.is2211-btns .btn{font-size:19px;padding:5px 12px}
+.is2211-btns .btn.on{background:#2E9E6A;color:#fff;border-color:#2E9E6A}
+.is2211-btns .btn.ok{background:#EAF6EF;border-color:#9FD3B5;color:#1B2430}
+.is2211-msg{display:block;font-size:19px;line-height:1.45;margin-top:8px}
+.is2211-pr{color:#2E9E6A;font-weight:700}
+.is2211-co{color:#E08A2C;font-weight:700}
+.is2211-de{color:#8E6A3E;font-weight:700}
+.is2211-ab{color:#1F6FD1;font-weight:700}
+.stage.is2211-bio{background:#F1F9F4;border-color:#BFE3CE}
+.stage.is2211-abio{background:#F2F7FD;border-color:#BFD8F5}
+.is2211-warn{border-color:#E5A0A8;background:#FFF6F7}
+.stages.is2211-c4{grid-template-columns:repeat(4,1fr)}
+.stages.is2211-c5{grid-template-columns:repeat(5,1fr)}
