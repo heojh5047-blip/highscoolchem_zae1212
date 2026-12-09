@@ -1,0 +1,6 @@
+/* 1-1-2 생물의 진화 — 덱 전용 (.is2112-) */
+.slide.cover h1.is2112-h1{font-size:96px}
+.is2112-btns{display:flex;flex-wrap:wrap;gap:6px}
+.is2112-btns .btn{font-size:19px;padding:5px 12px}
+.is2112-btns .btn.on{background:#2E9E6A;color:#fff;border-color:#2E9E6A}
+.is2112-msg{display:block;font-size:19px;line-height:1.45;margin-top:8px}

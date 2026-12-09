@@ -1,0 +1,1 @@
+{"findings":[{"slide":4,"severity":"low","rule":"D8","problem":"큰달맞이꽃 위쪽 잘림","fix":"viewBox 조정 — 반영"},{"slide":10,"severity":"med","rule":"겹침","problem":"실험실 막대 넘침·비율 라벨 겹침","fix":"막대 폭·라벨 줄임 — 반영"},{"slide":12,"severity":"low","rule":"줄넘침","problem":"흐름 상자 두 줄","fix":"문구 줄임 — 반영"}],"summary":"전체 캡처 확인, 자동 점검 0·콘솔 0, motion 0, ask 0."}
