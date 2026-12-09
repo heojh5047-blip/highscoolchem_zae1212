@@ -1,0 +1,1 @@
+{"findings":[{"slide":4,"severity":"minor","rule":"D8","problem":"'생태계', '비생물' 라벨이 그림 밖으로 잘림","fix":"viewBox 확장"},{"slide":4,"severity":"minor","rule":"3.2","problem":"'비생물' 라벨 16px 미만","fix":"18로"},{"slide":6,"severity":"minor","rule":"가독성","problem":"'반사 30'이 반사 화살표와 겹침","fix":"라벨 위치 이동"}],"summary":"20장 렌더, 자동 점검 0건, 콘솔 오류 0."}
