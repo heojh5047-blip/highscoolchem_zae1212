@@ -1,0 +1,14 @@
+/* 2-1-2 생태계평형 — 덱 전용 (.is2212-) */
+.slide.cover h1.is2212-h1{font-size:88px}
+.is2212-btns{display:flex;flex-wrap:wrap;gap:6px}
+.is2212-btns .btn{font-size:19px;padding:5px 12px}
+.is2212-btns .btn.on{background:#2E9E6A;color:#fff;border-color:#2E9E6A}
+.is2212-msg{display:block;font-size:19px;line-height:1.45;margin-top:8px}
+.is2212-p{color:#2E9E6A;font-weight:700}
+.is2212-c1{color:#C99A06;font-weight:700}
+.is2212-c2{color:#1F6FD1;font-weight:700}
+.is2212-c3{color:#C2416B;font-weight:700}
+.is2212-warn{border-color:#E5A0A8;background:#FFF6F7}
+.stages.is2212-c4{grid-template-columns:repeat(4,1fr)}
+.is2212-rec{font-size:17px}
+.is2212-rec td{padding:2px 6px}
