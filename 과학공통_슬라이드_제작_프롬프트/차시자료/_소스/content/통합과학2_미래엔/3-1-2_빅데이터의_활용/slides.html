@@ -1,0 +1,582 @@
+<!-- ════════ 1. 표지 ════════ -->
+<section class="slide cover" data-sec="Ⅲ. 과학과 미래 사회" data-title="표지">
+  <div class="cover-text">
+    <div class="kicker">Ⅲ-1 과학의 유용성과 빅데이터의 활용 › 02</div>
+    <h1 class="is2312-h1">빅데이터의<br><span class="acc">활용</span></h1>
+    <p class="sub">태풍 예측에서 교실 소음 측정까지</p>
+    <p class="meta">고등학교 통합과학2 134–141쪽</p>
+  </div>
+  <svg class="cover-fig" viewBox="0 0 540 540" data-audit="skip" aria-label="수많은 데이터 점이 모여 막대그래프와 태풍 경로 예측선이 된다">
+    <circle cx="270" cy="270" r="250" fill="#EEF3F8"/>
+    <g data-anim="fade" fill="#8EC3EA">
+      <circle cx="120" cy="150" r="7"/><circle cx="150" cy="120" r="5"/><circle cx="180" cy="160" r="6"/><circle cx="210" cy="110" r="5"/><circle cx="240" cy="140" r="7"/><circle cx="270" cy="100" r="5"/><circle cx="300" cy="150" r="6"/><circle cx="330" cy="115" r="5"/><circle cx="360" cy="145" r="7"/><circle cx="390" cy="105" r="5"/><circle cx="420" cy="140" r="6"/>
+      <circle cx="135" cy="190" r="5"/><circle cx="195" cy="200" r="6"/><circle cx="255" cy="185" r="5"/><circle cx="315" cy="195" r="6"/><circle cx="375" cy="185" r="5"/><circle cx="405" cy="200" r="6"/>
+    </g>
+    <g data-anim="pop" data-o="270,330">
+      <rect x="140" y="330" width="40" height="80" rx="4" fill="#1F6FD1"/><rect x="200" y="290" width="40" height="120" rx="4" fill="#1F6FD1"/><rect x="260" y="250" width="40" height="160" rx="4" fill="#2E9E6A"/><rect x="320" y="300" width="40" height="110" rx="4" fill="#1F6FD1"/><rect x="380" y="270" width="40" height="140" rx="4" fill="#1F6FD1"/>
+      <path d="M120 410 L440 410" stroke="#5B6B7F" stroke-width="4"/>
+    </g>
+    <g data-anim="fade" data-delay=".5"><path d="M110 470 Q270 430 440 470" fill="none" stroke="#D7263D" stroke-width="6" stroke-dasharray="14 10" stroke-linecap="round"/></g>
+  </svg>
+</section>
+
+<!-- ════════ 2. 학습 목표 ════════ -->
+<section class="slide" data-sec="02 빅데이터의 활용" data-title="학습 목표">
+  <h2>학습 목표</h2>
+  <div class="std"><span class="code">[10통과2-03-02]</span> 빅데이터를 과학·기술·사회에서 사용하고 있는 사례를 조사하고, 빅데이터 활용의 장점과 문제점을 추론할 수 있다.</div>
+  <ol class="goals">
+    <li>빅데이터를 과학·기술·사회에서 사용하고 있는 사례를 조사할 수 있다.</li>
+    <li>빅데이터 활용의 장점과 문제점을 설명할 수 있다.</li>
+  </ol>
+  <h3 class="mt16">오늘의 흐름</h3>
+  <div class="flow">
+    <div class="fnode">빅데이터의 축적과 활용</div><div class="farr">→</div>
+    <div class="fnode">장점과 문제점</div><div class="farr">→</div>
+    <div class="fnode hl">탐구: 실시간 소음 데이터 측정</div><div class="farr">→</div>
+    <div class="fnode">중단원 마무리</div>
+  </div>
+</section>
+
+<!-- ════════ 3. 도입 ════════ -->
+<section class="slide" data-sec="02 빅데이터의 활용 · 도입" data-title="도입: 태풍 경로 예측">
+  <h2>태풍의 경로를 어떻게 미리 알까?</h2>
+  <div class="row">
+    <div class="col" style="flex:0 0 440px">
+      <svg class="fig" viewBox="0 0 440 300" style="width:440px" aria-label="바다 위 태풍이 북서쪽으로 움직이고, 앞쪽으로 점점 넓어지는 예측 범위가 그려져 있다">
+        <rect x="0" y="0" width="440" height="300" rx="14" fill="#EAF3FB"/>
+        <path d="M300 0 L300 60 Q330 90 310 140 Q290 190 330 230 L440 230 L440 0 Z" fill="#DCEBC9"/>
+        <path d="M150 230 Q190 190 250 150 L300 120 L320 60 L250 150 Z" fill="#F6C6CF" opacity=".6"/>
+        <path d="M90 250 Q130 225 150 230 Q200 190 260 140" fill="none" stroke="#D7263D" stroke-width="4" stroke-dasharray="10 8"/>
+        <g data-anim="spin" data-o="90,250"><circle cx="90" cy="250" r="16" fill="none" stroke="#1F6FD1" stroke-width="5"/><path d="M90 234 Q110 238 106 250 M90 266 Q70 262 74 250" stroke="#1F6FD1" stroke-width="5" fill="none"/></g>
+        <text class="tex" x="118" y="276" data-mix="현재 위치" data-size="17" fill="#1F6FD1"></text>
+        <text class="tex" x="200" y="110" data-mix="예측 범위" data-size="17" fill="#D7263D"></text>
+      </svg>
+    </div>
+    <div class="col stack">
+      <p class="f22">오늘날은 태풍의 경로를 과거보다 더 정확하게 예측하여 태풍에 대비할 수 있다.</p>
+      <div class="card q mt12"><p class="f22"><b>Q</b> 태풍의 경로를 과거보다 더 정확하게 예측할 수 있는 까닭은 무엇일까?</p></div>
+      <div class="card tip mt12 step"><p class="f21"><b>예시</b> 과거보다 태풍의 경로와 관련된 <b>많은 양의 데이터</b>가 확보되어 있고, 이 데이터를 빠르고 정확하게 <b>분석하는 기술</b>이 개발되었기 때문이다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 4. 빅데이터 ════════ -->
+<section class="slide" data-sec="02 빅데이터의 활용" data-title="빅데이터란">
+  <h2>빅데이터란?</h2>
+  <p class="f22">태풍의 경로나 내일의 날씨 등을 예측하려면 데이터가 필요하고, <b>데이터의 양이 많을수록 예측은 더 정확</b>해진다.</p>
+  <div class="row mt12">
+    <div class="col card"><h3>빅데이터</h3><p class="f21">매우 많은 양의 데이터로 이루어진 것. 일기 예보에 빅데이터가 활용된다.</p></div>
+    <div class="col card"><h3>분석하면?</h3><p class="f21">빅데이터를 분석하면 <b>의미 있는 정보</b>를 얻을 수 있다.</p></div>
+    <div class="col card"><h3>저장·분석 도구</h3><p class="f21"><b>슈퍼컴퓨터</b>와 <b>인공지능</b>이 이용된다.</p></div>
+  </div>
+  <div class="flow mt16"><div class="fnode">많은 데이터 수집</div><div class="farr">→</div><div class="fnode">슈퍼컴퓨터·인공지능으로 분석</div><div class="farr">→</div><div class="fnode hl">의미 있는 정보·예측</div></div>
+  <div class="card tip mt16"><p class="f21"><span class="tag alt">디지털 탐색</span> 기상청 기상자료개방포털(data.kma.go.kr)의 ‘데이터 – 날씨 이슈별 데이터 – 태풍’에서 우리나라 주변 태풍 경로의 빅데이터를 찾아보자.</p></div>
+</section>
+
+<!-- ════════ 5. 실험실: 데이터 양과 예측 ════════ -->
+<section class="slide" data-sec="02 빅데이터의 활용" data-title="실험실: 데이터 양과 예측">
+  <h2><span class="tag ex">실험실</span>데이터가 많을수록 예측이 좁아질까?</h2>
+  <div class="lab" data-lab="is2312pred">
+    <div class="lab-ctl">
+      <div class="ctl"><div class="lbl"><span>분석한 과거 태풍 자료 수</span><output data-o="n"></output></div><input type="range" min="0" max="6" step="1" value="1" data-i="k" aria-label="분석한 과거 태풍 자료 수"></div>
+      <div class="is2312-btns mt8"><button class="btn" data-o="real">실제 경로 보기</button></div>
+      <output class="kind is2312-msg" data-o="msg"></output>
+      <p class="small c-muted mt8">예측 범위의 폭은 원리를 보이기 위한 모형값이다(실제 예보 수치 아님).</p>
+    </div>
+    <div class="lab-fig" style="width:563px;height:443px">
+      <svg viewBox="0 0 560 440" width="560" height="440" aria-label="태풍의 현재 위치에서 여러 갈래의 예측 경로가 퍼져 나간다. 분석한 자료 수가 많아질수록 예측 경로가 좁게 모인다"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 6. 축적과 활용 ════════ -->
+<section class="slide" data-sec="02 빅데이터의 활용" data-title="빅데이터의 축적과 활용">
+  <h2>빅데이터의 축적과 활용 <span class="small c-muted">그림 Ⅲ-2</span></h2>
+  <p class="f22">현대에는 많은 정보를 <b>디지털로 전환</b>하여 대량으로 축적할 수 있게 되었고, 다양한 분야에서 빅데이터를 활용한다.</p>
+  <div class="stages c2 mt12">
+    <div class="card"><h3><span class="tag ink">축적</span> 과학 실험</h3><p class="f21">수많은 과학 실험으로 얻어진 실험 결과가 빅데이터로 축적된다.</p></div>
+    <div class="card"><h3><span class="tag ink">축적</span> 유전체 연구</h3><p class="f21">다양한 생물의 유전체 연구 자료가 빅데이터로 축적된다.</p></div>
+    <div class="card"><h3><span class="tag">활용</span> 번역</h3><p class="f21">외국어를 상황에 알맞게 번역하기 위해 언어 빅데이터가 활용된다.</p></div>
+    <div class="card"><h3><span class="tag">활용</span> 상품 추천</h3><p class="f21">유용한 상품 정보를 제공하기 위해 상품 구매 빅데이터가 활용된다.</p></div>
+  </div>
+</section>
+
+<!-- ════════ 7. 전문 분야와 일상 ════════ -->
+<section class="slide" data-sec="02 빅데이터의 활용" data-title="전문 분야와 일상생활">
+  <h2>전문 분야에서 일상생활까지</h2>
+  <div class="row">
+    <div class="col card"><h3>전문 분야</h3><p class="f21">과학 실험, 생물의 유전체 분석, 신약 개발, 기상 관측 등</p><p class="f21 mt8"><b>예</b> 기존의 약물과 화학 물질에 대한 빅데이터를 분석하면 <b>짧은 기간에 신약</b>을 개발할 수 있다.</p></div>
+    <div class="col card"><h3>일상생활</h3><p class="f21">기상 빅데이터 → 일기 예보<br>언어 빅데이터 → 인공지능 번역기<br>상품 구매 빅데이터 → 추천 상품 정보<br>교통 정보 → 길 안내 서비스</p></div>
+  </div>
+  <div class="card q mt16"><p class="f22"><b>Q</b> 전문 분야 이외에 일상생활에서 빅데이터를 활용하는 사례에는 어떤 것이 있을까?</p></div>
+  <p class="f21 mt8 step"><b>예</b> 동영상 추천, 음악 추천, 실시간 교통 정보, 산불 감시, 소비 성향을 반영한 신상품 개발 등</p>
+</section>
+
+<!-- ════════ 8. 장점과 문제점 ════════ -->
+<section class="slide" data-sec="02 빅데이터의 활용" data-title="장점과 문제점">
+  <h2>빅데이터 활용의 장점과 문제점</h2>
+  <div class="row">
+    <div class="col card tip"><h3>장점</h3><p class="f22">다양한 <b>예측</b>을 가능하게 해 준다.</p></div>
+    <div class="col card" style="border-color:#E5A0A8;background:#FFF6F7"><h3>문제점</h3><p class="f22">정확하지 않은 정보가 수집되거나 <b>개인 정보</b>가 유출될 수 있다.</p></div>
+  </div>
+  <h3 class="mt16">예: 통화 기록 빅데이터</h3>
+  <div class="flow"><div class="fnode">통화 기록 빅데이터 분석</div><div class="farr">→</div><div class="fnode">유동 인구 예측</div><div class="farr">→</div><div class="fnode hl">효율적인 교통 정책 수립</div></div>
+  <div class="flow mt8"><div class="fnode">이 과정에서 개인의 통화 기록 유출</div><div class="farr">→</div><div class="fnode">사생활 침해 등의 피해</div></div>
+  <div class="card mt16"><p class="f22">따라서 <b>장점을 살리고 문제점을 줄이면서</b> 빅데이터를 올바르게 활용하는 방안을 찾아 실천해 나가야 한다.</p></div>
+</section>
+
+<!-- ════════ 9. 스스로 확인하기 ════════ -->
+<section class="slide" data-sec="02 · 확인하기" data-title="스스로 확인하기 (135쪽)">
+  <h2><span class="tag q">스스로 확인하기</span>빅데이터의 활용</h2>
+  <p class="f22">➊ 일기 예보에는 매우 많은 양의 데이터로 이루어진 (<span class="blank"><span class="step">빅데이터</span></span>)이/가 활용된다.</p>
+  <p class="f22 mt12">➋ 빅데이터는 과학, 의학, 산업 등의 일부 전문 분야에서 활용되고 있으며, 일상생활에서는 활용되지 않는다. (◯, ×) <span class="step">→ <span class="ans">×</span> 길 안내, 번역, 상품 추천 등 일상생활에서도 활용된다.</span></p>
+  <h3 class="mt28">확인 문제</h3>
+  <p class="f22">① 빅데이터를 저장하고 분석하는 데 이용되는 것 2가지는? <span class="step">→ <span class="ans">슈퍼컴퓨터, 인공지능</span></span></p>
+  <p class="f22 mt8">② 빅데이터를 수집할 때 생길 수 있는 문제점 2가지는? <span class="step">→ <span class="ans">정확하지 않은 정보의 수집, 개인 정보 유출</span></span></p>
+</section>
+
+<!-- ════════ 10. 해 보기 ════════ -->
+<section class="slide" data-sec="02 · 해 보기" data-title="해 보기: 빅데이터 활용 사례 조사">
+  <h2><span class="tag">해 보기</span>빅데이터의 활용 사례 조사 및 장점과 문제점 추론하기</h2>
+  <p class="small c-muted">탐구 능력 · 문제 해결 능력 | 준비물: 스마트 기기, 참고 도서</p>
+  <p class="f22 mt8">1. 디지털 빅데이터가 일상생활에서 활용되는 사례 중에서 1가지를 조사하여 정리한 뒤 공유 플랫폼에 올려 보자.</p>
+  <div class="chips mt8"><button class="chk">길 안내 서비스</button><button class="chk">인공지능 번역기</button><button class="chk">소비 성향을 반영한 신상품 개발</button></div>
+  <p class="f22 mt16">2. 조사한 내용을 바탕으로 하여 빅데이터 활용의 장점과 문제점을 추론하고 정리해 보자.</p>
+  <div class="row mt8">
+    <div class="col stack"><h3>조사한 사례</h3><div class="board" style="min-height:120px"></div></div>
+    <div class="col stack"><h3>장점 / 문제점</h3><div class="board" style="min-height:120px"></div></div>
+  </div>
+  <p class="small c-muted mt8">도움말: 사례를 찾기 어려우면 위 3가지 예시 중 하나를 골라 조사한다. 카드 뉴스, 포스터, 영상으로 만들어 공유해도 좋다.</p>
+</section>
+
+<!-- ════════ 11. 해 보기 결과 ════════ -->
+<section class="slide" data-sec="02 · 해 보기" data-title="해 보기: 예시 답안">
+  <h2><span class="tag">해 보기</span>장점과 문제점 정리 예시</h2>
+  <table class="tight">
+    <thead><tr><th style="width:200px">사례</th><th>빅데이터의 활용</th></tr></thead>
+    <tbody>
+      <tr><td>길 안내 서비스</td><td class="l">많은 차량의 위치·속도 데이터로 막히는 길을 피하는 경로와 도착 시간을 예측한다.</td></tr>
+      <tr><td>인공지능 번역기</td><td class="l">언어 빅데이터를 학습해 외국어를 상황에 알맞게 번역한다.</td></tr>
+      <tr><td>신상품 개발</td><td class="l">소비자의 구매 기록을 분석해 소비 성향에 맞는 상품을 만든다.</td></tr>
+    </tbody>
+  </table>
+  <div class="row mt12">
+    <div class="col card tip step" data-g="a"><h3>장점</h3><p class="f21">앞으로 일어날 일을 예측해 문제를 해결하는 방법을 찾을 수 있고, 개인의 성향에 맞게 결정을 내리는 데 도움을 준다.</p></div>
+    <div class="col card step" data-g="b" style="border-color:#E5A0A8;background:#FFF6F7"><h3>문제점</h3><p class="f21">수집 과정에서 원하지 않는 개인 정보가 유출될 수 있고, 빅데이터에 의한 예측이 정확하지 않을 수 있다.</p></div>
+  </div>
+  <p class="small c-muted mt8">표의 ‘빅데이터의 활용’ 설명은 수업용으로 정리한 것이다.</p>
+</section>
+
+<!-- ════════ 12. 창의력 · 펼치기 ════════ -->
+<section class="slide" data-sec="02 · 해 보기" data-title="창의력 · 펼치기">
+  <h2><span class="tag alt">창의력</span>빅데이터와 인공지능으로 무엇을 예측해 볼까?</h2>
+  <p class="f22">빅데이터와 인공지능을 활용해 분석하거나 예측하고 싶은 것을 일상생활에서 찾아 써 보자.</p>
+  <div class="board mt8" style="min-height:90px"></div>
+  <p class="f21 mt8 step"><b>예</b> 반려동물의 기분과 행동 분석 및 예측, 내 취향에 맞는 여행 경로 예측 등</p>
+  <h3 class="mt16"><span class="tag alt">펼치기</span> 빅데이터의 유용성과 올바른 활용 방안 3분 영상 <span class="small c-muted">창의성</span></h3>
+  <p class="f21">영상을 만들어 공유 플랫폼에 올리고, 친구들의 게시물에 댓글을 달면서 소통해 보자.</p>
+  <div class="card mt8 step"><p class="f21"><b>예시</b> 빅데이터는 다양한 예측을 가능하게 해 주지만, 정확하지 않은 정보가 수집되거나 개인 정보가 유출될 수 있다. 따라서 수집된 정보가 올바른지 <b>검증</b>하는 과정이 필요하며, 개인 정보 보호 조치와 <b>데이터 암호화</b> 등을 해야 한다.</p></div>
+</section>
+
+<!-- ════════ 13. 탐구 준비 ════════ -->
+<section class="slide" data-sec="02 · 탐구 통2-탐10" data-title="탐구: 목표와 준비">
+  <h2><span class="tag">탐구</span>디지털 탐구 도구를 활용한 실시간 생활 데이터 측정하기</h2>
+  <p class="small c-muted">탐구 설계 및 수행 · 의사소통과 협업 · 프로젝트</p>
+  <div class="card mt8"><p class="f21"><span class="tag ink">목표</span> 디지털 탐구 도구를 활용해 일상생활에서 발생하는 소음 데이터를 실시간으로 측정하고, 이를 바탕으로 하여 일상생활 주변의 문제를 창의적으로 해결할 수 있다.</p></div>
+  <div class="row mt12">
+    <div class="col stack">
+      <h3>문제 인식</h3>
+      <p class="f21">불규칙하게 뒤섞여 불쾌하고 시끄러운 소리를 <b>소음</b>이라고 한다. 모둠별로 학교생활에서 소음이 발생해 일어나는 피해 사례를 조사해 보자.</p>
+      <div class="board mt8" style="min-height:80px"></div>
+    </div>
+    <div class="col stack" style="flex:0 0 400px">
+      <div class="card"><h3>준비물</h3><p class="f21">스마트 기기, 마이크로프로세서를 탑재한 피지컬 컴퓨팅 기기, USB 연결선</p></div>
+      <div class="card mt8" style="border-color:#E5A0A8;background:#FFF6F7"><h3>안전</h3><p class="f21">센서나 부품을 연결할 때 손을 다치지 않도록 주의한다.</p></div>
+    </div>
+  </div>
+  <p class="small c-muted mt8">자료 수집: 국가소음정보시스템과 각 지방자치단체 누리집에서 소음 피해 사례를 찾을 수 있다.</p>
+</section>
+
+<!-- ════════ 14. 피지컬 컴퓨팅 ════════ -->
+<section class="slide" data-sec="02 · 탐구 통2-탐10" data-title="피지컬 컴퓨팅이란">
+  <h2>피지컬 컴퓨팅이란?</h2>
+  <p class="f22">센서를 통해 입력된 정보를 처리해 출력 장치를 통해 결과를 출력하는 것을 <b>피지컬 컴퓨팅</b>이라고 한다.</p>
+  <svg class="fig mt12" viewBox="0 0 1100 230" style="width:1100px" aria-label="현실 세계의 소리가 입력 장치인 소리 센서로 들어가 컴퓨팅 시스템에서 처리되고, 출력 장치인 LED와 스피커로 나와 다시 현실 세계로 돌아간다">
+    <rect x="10" y="20" width="200" height="190" rx="16" fill="#F3F8EA" stroke="#2E9E6A" stroke-width="2"/>
+    <text class="tex" x="110" y="60" data-mix="현실 세계" data-size="20" data-anchor="middle" fill="#2E9E6A"></text>
+    <text class="tex" x="110" y="120" data-mix="교실의 소리" data-size="18" data-anchor="middle"></text>
+    <text class="tex" x="110" y="150" data-mix="(의자, 문, 대화)" data-size="17" data-anchor="middle" fill="#5B6B7F"></text>
+    <rect x="300" y="20" width="500" height="190" rx="16" fill="#EEF4FA" stroke="#1F6FD1" stroke-width="2"/>
+    <text class="tex" x="550" y="56" data-mix="컴퓨팅 시스템(가상 세계)" data-size="20" data-anchor="middle" fill="#1F6FD1"></text>
+    <rect x="320" y="90" width="140" height="90" rx="10" fill="#FFFFFF" stroke="#5B6B7F" stroke-width="2"/>
+    <text class="tex" x="390" y="128" data-mix="입력 장치" data-size="18" data-anchor="middle"></text><text class="tex" x="390" y="156" data-mix="소리 센서" data-size="17" data-anchor="middle" fill="#5B6B7F"></text>
+    <rect x="480" y="90" width="140" height="90" rx="10" fill="#FFFFFF" stroke="#5B6B7F" stroke-width="2"/>
+    <text class="tex" x="550" y="128" data-mix="처리" data-size="18" data-anchor="middle"></text><text class="tex" x="550" y="156" data-mix="코딩한 프로그램" data-size="17" data-anchor="middle" fill="#5B6B7F"></text>
+    <rect x="640" y="90" width="140" height="90" rx="10" fill="#FFFFFF" stroke="#5B6B7F" stroke-width="2"/>
+    <text class="tex" x="710" y="128" data-mix="출력 장치" data-size="18" data-anchor="middle"></text><text class="tex" x="710" y="156" data-mix="LED, 스피커" data-size="17" data-anchor="middle" fill="#5B6B7F"></text>
+    <g data-arw="212,135,316,135,#2E9E6A,3"></g><g data-arw="462,135,478,135,#5B6B7F,3"></g><g data-arw="622,135,638,135,#5B6B7F,3"></g><g data-arw="802,135,886,135,#C26A00,3"></g>
+    <rect x="890" y="20" width="200" height="190" rx="16" fill="#FFF4E5" stroke="#C26A00" stroke-width="2"/>
+    <text class="tex" x="990" y="60" data-mix="결과" data-size="20" data-anchor="middle" fill="#C26A00"></text>
+    <text class="tex" x="990" y="120" data-mix="그래프 표시," data-size="18" data-anchor="middle"></text>
+    <text class="tex" x="990" y="150" data-mix="경보음·불빛" data-size="18" data-anchor="middle"></text>
+  </svg>
+  <p class="f21 mt12">피지컬 컴퓨팅 기기에 장착된 여러 가지 센서를 활용해 소리 크기 측정 이외의 활동도 할 수 있다. 센서로 주변 환경을 인식하고 네트워크로 정보를 공유하는 <b>사물 인터넷(IoT)</b> 기술의 바탕이 된다.</p>
+</section>
+
+<!-- ════════ 15. 실행 1–2 ════════ -->
+<section class="slide" data-sec="02 · 탐구 통2-탐10" data-title="실행 1–2: 소리 측정기 만들기">
+  <h2><span class="tag">탐구</span>실행 1–2 소리 측정기 만들기</h2>
+  <p class="f21">1. 마이크로프로세서를 탑재한 피지컬 컴퓨팅 기기를 코딩하는 누리집에 접속하자.</p>
+  <p class="f21 mt8">2. 피지컬 컴퓨팅 기기를 스마트 기기와 연결하고 교실의 소리 크기를 측정하는 소리 측정기를 만들어 보자.</p>
+  <div class="flow mt12">
+    <div class="fnode">① 누리집</div><div class="farr">→</div>
+    <div class="fnode hl">② 코딩(최댓값 255, 1초 간격)</div><div class="farr">→</div>
+    <div class="fnode">③ 기기 연결</div><div class="farr">→</div>
+    <div class="fnode">④ 내려받기</div>
+  </div>
+  <div class="row mt12">
+    <div class="col">
+      <div class="is2312-code f21">
+        <div><span class="blk" style="background:#1F6FD1">무한 반복 실행</span></div>
+        <div class="in"><span class="blk" style="background:#6B4FBB">그래프 그리기: 소리 크기, 최대 255</span></div>
+        <div class="in"><span class="blk" style="background:#1F6FD1">일시 중지 1000 ms</span></div>
+      </div>
+    </div>
+    <div class="col"><p class="f21">소리 크기를 1초마다 읽어 LED 화면에 막대로 그린다. 측정 데이터는 실시간으로 확인하고, 스프레드시트 파일로 내보낼 수 있다.</p></div>
+  </div>
+  <p class="small c-muted mt8">코딩 블록 모양은 블록형 코딩 화면을 단순하게 나타낸 것이다(지도서 228쪽 단계 ③–⑥).</p>
+</section>
+
+<!-- ════════ 16. 실험실: 소음 측정 ════════ -->
+<section class="slide" data-sec="02 · 탐구 통2-탐10" data-title="실험실: 실시간 소음 측정">
+  <h2><span class="tag ex">실험실</span>교실 소리 측정기와 소음 경보 장치</h2>
+  <div class="lab" data-lab="is2312noise">
+    <div class="lab-ctl">
+      <div class="small">교실에서 소리를 내고, 소리 크기(0–255)가 1초마다 기록되는 것을 관찰하자.</div>
+      <div class="is2312-btns mt8"><button class="btn" data-o="run">측정 멈춤</button><button class="btn" data-o="clr">기록 지우기</button></div>
+      <div class="is2312-btns mt8" data-o="ev"><button class="btn">조용한 자습</button><button class="btn">모둠 대화</button><button class="btn">의자 끄는 소리</button><button class="btn">문 세게 닫기</button><button class="btn">박수</button></div>
+      <div class="ctl mt8"><div class="lbl"><span>소음 기준값</span><output data-o="th"></output></div><input type="range" min="20" max="250" step="5" value="120" data-i="th" aria-label="소음 기준값"></div>
+      <output class="is2312-st" data-o="st"></output>
+      <output class="kind is2312-msg" data-o="msg"></output>
+    </div>
+    <div class="lab-fig" style="width:563px;height:443px">
+      <svg viewBox="0 0 560 440" width="560" height="440" aria-label="최근 40초 동안의 소리 크기 막대그래프와 가로 점선의 소음 기준값, 오른쪽 아래에 5×5 LED 화면이 있다. 기준값을 넘으면 막대가 빨갛게 되고 LED에 찡그린 얼굴과 경보음 표시가 나타난다"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 17. 실행 3–4 ════════ -->
+<section class="slide" data-sec="02 · 탐구 통2-탐10" data-title="실행 3–4: 그래프와 기준값">
+  <h2><span class="tag">탐구</span>실행 3–4 데이터를 그래프로, 소음 기준값 정하기</h2>
+  <p class="f21">3. 실행 2에서 만든 소리 측정기로 데이터를 수집해 그래프로 나타내 보자. <span class="small c-muted">(의자 끄는 소리, 문 여닫는 소리 등 다양한 소리를 만들어 수집)</span></p>
+  <p class="f21 mt8">4. 실행 3의 그래프를 바탕으로 하여 교실의 소음 기준값을 정해 보자.</p>
+  <div class="row mt12">
+    <div class="col card"><h3>측정값의 단위</h3><p class="f21">소리 크기의 단위는 <b>데시벨(dB)</b>이지만, 피지컬 컴퓨팅 기기는 최대 255로 정한 <b>단위 없는 측정값</b>만 보여 준다.</p></div>
+    <div class="col card"><h3>기준값 정하는 방법</h3><p class="f21">일반 소음 측정기(dB)로 측정하는 동시에 피지컬 컴퓨팅 기기의 측정값이 얼마인지 확인하면 기준값을 정하는 데 도움이 된다.</p></div>
+  </div>
+  <div class="card q mt16"><p class="f22"><b>Q</b> 실험실 그래프에서 ‘모둠 대화’는 기준값 아래, ‘의자 끄는 소리’와 ‘문 세게 닫기’는 기준값 위가 되려면 기준값을 어느 범위로 정해야 할까?</p></div>
+  <p class="f21 mt8 step"><b>예</b> 대화 측정값(약 50–80)보다 크고, 의자 소리(약 130–160)보다 작은 값. 예: 100–120</p>
+  <p class="small c-muted mt8">Q의 측정값 범위는 실험실 모형의 값이다. 실제 기기와 교실마다 다르다.</p>
+</section>
+
+<!-- ════════ 18. 실행 5 ════════ -->
+<section class="slide" data-sec="02 · 탐구 통2-탐10" data-title="실행 5: 소음 경보 장치 구상">
+  <h2><span class="tag">탐구</span>실행 5 소음 경보 장치 구상하기</h2>
+  <p class="f21">5. 실행 4에서 정한 기준값보다 큰 소음이 발생하는 경우 알람이 울리는 소음 경보 장치를 구상해 보자.</p>
+  <div class="row mt12">
+    <div class="col">
+      <div class="is2312-code f21">
+        <div><span class="blk" style="background:#1F6FD1">무한 반복 실행</span></div>
+        <div class="in"><span class="blk" style="background:#2E9E6A">만약 소리 크기 &gt; 기준값 이면</span></div>
+        <div class="in" style="margin-left:56px"><span class="blk" style="background:#6B4FBB">아이콘 출력: 찡그린 얼굴</span></div>
+        <div class="in" style="margin-left:56px"><span class="blk" style="background:#C2416B">‘도’ 소리 내기</span></div>
+        <div class="in"><span class="blk" style="background:#2E9E6A">아니면</span></div>
+        <div class="in" style="margin-left:56px"><span class="blk" style="background:#6B4FBB">아이콘 출력: 하트</span></div>
+        <div class="in" style="margin-left:56px"><span class="blk" style="background:#C2416B">모든 소리 끄기</span></div>
+        <div class="in"><span class="blk" style="background:#1F6FD1">일시 중지 → LED 화면 지우기</span></div>
+      </div>
+    </div>
+    <div class="col stack">
+      <div class="card"><h3>지도서 예시</h3><p class="f21">기준값을 30으로 하고, 기준값 이상의 소음이 나면 ‘도’ 소리와 함께 LED에 표정 이모티콘이 깜빡이고, 기준값 이하이면 소리 없이 하트가 표시된다.</p></div>
+      <div class="card tip mt8"><p class="f21">소음 경보 장치에 불이 들어오는 동시에 소리가 나도록 설정할 수도 있다. 실험실에서 기준값을 바꾸며 경보가 울리는 경우를 확인해 보자.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 19. 실행 6 · 발표 ════════ -->
+<section class="slide" data-sec="02 · 탐구 통2-탐10" data-title="실행 6: 교실 생활 수칙">
+  <h2><span class="tag">탐구</span>실행 6 소음을 줄이는 교실 생활 수칙</h2>
+  <p class="f21">6. 모둠별로 교실에서 소음이 발생하는 경우를 토의해 보고 소음을 줄일 수 있는 생활 수칙을 만들어 보자.</p>
+  <div class="row mt12">
+    <div class="col card"><h3>교실 생활 수칙</h3>
+      <ul class="f21 is2312-list"><li>• 문을 세게 닫지 않는다.</li><li>• 의자를 바닥에 끌지 않는다.</li><li class="step">• 쉬는 시간에도 복도에서 뛰거나 소리치지 않는다.</li><li class="step">• 경보 장치의 표정이 바뀌면 목소리를 낮춘다.</li></ul>
+      <div class="board mt8" style="min-height:50px"></div></div>
+    <div class="col stack">
+      <div class="card"><h3><span class="tag alt">발표 및 평가</span></h3><p class="f21">우리 모둠의 교실 생활 수칙을 발표해 보자. 측정한 데이터를 근거로 제시한다.</p></div>
+      <div class="card mt8"><h3><span class="tag">탐구 더하기</span></h3><p class="f21">➊ 무선 소리 센서를 스마트 기기와 연결하자.<br>➋ 소리 측정 프로그램을 실행하자.<br>➌ 센서를 이용해 여러 가지 소리를 측정해 보자.</p></div>
+      <div class="card tip mt8"><p class="f21"><b>가치·태도 길잡이</b> 모둠원과 협동하며 맡은 역할을 성실히 수행하고, 모둠원의 의견을 존중한다.</p></div>
+    </div>
+  </div>
+  <p class="small c-muted mt8">수칙 셋째·넷째 줄은 수업용 예시이다.</p>
+</section>
+
+<!-- ════════ 20. 탐구 돌아보기 ════════ -->
+<section class="slide" data-sec="02 · 탐구 통2-탐10" data-title="탐구 돌아보기">
+  <h2><span class="tag">탐구</span>탐구 돌아보기 · 스스로 평가하기</h2>
+  <div class="chips col1">
+    <button class="chk">지식·이해 | 디지털 탐구 도구를 활용한 데이터 수집 방법을 설명할 수 있다.</button>
+    <button class="chk">과정·기능 | 디지털 탐구 도구를 활용해 실시간 생활 데이터를 측정했다.</button>
+    <button class="chk">가치·태도 | 탐구 과정에서 창의적인 문제 해결 방안을 이끌어 냈다.</button>
+  </div>
+  <p class="f22 mt16">탐구를 하면서 아쉬웠던 점, 탐구를 한 뒤 더 궁금한 내용 등을 자유롭게 써 보자.</p>
+  <div class="board mt8" style="min-height:110px"></div>
+  <div class="card tip mt16"><p class="f21"><b>정리</b> 센서로 생활 데이터를 실시간으로 수집·저장·처리하면, 그 데이터를 근거로 일상 주변의 문제를 창의적으로 해결하는 방안을 찾을 수 있다.</p></div>
+</section>
+
+<!-- ════════ 21. 과학 소양 기르기 ════════ -->
+<section class="slide" data-sec="02 · 과학 소양" data-title="과학 소양 기르기: 데이터 센터">
+  <h2><span class="tag alt">과학 소양 기르기</span>데이터를 저장하고 관리하는 데이터 센터 <span class="small c-muted">최신 과학</span></h2>
+  <p class="f21">현대는 데이터 시대이다. 어느 사회 관계망 서비스 업체에는 하루에 약 600 테라바이트(TB)의 데이터가 쌓이는데, 이는 백과사전 수백만 권 분량이다.</p>
+  <div class="flow mt12"><div class="fnode">서버 컴퓨터를 모아 놓은 데이터 센터</div><div class="farr">→</div><div class="fnode">서버와 냉방 장치를 쉬지 않고 가동</div><div class="farr">→</div><div class="fnode hl">전기 에너지 소비량이 많음</div></div>
+  <div class="card q mt16"><p class="f22"><b>Q</b> 데이터 센터를 친환경적으로 운영하기 위해 적용하고 있는 기술에는 어떤 것이 있을까?</p></div>
+  <div class="stages mt8">
+    <div class="card step" data-g="a"><h3>재생 에너지</h3><p class="f21">태양광·풍력 발전으로 필요한 전기 에너지를 확보한다.</p></div>
+    <div class="card step" data-g="a"><h3>자연 냉각</h3><p class="f21">북극권, 바닷속처럼 온도가 낮은 곳에 서버를 설치해 냉각 효율을 높인다.</p></div>
+    <div class="card step" data-g="a"><h3>사막 건설</h3><p class="f21">태양 에너지 활용을 극대화하려고 사막에 데이터 센터를 짓기도 한다.</p></div>
+    <div class="card step" data-g="b"><h3>분산 백업</h3><p class="f21">데이터를 안정적으로 보관하려고 백업 서버를 여러 곳에 나누어 둔다.</p></div>
+  </div>
+</section>
+
+<!-- ════════ 22. 스스로 정리 ════════ -->
+<section class="slide" data-sec="02 · 정리" data-title="스스로 정리">
+  <h2><span class="tag ink">스스로 정리</span>빅데이터의 활용</h2>
+  <table class="tight">
+    <thead><tr><th style="width:220px">개념</th><th>핵심</th></tr></thead>
+    <tbody>
+      <tr><td>빅데이터</td><td class="l">매우 많은 양의 데이터. 분석하면 의미 있는 정보를 얻는다. 슈퍼컴퓨터와 인공지능으로 저장·분석</td></tr>
+      <tr><td>축적과 활용</td><td class="l">과학 실험·유전체·신약 개발 등 전문 분야와 번역·상품 추천·길 안내 등 일상생활에서 모두 활용</td></tr>
+      <tr><td>장점</td><td class="l">다양한 예측을 가능하게 해 준다(데이터가 많을수록 예측이 정확).</td></tr>
+      <tr><td>문제점</td><td class="l">정확하지 않은 정보 수집, 개인 정보 유출 → 올바르게 활용하는 방안 실천</td></tr>
+      <tr><td>디지털 탐구 도구</td><td class="l">센서로 생활 데이터(소음)를 실시간 측정 → 기준값 설정 → 경보 장치·생활 수칙</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ════════ 23. 중단원 마무리: 기본 개념 ════════ -->
+<section class="slide" data-sec="Ⅲ-1 · 중단원 마무리" data-title="중단원 마무리: 기본 개념">
+  <h2><span class="tag ink">중단원 마무리</span>과학의 유용성과 빅데이터의 활용</h2>
+  <table class="tight">
+    <thead><tr><th style="width:230px">차시</th><th>핵심 개념</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="2">과학의 유용성과 필요성</td><td class="l">과학은 자가 진단 도구나 중합효소연쇄반응 검사처럼 (➊ <span class="blank"><span class="step">감염병</span></span>)을 진단할 때 유용하다. 핵산의 염기순서를 분석해 (➋ <span class="blank"><span class="step">병원체</span></span>)의 특성을 알아낸다.</td></tr>
+      <tr><td class="l">화석 연료의 고갈에 따른 (➌ <span class="blank"><span class="step">에너지</span></span>) 부족, 기후 변화 등 미래 사회 문제 해결에 과학이 필요하다.</td></tr>
+      <tr><td rowspan="2">빅데이터의 활용</td><td class="l">(➍ <span class="blank"><span class="step">빅데이터</span></span>)은/는 매우 많은 양의 데이터로 이루어지며, 저장·분석에 슈퍼컴퓨터와 (➎ <span class="blank"><span class="step">인공지능</span></span>)이 이용된다.</td></tr>
+      <tr><td class="l">다양한 예측을 가능하게 하지만, 정확하지 않은 정보가 수집되거나 (➏ <span class="blank"><span class="step">개인 정보</span></span>)이/가 유출되는 문제점이 있다.</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- ════════ 24. 기본 개념 확인하기 ════════ -->
+<section class="slide" data-sec="Ⅲ-1 · 중단원 마무리" data-title="기본 개념 확인하기">
+  <h2><span class="tag q">기본 개념 확인하기</span>옳으면 ◯, 옳지 않으면 ×</h2>
+  <table class="tight">
+    <tbody>
+      <tr><td class="l">(1) 과학은 감염병을 진단하고 추적할 때 유용하게 이용된다.</td><td style="width:120px"><span class="step ans">◯</span></td></tr>
+      <tr><td class="l">(2) 감염병 자가 진단 도구에 인체의 방어 작용과 관련된 과학 원리가 활용된다.</td><td><span class="step ans">◯</span></td></tr>
+      <tr><td class="l">(3) 과학은 지구 온난화로 인한 기후 변화 문제를 해결하는 데 이용되지 않는다.</td><td><span class="step ans">×</span></td></tr>
+      <tr><td class="l">(4) 기존의 약물과 화학 물질에 대한 빅데이터를 분석하면 신약 개발 기간을 줄일 수 있다.</td><td><span class="step ans">◯</span></td></tr>
+      <tr><td class="l">(5) 빅데이터를 활용할 때 개인 정보가 유출될 가능성은 없다.</td><td><span class="step ans">×</span></td></tr>
+    </tbody>
+  </table>
+  <p class="f21 mt12 step">(3) 과학은 기후 변화 문제 해결에도 이용된다. (5) 개인 정보가 유출되는 문제점이 있다.</p>
+</section>
+
+<!-- ════════ 25. 01 ════════ -->
+<section class="slide" data-sec="Ⅲ-1 · 중단원 마무리" data-title="중단원 마무리 1">
+  <h2><span class="tag q">중단원 마무리 1</span>감염병을 진단하는 2가지 방법</h2>
+  <div class="row stretch">
+    <div class="col stack" style="flex:0 0 640px">
+      <div class="card"><p class="f22">(가) 자가 진단 도구 검사<br>(나) ㉠ <u>중합효소연쇄반응</u> 검사</p></div>
+      <p class="f21 mt8">이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 골라 보자.</p>
+      <ul class="f21 is2312-list mt8">
+        <li>ㄱ. (가)에 과학 원리가 활용된다.</li>
+        <li>ㄴ. ㉠을 이용해 병원체의 핵산을 증폭할 수 있다.</li>
+        <li>ㄷ. (나)는 (가)보다 감염병을 정확하게 진단할 수 있다.</li>
+      </ul>
+    </div>
+    <div class="col stack"><div class="board"></div></div>
+  </div>
+  <div class="answer step">ㄱ, ㄴ, ㄷ <span class="small">자가 진단 도구에는 인체의 방어 작용 원리가 활용된다. 중합효소연쇄반응으로 병원체의 핵산을 빠르게 증폭할 수 있어 자가 진단 도구보다 정확하다.</span></div>
+</section>
+
+<!-- ════════ 26. 02 ════════ -->
+<section class="slide" data-sec="Ⅲ-1 · 중단원 마무리" data-title="중단원 마무리 2">
+  <h2><span class="tag q">중단원 마무리 2</span>감염병 진단 실험 결과 해석</h2>
+  <div class="row stretch">
+    <div class="col stack" style="flex:0 0 640px">
+      <p class="f21">표는 홈 1~3에 첨가한 진단 시료에 따른 색깔 변화이다. 각 홈에 동일하게 포획 항체, 검출 시약, 진단 반응물을 순서대로 첨가했다.</p>
+      <table class="tight mt8">
+        <thead><tr><th style="width:60px">홈</th><th>진단 시료</th><th>색깔 변화</th></tr></thead>
+        <tbody><tr><td>1</td><td>감염병 음성 표준 시료</td><td>변화 없음.</td></tr><tr><td>2</td><td>감염병 양성 표준 시료</td><td>붉은색으로 변함.</td></tr><tr><td>3</td><td>사람 1의 시료</td><td>붉은색으로 변함.</td></tr></tbody>
+      </table>
+      <ul class="f21 is2312-list mt8">
+        <li>ㄱ. 실험 결과 사람 1은 감염병 음성이다.</li>
+        <li>ㄴ. 감염병 진단을 위해 단백질이 이용되었다.</li>
+        <li>ㄷ. 감염병 진단에 과학 원리가 유용하게 이용되었다.</li>
+      </ul>
+    </div>
+    <div class="col stack"><div class="board"></div></div>
+  </div>
+  <div class="answer step">ㄴ, ㄷ <span class="small">홈 3이 양성 표준(홈 2)과 같이 붉은색 → 사람 1은 양성(ㄱ ×). 포획 항체 같은 단백질 이용(ㄴ ◯).</span></div>
+</section>
+
+<!-- ════════ 27. 03 ════════ -->
+<section class="slide" data-sec="Ⅲ-1 · 중단원 마무리" data-title="중단원 마무리 3">
+  <h2><span class="tag q">중단원 마무리 3</span>현대 문명과 빅데이터</h2>
+  <div class="row stretch">
+    <div class="col stack" style="flex:0 0 640px">
+      <p class="f21">다음은 과학의 발전에 따른 현대 문명과 관련된 사례이다.</p>
+      <div class="card mt8"><p class="f22">(가) 길 안내 서비스<br>(나) 인공지능 번역기<br>(다) 소비 성향을 반영한 신상품 개발</p></div>
+      <p class="f21 mt8">이에 대한 설명으로 옳은 것만을 &lt;보기&gt;에서 있는 대로 고른 것은?</p>
+      <ul class="f21 is2312-list mt8">
+        <li>ㄱ. (가)는 일상생활과 관련이 있다.</li>
+        <li>ㄴ. (나)를 이용해 외국어를 보다 쉽게 번역할 수 있다.</li>
+        <li>ㄷ. (가)~(다)에 모두 빅데이터가 활용된다.</li>
+      </ul>
+      <p class="f21">① ㄱ　② ㄴ　③ ㄱ, ㄷ　④ ㄴ, ㄷ　⑤ ㄱ, ㄴ, ㄷ</p>
+    </div>
+    <div class="col stack"><div class="board"></div></div>
+  </div>
+  <div class="answer step">⑤ <span class="small">(가)~(다)는 모두 빅데이터가 일상생활에 활용되는 사례이다. 인공지능 번역기로 외국어를 상황에 알맞게 번역할 수 있다.</span></div>
+</section>
+
+<!-- ════════ 28. 04 ════════ -->
+<section class="slide" data-sec="Ⅲ-1 · 중단원 마무리" data-title="중단원 마무리 4">
+  <h2><span class="tag q">중단원 마무리 4</span>빅데이터의 활용</h2>
+  <div class="row stretch">
+    <div class="col stack" style="flex:0 0 640px">
+      <p class="f21">빅데이터의 활용에 대한 설명으로 옳지 <b>않은</b> 것은?</p>
+      <ul class="f21 is2312-list mt8">
+        <li>① 많은 양의 자료를 처리할 수 있다.</li>
+        <li>② 문제 상황에 대한 다양한 예측이 가능하다.</li>
+        <li>③ 전문 분야를 제외한 일상생활에서는 활용되지 않는다.</li>
+        <li>④ 빅데이터 분석을 통해 의미 있는 정보를 얻을 수 있다.</li>
+        <li>⑤ 데이터의 수집 및 활용 과정에서 개인 정보 유출에 주의해야 한다.</li>
+      </ul>
+    </div>
+    <div class="col stack"><div class="board"></div></div>
+  </div>
+  <div class="answer step">③ <span class="small">빅데이터는 전문 분야 이외에도 교통 정보 분석, 소비자 구매 성향 파악, 산불 감시 등 일상생활에서도 다양하게 활용된다.</span></div>
+</section>
+
+<!-- ════════ 29. 중단원 스스로 점검하기 ════════ -->
+<section class="slide" data-sec="Ⅲ-1 · 중단원 마무리" data-title="중단원 스스로 점검하기">
+  <h2><span class="tag q">중단원 스스로 점검하기</span>과학의 유용성과 빅데이터의 활용</h2>
+  <div class="chips col1">
+    <button class="chk">지식·이해 | 과학의 유용성 및 빅데이터 활용의 장점과 문제점을 설명할 수 있다.</button>
+    <button class="chk">과정·기능 | 빅데이터가 일상생활에서 다양하게 활용되고 있는 사례를 찾았다.</button>
+    <button class="chk">가치·태도 | 미래 사회 문제 해결에서 과학의 필요성을 인식했다.</button>
+  </div>
+  <div class="card tip mt16"><p class="f21"><span class="tag alt">디지털 상호 평가</span> ‘과학의 유용성과 빅데이터의 활용’ 단원에서 배운 내용으로 생각 그물을 만들어 친구들과 공유하고, 학습 내용을 점검해 보자.</p></div>
+  <div class="board mt12" style="min-height:120px"></div>
+  <p class="small c-muted mt8">점검 결과가 아쉽다면 ‘과학의 유용성과 빅데이터의 활용’ 단원을 다시 한번 학습해 보자.</p>
+</section>
+
+<!-- ════════ 30. 키움 활동: 데이터 시각화 ════════ -->
+<section class="slide" data-sec="Ⅲ-1 · 키움 활동" data-title="키움 활동: 데이터 시각화">
+  <h2><span class="tag alt">키움 활동</span>데이터 시각화를 활용해 빅데이터 표현하기 <span class="small c-muted">창의력</span></h2>
+  <div class="row">
+    <div class="col stack">
+      <p class="f21"><b>데이터 시각화</b>는 데이터 분석 결과를 쉽고 빠르게 이해할 수 있도록 시각적으로 표현하고 전달하는 과정이다.</p>
+      <div class="card mt12"><h3>나이팅게일 (1820~1910)</h3><p class="f21">영국의 간호사. 크림 전쟁(1853년~1856년) 당시 병사들의 사망 요인을 시각화해 병원 내 <b>위생 환경</b>의 중요성을 알렸다.</p></div>
+      <p class="f21 mt12">코로나바이러스감염증(COVID-19)이 확산되었을 때에도 시도별 확진자 수, 선별 진료소의 위치 등을 데이터 시각화로 알기 쉽게 전달했다.</p>
+    </div>
+    <div class="col" style="flex:0 0 400px">
+      <svg class="fig" viewBox="0 0 400 360" style="width:400px" aria-label="나이팅게일 그래프처럼 원을 12조각으로 나눈 부채꼴 그래프. 바깥 푸른색 조각이 크고 안쪽 붉은색, 검은색 조각은 작다">
+        <circle cx="200" cy="170" r="150" fill="#F7F9FB" stroke="#D5DCE4"/>
+        <g data-anim="scale" data-o="200,170">
+          <path d="M200 170 L200.0 110.0 A60 60 0 0 1 230.0 118.0 Z" fill="#8EC3EA" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L237.5 105.0 A75 75 0 0 1 265.0 132.5 Z" fill="#8EC3EA" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L282.3 122.5 A95 95 0 0 1 295.0 170.0 Z" fill="#8EC3EA" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L320.0 170.0 A120 120 0 0 1 303.9 230.0 Z" fill="#8EC3EA" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L325.6 242.5 A145 145 0 0 1 272.5 295.6 Z" fill="#8EC3EA" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L270.0 291.2 A140 140 0 0 1 200.0 310.0 Z" fill="#8EC3EA" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L200.0 295.0 A125 125 0 0 1 137.5 278.3 Z" fill="#8EC3EA" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L147.5 260.9 A105 105 0 0 1 109.1 222.5 Z" fill="#8EC3EA" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L122.1 215.0 A90 90 0 0 1 110.0 170.0 Z" fill="#8EC3EA" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L120.0 170.0 A80 80 0 0 1 130.7 130.0 Z" fill="#8EC3EA" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L139.4 135.0 A70 70 0 0 1 165.0 109.4 Z" fill="#8EC3EA" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L169.0 116.3 A62 62 0 0 1 200.0 108.0 Z" fill="#8EC3EA" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L200.0 140.0 A30 30 0 0 1 215.0 144.0 Z" fill="#E8505B" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L217.5 139.7 A35 35 0 0 1 230.3 152.5 Z" fill="#E8505B" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L234.6 150.0 A40 40 0 0 1 240.0 170.0 Z" fill="#E8505B" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L245.0 170.0 A45 45 0 0 1 239.0 192.5 Z" fill="#E8505B" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L243.3 195.0 A50 50 0 0 1 225.0 213.3 Z" fill="#E8505B" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L221.0 206.4 A42 42 0 0 1 200.0 212.0 Z" fill="#E8505B" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L200.0 208.0 A38 38 0 0 1 181.0 202.9 Z" fill="#E8505B" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L184.0 197.7 A32 32 0 0 1 172.3 186.0 Z" fill="#E8505B" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L175.8 184.0 A28 28 0 0 1 172.0 170.0 Z" fill="#E8505B" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L174.0 170.0 A26 26 0 0 1 177.5 157.0 Z" fill="#E8505B" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L179.2 158.0 A24 24 0 0 1 188.0 149.2 Z" fill="#E8505B" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L186.0 145.8 A28 28 0 0 1 200.0 142.0 Z" fill="#E8505B" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L200.0 152.0 A18 18 0 0 1 209.0 154.4 Z" fill="#3A4656" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L210.0 152.7 A20 20 0 0 1 217.3 160.0 Z" fill="#3A4656" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L219.1 159.0 A22 22 0 0 1 222.0 170.0 Z" fill="#3A4656" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L225.0 170.0 A25 25 0 0 1 221.7 182.5 Z" fill="#3A4656" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L224.2 184.0 A28 28 0 0 1 214.0 194.2 Z" fill="#3A4656" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L215.0 196.0 A30 30 0 0 1 200.0 200.0 Z" fill="#3A4656" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L200.0 196.0 A26 26 0 0 1 187.0 192.5 Z" fill="#3A4656" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L188.0 190.8 A24 24 0 0 1 179.2 182.0 Z" fill="#3A4656" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L182.7 180.0 A20 20 0 0 1 180.0 170.0 Z" fill="#3A4656" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L182.0 170.0 A18 18 0 0 1 184.4 161.0 Z" fill="#3A4656" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L184.4 161.0 A18 18 0 0 1 191.0 154.4 Z" fill="#3A4656" stroke="#FFFFFF" stroke-width="1"/>
+          <path d="M200 170 L190.0 152.7 A20 20 0 0 1 200.0 150.0 Z" fill="#3A4656" stroke="#FFFFFF" stroke-width="1"/>
+        </g>
+        <text class="tex" x="200" y="350" data-mix="월별 사망 요인(모양만 나타낸 개략도)" data-size="16" data-anchor="middle" fill="#5B6B7F"></text>
+      </svg>
+    </div>
+  </div>
+  <p class="small c-muted">교과서 그래프: 바깥쪽 푸른색은 병원에서 감염병으로, 안쪽 붉은색은 전투 부상으로, 검은색은 기타 요인으로 사망한 사람.</p>
+</section>
+
+<!-- ════════ 31. 실험실: 시각화 ════════ -->
+<section class="slide" data-sec="Ⅲ-1 · 키움 활동" data-title="실험실: 같은 데이터, 다른 그래프">
+  <h2><span class="tag ex">실험실</span>같은 데이터를 어떻게 보여 줄까?</h2>
+  <div class="lab" data-lab="is2312viz">
+    <div class="lab-ctl">
+      <div class="small">어느 학생이 스마트 기기로 1주일 동안 모은 건강 데이터(예시)이다.</div>
+      <div class="is2312-btns mt8" data-o="item"><button class="btn">수면 시간</button><button class="btn">걸음 수</button></div>
+      <div class="is2312-btns mt8" data-o="kind"><button class="btn">표</button><button class="btn">막대그래프</button><button class="btn">꺾은선그래프</button></div>
+      <output class="is2312-st" data-o="st"></output>
+      <output class="kind is2312-msg" data-o="msg"></output>
+    </div>
+    <div class="lab-fig" style="width:563px;height:443px">
+      <svg viewBox="0 0 560 440" width="560" height="440" aria-label="요일별 수면 시간 또는 걸음 수를 표, 막대그래프, 꺾은선그래프 중 고른 형식으로 보여 주고, 권장 기준선을 함께 그린다"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 32. 키움 활동하기 ════════ -->
+<section class="slide" data-sec="Ⅲ-1 · 키움 활동" data-title="키움 활동하기">
+  <h2><span class="tag alt">키움 활동</span>나의 건강 상태 시각화하기</h2>
+  <p class="f22">➊ 스마트 기기를 이용해 자신의 건강 상태를 확인할 수 있는 항목을 선택하고 데이터를 수집해 보자.</p>
+  <div class="chips mt8"><button class="chk">취침 시간 및 기상 시간</button><button class="chk">수면 시간</button><button class="chk">혈중 산소량</button><button class="chk">심장박동 수</button><button class="chk">시간대별 걸음 수</button><button class="chk">활동 시간 및 이동 거리</button></div>
+  <p class="f22 mt16">➋ 스마트 기기로 수집한 데이터를 종합해 자신의 건강 상태를 시각화해 보자.</p>
+  <div class="board mt8" style="min-height:120px"></div>
+  <div class="row mt12">
+    <div class="col card"><p class="f21"><b>도움말</b> 건강 관리 애플리케이션을 설치한다. 자신의 건강 상태를 대표하는 항목을 골라 단순하고 직관적으로 표현한다.</p></div>
+    <div class="col card tip"><p class="f21"><b>활동 돌아보기</b> 나의 건강 상태를 알기 쉽게 시각화했는지 되돌아보자. 민감한 내용은 공유하지 않아도 된다.</p></div>
+  </div>
+</section>
+
+<!-- ════════ 33. 스스로 점검하기 ════════ -->
+<section class="slide" data-sec="02 · 정리" data-title="스스로 점검하기">
+  <h2><span class="tag q">스스로 점검하기</span>오늘 배운 것</h2>
+  <div class="chips col1">
+    <button class="chk">빅데이터가 과학·기술·사회에서 활용되는 사례를 들 수 있다.</button>
+    <button class="chk">빅데이터 활용의 장점과 문제점을 설명할 수 있다.</button>
+    <button class="chk">센서로 생활 데이터를 측정해 문제 해결 방안을 찾을 수 있다.</button>
+  </div>
+  <div class="card q mt16"><p class="f21"><b>Q</b> 도입의 질문: 태풍의 경로를 더 정확하게 예측할 수 있는 까닭은? → <span class="step">많은 양의 데이터(빅데이터)를 슈퍼컴퓨터와 인공지능으로 빠르고 정확하게 분석하기 때문</span></p></div>
+  <div class="card tip mt12"><p class="f21"><b>다음 중단원 예고</b> 과학기술의 발전과 윤리 — 과학기술의 발전은 우리 삶을 어떻게 바꾸었고, 어떤 한계가 있을까?</p></div>
+</section>

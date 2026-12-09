@@ -1,0 +1,11 @@
+/* 3-1-2 빅데이터의 활용 — 덱 전용 (.is2312-) */
+.slide.cover h1.is2312-h1{font-size:92px}
+.is2312-btns{display:flex;flex-wrap:wrap;gap:6px}
+.is2312-btns .btn{font-size:18px;padding:5px 12px}
+.is2312-msg{display:block;font-size:19px;line-height:1.45;margin-top:8px}
+.is2312-st{display:block;font-weight:700;color:#C26A00;margin-top:6px}
+.is2312-list{margin:4px 0 6px;padding-left:0;list-style:none}
+.is2312-list li{margin:2px 0}
+.is2312-code{font-family:inherit;border:2px solid #5B6B7F;border-radius:10px;padding:8px 12px;background:#FFFFFF}
+.is2312-code .in{margin-left:28px}
+.is2312-code .blk{display:inline-block;border-radius:6px;padding:2px 8px;margin:2px 0;color:#FFFFFF;font-weight:700}
