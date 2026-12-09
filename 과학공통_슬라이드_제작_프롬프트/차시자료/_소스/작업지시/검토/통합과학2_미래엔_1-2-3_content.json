@@ -1,0 +1,5 @@
+{"findings":[
+{"slide":5,"severity":"minor","rule":"오개념","problem":"흡수 반응에서 반응물이 뜨거워진다는 오개념(지도서 126쪽)","fix":"오개념 주의 카드 추가"},
+{"slide":15,"severity":"info","rule":"모식","problem":"주머니 개수별 온도는 지도서 예 1개뿐","fix":"3개만 지도서 값, 나머지는 모식이라고 화면·plan에 표기"},
+{"slide":19,"severity":"info","rule":"정답","problem":"기본 개념 일부 빈칸 정답이 지도서 추출문에 없음","fix":"교과서 본문으로 채우고 plan.md 확인 필요에 기록"}
+],"summary":"내용 3건 반영. 열화학 반응식·엔탈피 미사용, 열 출입 관점만."}

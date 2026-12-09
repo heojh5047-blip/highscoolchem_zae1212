@@ -1,0 +1,15 @@
+/* 1-2-3 에너지의 흡수와 방출 — 덱 전용 (.is2123-) */
+.slide.cover h1.is2123-h1{font-size:84px}
+.is2123-btns{display:flex;flex-wrap:wrap;gap:6px}
+.is2123-btns .btn{font-size:19px;padding:5px 12px}
+.is2123-btns .btn.on{background:#2E9E6A;color:#fff;border-color:#2E9E6A}
+.is2123-btns .btn.ab{background:#1F6FD1;border-color:#1F6FD1;color:#fff}
+.is2123-btns .btn.em{background:#D7263D;border-color:#D7263D;color:#fff}
+.is2123-msg{display:block;font-size:19px;line-height:1.45;margin-top:8px}
+.is2123-ab{color:#1F6FD1;font-weight:700}
+.is2123-em{color:#D7263D;font-weight:700}
+.is2123-ox{color:#D7263D;font-weight:700}
+.is2123-rd{color:#1F6FD1;font-weight:700}
+.is2123-cold{background:#F2F7FD;border-color:#BFD8F5}
+.is2123-hot{background:#FDF4F2;border-color:#F3C4BC}
+.is2123-warn{border-color:#E5A0A8;background:#FFF6F7}

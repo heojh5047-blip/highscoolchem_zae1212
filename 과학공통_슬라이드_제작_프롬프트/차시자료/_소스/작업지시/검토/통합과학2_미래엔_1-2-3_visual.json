@@ -1,0 +1,7 @@
+{"findings":[
+{"slide":3,"severity":"minor","rule":"겹침","problem":"그림 라벨이 상자 테두리와 겹침","fix":"viewBox 높이 272, 라벨 아래로"},
+{"slide":9,"severity":"minor","rule":"겹침","problem":"질산 암모늄·철 가루 라벨이 팩 테두리와 겹침","fix":"viewBox 높이 146, 라벨 아래로"},
+{"slide":10,"severity":"minor","rule":"줄바꿈","problem":"제목이 두 줄","fix":"제목 축약"},
+{"slide":11,"severity":"minor","rule":"겹침","problem":"증발 라벨이 화살표와 겹침","fix":"오른쪽 끝 정렬로 이동"},
+{"slide":14,"severity":"minor","rule":"겹침","problem":"온도 센서 막대와 조리 용기 라벨 겹침","fix":"센서 오른쪽으로 이동"}
+],"summary":"시각 5건 반영. 넘침 0, 16px 미만 0, 콘솔 오류 0."}
