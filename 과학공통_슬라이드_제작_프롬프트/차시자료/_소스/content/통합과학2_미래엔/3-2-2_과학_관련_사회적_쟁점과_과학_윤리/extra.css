@@ -1,0 +1,10 @@
+/* 3-2-2 과학 관련 사회적 쟁점과 과학 윤리 — 덱 전용 (.is2322-) */
+.slide.cover h1.is2322-h1{font-size:76px}
+.is2322-btns{display:flex;flex-wrap:wrap;gap:6px}
+.is2322-btns .btn{font-size:18px;padding:5px 12px}
+.is2322-btns .btn.on{background:#2E9E6A;border-color:#2E9E6A;color:#FFFFFF}
+.is2322-msg{display:block;font-size:19px;line-height:1.45;margin-top:8px}
+.is2322-st{display:block;font-weight:700;color:#C26A00;margin-top:6px}
+.is2322-list{margin:4px 0 6px;padding-left:0;list-style:none}
+.is2322-list li{margin:2px 0}
+.is2322-say{border:2px solid #9AA6B2;border-radius:16px;padding:8px 12px;background:#FFFFFF}

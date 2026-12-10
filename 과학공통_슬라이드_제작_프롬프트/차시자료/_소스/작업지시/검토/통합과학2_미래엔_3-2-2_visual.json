@@ -1,0 +1,1 @@
+{"findings":[{"slide":10,"severity":"minor","rule":"D8","problem":"흐름 노드가 길어 두 줄로 넘어감","fix":"노드 문구 축약"},{"slide":17,"severity":"minor","rule":"D8","problem":"흐름 노드 4개가 두 줄로 넘어감","fix":"노드 문구 축약"},{"slide":15,"severity":"minor","rule":"D8","problem":"판정 후 윤리 이름이 둘째 줄 글자와 겹침","fix":"카드 글자 위치를 위로 올림"}],"summary":"29장 렌더, 자동 점검 0건, 콘솔 오류 0건. 겹침 3건 수정 완료."}
