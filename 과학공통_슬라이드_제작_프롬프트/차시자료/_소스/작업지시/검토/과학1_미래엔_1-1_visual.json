@@ -1,0 +1,1 @@
+{"findings":[{"slide":4,"severity":"minor","rule":"D8","problem":"아래쪽 말 라벨 두 개가 겹침","fix":"말풍선 글을 머리 위로, 이름만 아래로"},{"slide":12,"severity":"minor","rule":"D8","problem":"축 이름 시간(시) 잘림, 축소로 라벨 16px 미만","fix":"라벨 위치를 축 안쪽으로 옮기고 viewBox 원래대로"}],"summary":"24장 렌더, 자동 점검 0건, 콘솔 오류 0건. 실험실 2개 동작 확인."}
