@@ -1,0 +1,24 @@
+{
+  "curriculum_version": "2022",
+  "group": "영어",
+  "curriculum": [
+    "tools/curriculum/out/eng-curr.json"
+  ],
+  "levelSources": [
+    {
+      "file": "tools/curriculum/out/eng9.json",
+      "kind": "pdf"
+    },
+    {
+      "file": "tools/curriculum/out/eng3.json",
+      "kind": "pdf"
+    }
+  ],
+  "exclude": {},
+  "subjectNames": {},
+  "lexiconGlob": "tools/curriculum/out/corpus/*.txt",
+  "outDir": "public/curriculum/2022",
+  "outFile": "english.json",
+  "reportFile": "tools/curriculum/out/report.english.json",
+  "disclaimer": "공식 성취수준 문서에서 추출해 교육과정 고시문과 대조한 참고 자료입니다. 성취수준 판단은 교사가 하며, 원문은 출처 문서에서 확인하세요."
+}

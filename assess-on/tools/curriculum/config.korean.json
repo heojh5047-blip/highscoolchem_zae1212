@@ -1,0 +1,26 @@
+{
+  "curriculum_version": "2022",
+  "group": "국어",
+  "curriculum": [
+    "tools/curriculum/out/kor-curr.json"
+  ],
+  "levelSources": [
+    {
+      "file": "tools/curriculum/out/kor6.json",
+      "kind": "pdf"
+    },
+    {
+      "file": "tools/curriculum/out/kor1.json",
+      "kind": "pdf"
+    }
+  ],
+  "exclude": {},
+  "subjectNames": {
+    "12언탐": "언어생활 탐구"
+  },
+  "lexiconGlob": "tools/curriculum/out/corpus/*.txt",
+  "outDir": "public/curriculum/2022",
+  "outFile": "korean.json",
+  "reportFile": "tools/curriculum/out/report.korean.json",
+  "disclaimer": "공식 성취수준 문서에서 추출해 교육과정 고시문과 대조한 참고 자료입니다. 성취수준 판단은 교사가 하며, 원문은 출처 문서에서 확인하세요."
+}

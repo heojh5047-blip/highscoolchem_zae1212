@@ -127,7 +127,8 @@ def main(xml_path, out_path, doc_name):
             line = val.strip()
             m = ROMAN_HEAD.match(line)
             if m and len(line) < 40:
-                subject = m.group(2)
+                # 'Ⅳ. 화학' 또는 'Ⅳ. 고등학교 인공지능 기초 성취수준'
+                subject = re.sub(r'\s*성취수준$', '', re.sub(r'^고등학교\s*', '', m.group(2)))
                 part = None
                 continue
             a = AREA_HEAD.match(line)
@@ -139,7 +140,7 @@ def main(xml_path, out_path, doc_name):
         if len(head) == 2 and head[0] in ('1', '2', '3') and head[1] == '':
             part = head[0]
             continue
-        if not (len(head) >= 2 and head[0].replace(' ', '') == '교육과정성취기준' and head[1].replace(' ', '') == '성취기준별성취수준'):
+        if not (len(head) >= 2 and head[0].replace(' ', '') in ('교육과정성취기준', '성취기준') and head[1].replace(' ', '') == '성취기준별성취수준'):
             continue
         # 표 해석
         std_cells = [c for c in cells if c['col'] == 0 and c['row'] > 0]
@@ -150,13 +151,19 @@ def main(xml_path, out_path, doc_name):
                 issues.append({'level': 'error', 'where': ctx, 'msg': '성취기준 셀에서 코드를 찾지 못함', 'text': sc['text'][:80]})
                 continue
             levels = {}
+            shared_spans = {}
             flagged = set(sc['flags'])
             for r in range(sc['row'], sc['row'] + sc['rowspan']):
-                row = sorted([c for c in cells if c['row'] == r and c['col'] > 0], key=lambda c: c['col'])
+                # 행 r에 걸친 셀(위에서 병합되어 내려온 셀 포함). 서술문 칸이 여러 수준에 걸쳐 병합되면
+                # 그 서술문은 걸친 모든 수준에 해당한다(예: A·B 공통 서술).
+                row = sorted([c for c in cells if c['row'] <= r < c['row'] + c['rowspan'] and c['col'] > 0], key=lambda c: c['col'])
                 if not row:
                     continue
                 letter = row[0]['text'].strip()
                 desc_cells = row[1:]
+                for c in desc_cells:
+                    if c['rowspan'] > 1:
+                        shared_spans.setdefault((c['row'], c['col']), []).append(letter)
                 if letter not in ('A', 'B', 'C', 'D', 'E'):
                     issues.append({'level': 'error', 'where': ctx, 'msg': f'수준 문자 인식 실패: {letter!r}', 'code': code})
                     continue
@@ -173,6 +180,9 @@ def main(xml_path, out_path, doc_name):
                 'code': code, 'subject': subject, 'area': area, 'text': text, 'inquiry': inquiry,
                 'levels': levels, 'source': {'doc': doc_name, 'section': f'{subject} > 1. 성취기준별 성취수준 > {area}'},
             }
+            shared = [''.join(sorted(v)) for v in shared_spans.values() if len(v) > 1]
+            if shared:
+                ent['sharedLevels'] = shared
             if flagged:
                 ent['objectFlags'] = sorted(flagged)
                 issues.append({'level': 'error', 'where': ctx, 'msg': f'텍스트로 옮길 수 없는 개체 포함: {sorted(flagged)}', 'code': code})

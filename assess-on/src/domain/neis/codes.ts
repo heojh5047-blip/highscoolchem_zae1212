@@ -6,7 +6,9 @@
  */
 
 const CODE_RE =
-  /\[\s*(\d{1,2})\s*([가-힣A-Za-zⅠ-Ⅹ·]+(?:\s*[0-9Ⅰ-Ⅹ]+\s*-)?)\s*(\d{2})\s*-\s*(\d{2})\s*\]/g;
+  /\[\s*(\d{1,2})\s*([가-힣A-Za-zⅠ-Ⅹ·]+(?:\s*(?:[0-9Ⅰ-Ⅹ]+|I{1,3})\s*-)?)\s*(\d{2})\s*-\s*(\d{2})\s*\]/g;
+
+const LATIN_ROMAN: Record<string, string> = { I: 'Ⅰ', II: 'Ⅱ', III: 'Ⅲ' };
 
 export interface StandardSegment {
   code: string;
@@ -14,8 +16,18 @@ export interface StandardSegment {
   text: string;
 }
 
+/**
+ * - 공백 제거
+ * - 한글 뒤 라틴 문자 I/II/III(로마 숫자 오기) → Ⅰ/Ⅱ/Ⅲ
+ * - 로마 숫자 뒤 '-'(예: [12영Ⅱ-01-01], 고시문 오기) 제거 → [12영Ⅱ01-01]
+ *   (3단 코드 [10통과1-01-01]은 숫자 뒤 '-'라서 그대로 둔다)
+ */
 export function normalizeCode(grade: string, subj: string, a: string, b: string): string {
-  return `[${grade}${subj.replace(/\s+/g, '')}${a}-${b}]`;
+  const s = subj
+    .replace(/\s+/g, '')
+    .replace(/(?<=[가-힣])(III|II|I)(?=-|$)/, (m) => LATIN_ROMAN[m]!)
+    .replace(/([Ⅰ-Ⅹ])-$/, '$1');
+  return `[${grade}${s}${a}-${b}]`;
 }
 
 /** 텍스트에서 코드와 코드별 원문 구간을 순서대로 추출(중복 코드는 첫 등장만 유지). */

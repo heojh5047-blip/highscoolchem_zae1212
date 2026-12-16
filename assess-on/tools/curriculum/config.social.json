@@ -1,0 +1,47 @@
+{
+  "curriculum_version": "2022",
+  "group": "사회(역사·도덕 포함)",
+  "curriculum": [
+    "tools/curriculum/out/soc-curr.json",
+    "tools/curriculum/out/mor-curr.json"
+  ],
+  "levelSources": [
+    {
+      "file": "tools/curriculum/out/soc7.json",
+      "kind": "pdf"
+    },
+    {
+      "file": "tools/curriculum/out/soc4.json",
+      "kind": "pdf"
+    },
+    {
+      "file": "tools/curriculum/out/his8.json",
+      "kind": "pdf"
+    },
+    {
+      "file": "tools/curriculum/out/his5.json",
+      "kind": "pdf"
+    },
+    {
+      "file": "tools/curriculum/out/mor6.json",
+      "kind": "pdf"
+    }
+  ],
+  "exclude": {
+    "여행지리": "등급 미산출 과목(사회·과학 융합 선택, 탑재 제외, 수동 타겟팅 가능)",
+    "역사로 탐구하는 현대 세계": "등급 미산출 과목(사회·과학 융합 선택, 탑재 제외, 수동 타겟팅 가능)",
+    "사회문제 탐구": "등급 미산출 과목(사회·과학 융합 선택, 탑재 제외, 수동 타겟팅 가능)",
+    "금융과 경제생활": "등급 미산출 과목(사회·과학 융합 선택, 탑재 제외, 수동 타겟팅 가능)",
+    "윤리문제 탐구": "등급 미산출 과목(사회·과학 융합 선택, 탑재 제외, 수동 타겟팅 가능)",
+    "기후변화와 지속가능한 세계": "등급 미산출 과목(사회·과학 융합 선택, 탑재 제외, 수동 타겟팅 가능)"
+  },
+  "subjectNames": {
+    "12여지": "여행지리",
+    "12기지": "기후변화와 지속가능한 세계"
+  },
+  "lexiconGlob": "tools/curriculum/out/corpus/*.txt",
+  "outDir": "public/curriculum/2022",
+  "outFile": "social.json",
+  "reportFile": "tools/curriculum/out/report.social.json",
+  "disclaimer": "공식 성취수준 문서에서 추출해 교육과정 고시문과 대조한 참고 자료입니다. 성취수준 판단은 교사가 하며, 원문은 출처 문서에서 확인하세요."
+}

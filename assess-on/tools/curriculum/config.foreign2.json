@@ -1,0 +1,49 @@
+{
+  "curriculum_version": "2022",
+  "group": "제2외국어",
+  "curriculum": [
+    "tools/curriculum/out/sfl-curr.json"
+  ],
+  "levelSources": [
+    {
+      "file": "tools/curriculum/out/sfl1.json",
+      "kind": "pdf"
+    },
+    {
+      "file": "tools/curriculum/out/sfl2.json",
+      "kind": "pdf"
+    },
+    {
+      "file": "tools/curriculum/out/sfl3.json",
+      "kind": "pdf"
+    },
+    {
+      "file": "tools/curriculum/out/sfl4.json",
+      "kind": "pdf"
+    },
+    {
+      "file": "tools/curriculum/out/sfl5.json",
+      "kind": "pdf"
+    },
+    {
+      "file": "tools/curriculum/out/sfl6.json",
+      "kind": "pdf"
+    },
+    {
+      "file": "tools/curriculum/out/sfl7.json",
+      "kind": "pdf"
+    },
+    {
+      "file": "tools/curriculum/out/sfl8.json",
+      "kind": "pdf"
+    }
+  ],
+  "exclude": {},
+  "subjectNames": {},
+  "lexiconGlob": "tools/curriculum/out/corpus/*.txt",
+  "outDir": "public/curriculum/2022",
+  "outFile": "foreign2.json",
+  "reportFile": "tools/curriculum/out/report.foreign2.json",
+  "disclaimer": "공식 성취수준 문서에서 추출해 교육과정 고시문과 대조한 참고 자료입니다. 성취수준 판단은 교사가 하며, 원문은 출처 문서에서 확인하세요.",
+  "withholdFormulaStandards": true
+}

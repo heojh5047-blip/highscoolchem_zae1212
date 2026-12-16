@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import {
@@ -96,6 +96,13 @@ describe('형식 오류는 자료 전체를 거부', () => {
     expect(() => parseIndex(idx)).toThrow(/파일 이름/);
   });
 
+  it('병합 수준인데 서술문이 다르면 거부', () => {
+    const d = good() as unknown as { subjects: { standards: { levels: Record<string, string>; sharedLevels?: string[] }[] }[] };
+    const st = d.subjects[0]!.standards[0]!;
+    st.sharedLevels = ['AB'];
+    expect(() => parseGroupFile(d)).toThrow(/병합 수준/);
+  });
+
   it('지원하지 않는 schema', () => {
     expect(() => parseGroupFile({ ...(readJson('science.json') as object), schema: 2 })).toThrow(/schema/);
   });
@@ -119,13 +126,46 @@ describe('CurriculumStore 조회', () => {
   it('고시문과 성취수준 문서 표기가 다른 코드에는 안내가 붙는다', async () => {
     const { store } = diskStore();
     const r = await store.lookup('[12화학03-04]');
-    expect(r.status === 'verified' && r.note?.levelsDocText).toMatch(/유용성/);
+    expect(r.status === 'verified' && r.notes[0]?.levelsDocText).toMatch(/유용성/);
   });
 
   it('세포와 물질대사 [12세포02-04] D 서술문(셀 안 단 설정 문단)', async () => {
     const { store } = diskStore();
     const r = await store.lookup('[12세포02-04]');
     expect(r.status === 'verified' && r.standard.levels.D).toBe('효소 기질 복합체의 형성 과정을 설명할 수 있다.');
+  });
+
+  it('병합 칸(A·B 공통 서술)은 두 수준에 같은 문장이 들어간다', async () => {
+    const { store } = diskStore();
+    const r = await store.lookup('[10통과2-03-01]');
+    expect(r.status).toBe('verified');
+    if (r.status !== 'verified') return;
+    expect(r.standard.sharedLevels).toEqual(['AB', 'CD']);
+    expect(r.standard.levels.A).toBe(r.standard.levels.B);
+    expect(r.standard.levels.A).toMatch(/필요성에 대해 논증할 수 있다\.$/);
+  });
+
+  it('쪽을 넘어간 수준 행이 이어 붙는다([10통과2-01-03] B)', async () => {
+    const { store } = diskStore();
+    const r = await store.lookup('[10통과2-01-03]');
+    expect(r.status === 'verified' && r.standard.levels.B).toMatch(/산화와 환원의 특징으로 설명할 수 있다\.$/);
+  });
+
+  it('글자로 옮길 수 없는 문자(글꼴 전용 문자, (cid:n))가 어디에도 없다', () => {
+    for (const f of readdirSync(dir).filter((x) => x.endsWith('.json'))) {
+      const raw = readFileSync(resolve(dir, f), 'utf-8');
+      expect([f, /[\uE000-\uF8FF]|\(cid:\d+\)/.test(raw)]).toEqual([f, false]);
+    }
+  });
+
+  it('모든 서술문은 문장으로 끝난다', () => {
+    for (const g of parseIndex(readJson('index.json')).groups) {
+      for (const s of parseGroupFile(readJson(g.file)).subjects) {
+        for (const st of s.standards) {
+          for (const t of Object.values(st.levels) as string[]) expect([st.code, /(다|음|함)[.,]?$/.test(t.trim())]).toEqual([st.code, true]);
+        }
+      }
+    }
   });
 
   it('공통과목 3단 코드', async () => {
@@ -140,6 +180,35 @@ describe('CurriculumStore 조회', () => {
     expect((await store.lookup('[12대수01-01]')).status).toBe('notFound');
     expect((await store.lookup('[12화학09-09]')).status).toBe('notFound');
     expect((await store.lookup('잘못된 코드')).status).toBe('notFound');
+  });
+
+  it('같은 코드를 쓰는 두 과목(12심독)은 과목명으로 고르고, 없으면 판단 불가', async () => {
+    const { store } = diskStore();
+    const amb = await store.lookup('[12심독01-01]');
+    expect(amb.status).toBe('ambiguous');
+    expect(amb.status === 'ambiguous' && amb.candidates.sort()).toEqual(['심화 독일어', '심화 영어 독해와 작문']);
+    const en = await store.lookup('[12심독01-01]', '심화 영어 독해와 작문(4)');
+    expect(en.status === 'verified' && en.subject.name).toBe('심화 영어 독해와 작문');
+    const de = await store.lookup('[12심독01-01]', '심화독일어');
+    expect(de.status === 'verified' && de.subject.name).toBe('심화 독일어');
+    expect((await store.lookup('[12심독01-01]', '화학')).status).toBe('ambiguous');
+  });
+
+  it('수식이 있는 수학 성취기준은 서술문 없이 출처만 안내', async () => {
+    const { store } = diskStore();
+    const r = await store.lookup('[10공수2-01-04]');
+    expect(r.status).toBe('verified');
+    if (r.status !== 'verified') return;
+    expect(r.standard.withheld).toMatch(/옮길 수 없는 기호/);
+    expect(r.standard.levels).toEqual({});
+    expect(r.standard.source.levels.pages?.length).toBeGreaterThan(0);
+    const ok = await store.lookup('[10공수1-01-03]');
+    expect(ok.status === 'verified' && ok.standard.sharedLevels).toEqual(['AB', 'CD']);
+  });
+
+  it('영어Ⅱ 첫 코드는 고시문 표기([12영Ⅱ-01-01])와 무관하게 같은 코드로 조회', async () => {
+    const { store } = diskStore();
+    expect((await store.lookup('[12영Ⅱ01-01]')).status).toBe('verified');
   });
 
   it('교과군 파일은 한 번만 받는다', async () => {

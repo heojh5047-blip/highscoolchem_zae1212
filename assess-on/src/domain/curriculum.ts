@@ -14,8 +14,8 @@ const LETTERS: readonly LevelLetter[] = ['A', 'B', 'C', 'D', 'E'];
 export interface StandardEntry {
   code: string;
   area: string | null;
-  /** 교육과정 고시문의 성취기준 */
-  text: string;
+  /** 교육과정 고시문의 성취기준(원문에 수식이 있어 글자로 옮기지 않은 경우 null) */
+  text: string | null;
   /** 성취수준 문서의 성취기준별 성취수준 서술문 */
   levels: Partial<Record<LevelLetter, string>>;
   source: {
@@ -24,6 +24,10 @@ export interface StandardEntry {
   };
   /** PDF 줄바꿈에서 띄어쓰기를 추정해 복원한 서술문이 있음 */
   spacingInferred?: boolean;
+  /** 원문 표에서 한 칸으로 병합된 수준 묶음(예: 'AB' = A·B 공통 서술). 같은 서술문이 각 수준에 들어 있다. */
+  sharedLevels?: string[];
+  /** 원문에 수식이 있어 서술문을 싣지 않음(levels는 빈 객체). 출처 문서를 안내한다. */
+  withheld?: string;
 }
 
 export interface SubjectNote {
@@ -104,12 +108,14 @@ function checkStandard(v: unknown, where: string, levelSet: string): StandardEnt
   need(isObj(v), where, '성취기준 항목이 객체가 아님');
   need(isStr(v.code) && codePrefix(v.code), where, '코드');
   const at = `${where} ${v.code}`;
-  need(isStr(v.text) && v.text.trim(), at, '성취기준 원문');
+  const withheld = v.withheld;
+  need(withheld === undefined || (isStr(withheld) && withheld.trim()), at, 'withheld');
+  need((isStr(v.text) && v.text.trim()) || (withheld !== undefined && v.text === null), at, '성취기준 원문');
   need(v.area === null || v.area === undefined || isStr(v.area), at, '영역');
   need(isObj(v.levels), at, '성취수준');
   const levels: Partial<Record<LevelLetter, string>> = {};
   const keys = Object.keys(v.levels).sort().join('');
-  need(keys === levelSet, at, `성취수준 구성 ${keys} ≠ ${levelSet}`);
+  need(withheld !== undefined ? keys === '' : keys === levelSet, at, `성취수준 구성 ${keys} ≠ ${withheld !== undefined ? '(없음)' : levelSet}`);
   for (const L of LETTERS) {
     const t = v.levels[L];
     if (t === undefined) continue;
@@ -125,10 +131,17 @@ function checkStandard(v: unknown, where: string, levelSet: string): StandardEnt
   need(pages === undefined || (Array.isArray(pages) && pages.every((p) => typeof p === 'number')), at, '쪽 번호');
   need(section === undefined || section === null || isStr(section), at, '절');
   need(v.spacingInferred === undefined || typeof v.spacingInferred === 'boolean', at, 'spacingInferred');
+  const shared = v.sharedLevels;
+  need(shared === undefined || isStrArr(shared), at, 'sharedLevels');
+  for (const grp of shared ?? []) {
+    const ls = [...grp];
+    need(ls.length >= 2 && ls.every((L) => levelSet.includes(L)), at, `병합 수준 ${grp}`);
+    need(new Set(ls.map((L) => levels[L as LevelLetter])).size === 1, at, `병합 수준 ${grp} 서술문 불일치`);
+  }
   return {
     code: v.code,
     area: isStr(v.area) ? v.area : null,
-    text: v.text,
+    text: isStr(v.text) ? v.text : null,
     levels,
     source: {
       standard: { doc: src.standard.doc, page: src.standard.page },
@@ -139,6 +152,8 @@ function checkStandard(v: unknown, where: string, levelSet: string): StandardEnt
       },
     },
     ...(v.spacingInferred ? { spacingInferred: true } : {}),
+    ...(shared && shared.length ? { sharedLevels: shared } : {}),
+    ...(withheld !== undefined ? { withheld } : {}),
   };
 }
 
@@ -188,8 +203,10 @@ export function parseIndex(raw: unknown): CurriculumIndex {
     });
     const excluded = g.excluded.map((e) => checkExcluded(e, at));
     for (const p of [...subjects, ...excluded].flatMap((s) => s.prefixes)) {
-      need(!seen.has(p), at, `접두어 ${p} 중복`);
-      seen.add(p);
+      // 다른 교과군 파일끼리는 같은 접두어가 있을 수 있다(예: 12심독). 한 파일 안에서는 안 된다.
+      const key = `${g.file}\u0000${p}`;
+      need(!seen.has(key), at, `접두어 ${p} 중복`);
+      seen.add(key);
     }
     return { group: g.group, file: g.file, generatedAt: g.generatedAt, subjects, excluded };
   });
@@ -199,9 +216,19 @@ export function parseIndex(raw: unknown): CurriculumIndex {
 // ---------- 조회 ----------
 
 export type LookupResult =
-  | { status: 'verified'; standard: StandardEntry; subject: SubjectData; disclaimer: string; note?: SubjectNote }
+  | { status: 'verified'; standard: StandardEntry; subject: SubjectData; disclaimer: string; notes: SubjectNote[] }
   | { status: 'excluded'; subjectName: string; reason: string }
+  | { status: 'ambiguous'; candidates: string[]; reason: string }
   | { status: 'notFound'; reason: string };
+
+/** '화학(4)', '심화 영어 독해와 작문' 등 과목명 비교용: 괄호 부분과 공백·가운뎃점 차이를 무시한다. */
+export function subjectKey(name: string): string {
+  return name
+    .replace(/\([^)]*\)/g, '')
+    .replace(/[\s·⋅・]/g, '')
+    .replace(/I{1,3}$/, (m) => ({ I: 'Ⅰ', II: 'Ⅱ', III: 'Ⅲ' })[m]!)
+    .trim();
+}
 
 export type FetchJson = (path: string) => Promise<unknown>;
 
@@ -231,22 +258,41 @@ export class CurriculumStore {
     return p;
   }
 
-  async lookup(code: string): Promise<LookupResult> {
+  /**
+   * @param subjectName 문항정보표의 과목명(예: '화학(4)'). 서로 다른 과목이 같은 코드를 쓰는 경우에만 쓰인다.
+   */
+  async lookup(code: string, subjectName?: string): Promise<LookupResult> {
     const prefix = codePrefix(code);
     if (!prefix) return { status: 'notFound', reason: '성취기준 코드 형식이 아님' };
     const index = await this.getIndex();
+    type Cand = { kind: 'excluded'; name: string; reason: string } | { kind: 'subject'; name: string; file: string };
+    const cands: Cand[] = [];
     for (const g of index.groups) {
-      const ex = g.excluded.find((e) => e.prefixes.includes(prefix));
-      if (ex) return { status: 'excluded', subjectName: ex.name, reason: ex.reason };
-      if (!g.subjects.some((s) => s.prefixes.includes(prefix))) continue;
-      const data = await this.loadFile(g.file);
-      const subject = data.subjects.find((s) => s.prefixes.includes(prefix));
-      const standard = subject?.standards.find((s) => s.code === code);
-      if (!subject || !standard) return { status: 'notFound', reason: `${subject?.name ?? g.group} 자료에 없는 코드` };
-      const note = subject.notes.find((n) => n.code === code);
-      return { status: 'verified', standard, subject, disclaimer: data.disclaimer, ...(note ? { note } : {}) };
+      for (const e of g.excluded) if (e.prefixes.includes(prefix)) cands.push({ kind: 'excluded', name: e.name, reason: e.reason });
+      for (const s of g.subjects) if (s.prefixes.includes(prefix)) cands.push({ kind: 'subject', name: s.name, file: g.file });
     }
-    return { status: 'notFound', reason: '검증된 공식 자료가 아직 탑재되지 않은 과목' };
+    if (cands.length === 0) return { status: 'notFound', reason: '검증된 공식 자료가 아직 탑재되지 않은 과목' };
+    let pick: Cand | undefined = cands.length === 1 ? cands[0] : undefined;
+    if (!pick && subjectName) {
+      const k = subjectKey(subjectName);
+      const hits = cands.filter((c) => subjectKey(c.name) === k);
+      if (hits.length === 1) pick = hits[0];
+    }
+    if (!pick) {
+      return {
+        status: 'ambiguous',
+        candidates: cands.map((c) => c.name),
+        reason: '여러 과목이 같은 성취기준 코드를 씁니다. 문항정보표의 과목명으로 과목을 정할 수 없습니다.',
+      };
+    }
+    if (pick.kind === 'excluded') return { status: 'excluded', subjectName: pick.name, reason: pick.reason };
+    const data = await this.loadFile(pick.file);
+    const name = pick.name;
+    const subject = data.subjects.find((s) => s.name === name);
+    const standard = subject?.standards.find((s) => s.code === code);
+    if (!subject || !standard) return { status: 'notFound', reason: `${name} 자료에 없는 코드` };
+    const notes = subject.notes.filter((n) => n.code === code);
+    return { status: 'verified', standard, subject, disclaimer: data.disclaimer, notes };
   }
 }
 

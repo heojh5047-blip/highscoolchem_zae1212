@@ -1,0 +1,20 @@
+{
+  "curriculum_version": "2022",
+  "group": "수학",
+  "curriculum": [
+    "tools/curriculum/out/mat-curr.json"
+  ],
+  "levelSources": [
+    {
+      "file": "tools/curriculum/out/mat10.json",
+      "kind": "pdf"
+    }
+  ],
+  "exclude": {},
+  "lexiconGlob": "tools/curriculum/out/corpus/*.txt",
+  "outDir": "public/curriculum/2022",
+  "outFile": "math.json",
+  "reportFile": "tools/curriculum/out/report.math.json",
+  "disclaimer": "공식 성취수준 문서에서 추출해 교육과정 고시문과 대조한 참고 자료입니다. 성취수준 판단은 교사가 하며, 원문은 출처 문서에서 확인하세요.",
+  "withholdFormulaStandards": true
+}

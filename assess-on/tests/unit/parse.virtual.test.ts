@@ -183,6 +183,13 @@ describe('성취기준 코드 추출', () => {
     ]);
     expect(extractCodes('[12미적Ⅰ01-02] 문장')).toEqual(['[12미적Ⅰ01-02]']);
   });
+  it('로마 숫자 오기(라틴 I/II, 로마 숫자 뒤 하이픈)를 같은 코드로 본다', () => {
+    expect(extractCodes('[12영Ⅱ-01-01]')).toEqual(['[12영Ⅱ01-01]']);
+    expect(extractCodes('[12영II-01-01]')).toEqual(['[12영Ⅱ01-01]']);
+    expect(extractCodes('[12영I01-02]')).toEqual(['[12영Ⅰ01-02]']);
+    expect(extractCodes('[12영Ⅱ01-03]')).toEqual(['[12영Ⅱ01-03]']);
+    expect(extractCodes('[10통과1-01-01]')).toEqual(['[10통과1-01-01]']);
+  });
   it('코드별 원문 구간', () => {
     const s = extractStandards('[12화학02-02]전기 음성도.[12화학02-04]물질의 성질.');
     expect(s.segments).toEqual([
