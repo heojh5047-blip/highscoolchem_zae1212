@@ -1,0 +1,304 @@
+<!-- ════════ 1. 표지 ════════ -->
+<section class="slide cover" data-sec="1 빛" data-title="표지">
+  <div class="cover-text">
+    <div class="kicker">Ⅲ 빛과 파동 › 1 빛 › 03–04</div>
+    <h1 class="ms2312-h1">물체를 보는 과정과<br><span class="acc">평면거울의 상</span></h1>
+    <p class="sub">빛이 눈에 들어와야 보인다</p>
+    <p class="meta">중학교 과학2 102–105쪽</p>
+  </div>
+  <svg class="cover-fig" viewBox="0 0 540 540" data-audit="skip" aria-label="평면거울 앞의 물체와 거울 뒤에 생긴 상">
+    <circle cx="270" cy="270" r="250" fill="#EEF3F8"/>
+    <rect x="262" y="90" width="16" height="360" fill="#BFD9EE" stroke="#5B6B8E" stroke-width="3"/>
+    <path d="M150 380 L150 230 L120 260 M150 230 L180 260" fill="none" stroke="#E53935" stroke-width="10" stroke-linecap="round"/>
+    <path d="M390 380 L390 230 L360 260 M390 230 L420 260" fill="none" stroke="#E53935" stroke-width="10" stroke-linecap="round" opacity="0.35" stroke-dasharray="14 10"/>
+    <line x1="150" y1="410" x2="262" y2="410" stroke="#5B6B8E" stroke-width="3"/><line x1="278" y1="410" x2="390" y2="410" stroke="#5B6B8E" stroke-width="3"/>
+    <circle cx="430" cy="140" r="34" fill="#F6C343"/>
+  </svg>
+</section>
+
+<!-- ════════ 2. 학습 목표 ════════ -->
+<section class="slide" data-sec="1-3 물체를 보는 과정" data-title="학습 목표">
+  <h2>학습 목표</h2>
+  <div class="std"><span class="code">[9과10-01]</span> 빛의 반사와 굴절의 원리를 이해하고, 물체를 보는 과정을 빛의 경로를 이용하여 표현할 수 있다.</div>
+  <div class="std mt8"><span class="code">[9과10-02]</span> 거울과 렌즈에 의한 상의 특징을 설명하고, 거울과 렌즈의 종류를 분류할 수 있다.</div>
+  <ol class="goals">
+    <li>물체를 보는 과정을 빛의 경로를 이용하여 표현할 수 있다.</li>
+    <li>평면거울에서 상이 생기는 원리를 설명할 수 있다.</li>
+  </ol>
+  <div class="flow mt12"><div class="fnode">반사·굴절</div><div class="farr">→</div><div class="fnode hl">물체를 보는 과정</div><div class="farr">→</div><div class="fnode hl">평면거울의 상</div><div class="farr">→</div><div class="fnode">거울과 렌즈</div></div>
+</section>
+
+<!-- ════════ 3. 복습 ════════ -->
+<section class="slide" data-sec="1-3 물체를 보는 과정" data-title="지난 시간 떠올리기">
+  <h2><span class="tag alt">복습</span>빛의 반사와 굴절 떠올리기</h2>
+  <div class="row">
+    <div class="col card">
+      <h3>빛의 반사</h3>
+      <p class="f20">직진하던 빛이 물체 표면에 부딪쳐 방향이 바뀐다.</p>
+      <p class="f20 mt8">입사각 <span class="blank"><span class="step">=</span></span> 반사각</p>
+    </div>
+    <div class="col card">
+      <h3>빛의 굴절</h3>
+      <p class="f20">빛이 두 물질의 경계면에서 진행 방향이 꺾인다.</p>
+      <p class="f20 mt8">공기 → 물: 굴절각 <span class="blank"><span class="step">&lt;</span></span> 입사각</p>
+    </div>
+  </div>
+  <div class="card q mt16"><p class="f21"><b>Q</b> 오늘은 반사와 굴절로 ‘물체가 보이는 까닭’과 ‘거울 속 모습’을 설명해 보자.</p></div>
+</section>
+
+<!-- ════════ 4. 도입: 어두운 곳 ════════ -->
+<section class="slide" data-sec="1-3 물체를 보는 과정" data-title="도입: 어두운 곳에서 잘 보이지 않는 까닭">
+  <h2><span class="no">03</span>물체를 보는 과정</h2>
+  <div class="row">
+    <div class="col" style="flex:0 0 380px">
+      <svg class="fig" viewBox="0 0 380 260" style="width:380px" aria-label="불이 꺼진 어두운 방과 불이 켜진 방의 비교">
+        <rect x="0" y="0" width="185" height="260" rx="14" fill="#1E2533"/>
+        <rect x="195" y="0" width="185" height="260" rx="14" fill="#FFF7DF"/>
+        <g fill="#2B3447"><rect x="40" y="170" width="100" height="14"/><rect x="60" y="150" width="60" height="20"/></g>
+        <g><rect x="235" y="170" width="100" height="14" fill="#C98B4E"/><rect x="255" y="150" width="60" height="20" fill="#4F8FD6"/></g>
+        <circle cx="285" cy="40" r="16" fill="#F6C343"/><line x1="285" y1="0" x2="285" y2="24" stroke="#5B6B8E" stroke-width="3"/>
+        <text class="tex" x="92" y="232" data-size="18" data-anchor="middle" fill="#E6EEF6">불을 끈 방</text>
+        <text class="tex" x="287" y="232" data-size="18" data-anchor="middle">불을 켠 방</text>
+      </svg>
+    </div>
+    <div class="col stack">
+      <p class="f20">“어두워서 아무것도 안 보여요!”</p>
+      <div class="card q mt12"><p class="f22"><b>Q</b> 어두운 곳에서 물체가 잘 보이지 않는 까닭은 무엇일까?</p></div>
+      <div class="answer step">광원이 없으면 물체에서 반사되어 눈으로 들어오는 빛이 없기 때문이다.</div>
+      <div class="card tip mt12"><p class="f20"><b>광원</b> 태양, 전등처럼 스스로 빛을 내는 물체</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 5. 광원과 광원이 아닌 것 ════════ -->
+<section class="slide" data-sec="1-3 물체를 보는 과정" data-title="광원과 스스로 빛을 내지 못하는 물체">
+  <h2>광원과 스스로 빛을 내지 못하는 물체</h2>
+  <table class="tight ms2312-tbl">
+    <tr><th>구분</th><th>예</th><th>보이는 까닭</th></tr>
+    <tr><td>광원</td><td>태양, 전등, 반딧불이, 휴대 전화 화면</td><td>광원에서 나온 빛이 <b>바로</b> 눈에 들어온다.</td></tr>
+    <tr><td>스스로 빛을 내지 못하는 물체</td><td>책, 텐트, 물고기, 달</td><td>광원에서 나온 빛이 물체에서 <span class="blank"><span class="step">반사</span></span>한 후 눈에 들어온다.</td></tr>
+  </table>
+  <div class="card q mt16"><p class="f21"><b>Q</b> 영화관에서 화면이 밝을 때에만 옆 사람이 보이는 까닭은?</p>
+    <div class="answer step">화면(광원)에서 나온 빛이 옆 사람에게서 반사되어 눈으로 들어와야 보이기 때문이다.</div></div>
+</section>
+
+<!-- ════════ 6. 해 보기 ════════ -->
+<section class="slide" data-sec="1-3 물체를 보는 과정" data-title="해 보기: 물체를 보는 과정 표현하기">
+  <h2><span class="tag">해 보기</span>물체를 보는 과정 표현하기</h2>
+  <div class="card"><p class="f20">전등이 켜진 방 안에서 <b>책</b>을 볼 때와 어항 속 <b>물고기</b>를 볼 때 빛의 경로를 각각 화살표로 그려 보자.</p></div>
+  <div class="row mt12">
+    <div class="col card">
+      <h3>책을 볼 때</h3>
+      <div class="board mt8" style="min-height:60px"></div>
+      <div class="answer step">전등 → 책에서 반사 → 눈</div>
+    </div>
+    <div class="col card">
+      <h3>물고기를 볼 때</h3>
+      <div class="board mt8" style="min-height:60px"></div>
+      <div class="answer step">전등 → 수면에서 굴절 → 물고기에서 반사 → 수면에서 굴절 → 눈</div>
+    </div>
+  </div>
+  <p class="f19 mt12"><b>도움말</b> 빛은 광원에서 나와 눈으로 들어온다. 화살표 방향에 주의하자.</p>
+</section>
+
+<!-- ════════ 7. 실험실: 빛의 경로 ════════ -->
+<section class="slide" data-sec="1-3 물체를 보는 과정" data-title="실험실: 물체를 보는 빛의 경로">
+  <h2><span class="tag ex">실험실</span>빛의 경로 따라가기</h2>
+  <div class="lab" data-lab="ms2312see">
+    <div class="lab-ctl">
+      <div class="small">장면을 고르고 빛의 경로를 확인하자.</div>
+      <div class="ms2312-btns mt8"><button class="btn on" data-o="book">책</button><button class="btn" data-o="fish">물고기</button><button class="btn" data-o="moon">달</button></div>
+      <div class="ms2312-btns mt8"><button class="btn" data-o="path">경로 보기</button><button class="btn" data-o="light">광원 끄기</button></div>
+      <div class="ms2312-btns mt8"><button class="btn" data-o="wrong">눈에서 빛이 나갈까?</button></div>
+      <output class="kind ms2312-msg" data-o="msg"></output>
+    </div>
+    <div class="lab-fig" style="width:563px;height:443px">
+      <svg viewBox="0 0 560 440" width="560" height="440" aria-label="책, 물고기, 달을 볼 때 광원에서 나온 빛이 눈까지 가는 경로"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 8. 물체를 보는 과정 정리 ════════ -->
+<section class="slide" data-sec="1-3 물체를 보는 과정" data-title="물체를 보는 과정">
+  <h2>물체를 보는 과정</h2>
+  <div class="row">
+    <div class="col" style="flex:0 0 470px">
+      <svg class="fig" viewBox="0 0 470 330" style="width:470px" aria-label="태양에서 눈으로 바로 오는 빛, 텐트에서 반사된 빛, 물고기에서 반사된 뒤 수면에서 굴절한 빛">
+        <rect x="0" y="0" width="470" height="330" rx="14" fill="#E3F1FB"/>
+        <rect x="0" y="220" width="250" height="110" fill="#9CCBEB"/>
+        <rect x="250" y="220" width="220" height="110" fill="#B7D59A"/>
+        <circle cx="60" cy="50" r="28" fill="#F6C343"/>
+        <path d="M300 220 L350 150 L400 220 Z" fill="#F08C5A" stroke="#B4572B" stroke-width="3"/>
+        <path d="M110 285 q20 -16 40 0 q-20 16 -40 0 Z M150 285 l14 -10 l0 20 Z" fill="#F6A623"/>
+        <ellipse cx="420" cy="110" rx="20" ry="12" fill="#FFFFFF" stroke="#3B4A5E" stroke-width="3"/><circle cx="414" cy="112" r="5" fill="#3B4A5E"/>
+        <g data-arw="88,58,400,104,#E53935,4"></g>
+        <g data-arw="80,70,345,180,#F6A623,3"></g>
+        <g data-arw="345,180,404,118,#F6A623,4"></g>
+        <g data-arw="150,280,215,220,#1F6FB2,4"></g>
+        <g data-arw="215,220,404,120,#1F6FB2,4"></g>
+        <text class="tex" x="60" y="100" data-size="17" data-anchor="middle">태양</text>
+        <text class="tex" x="350" y="244" data-size="17" data-anchor="middle">텐트</text>
+        <text class="tex" x="130" y="318" data-size="17" data-anchor="middle">물고기</text>
+        <text class="tex" x="440" y="88" data-size="17" data-anchor="middle">눈</text>
+        <text class="tex" x="14" y="212" data-size="16">공기</text><text class="tex" x="14" y="246" data-size="16">물</text>
+      </svg>
+    </div>
+    <div class="col stack">
+      <p class="f20"><b style="color:#E53935">빨강</b> 태양(광원) → 눈: 태양이 보인다.</p>
+      <p class="f20 mt8"><b style="color:#D08A00">주황</b> 태양 → 텐트에서 <span class="ans step">반사</span> → 눈</p>
+      <p class="f20 mt8"><b style="color:#1F6FB2">파랑</b> 물고기에서 반사 → 물과 공기의 경계면에서 <span class="ans step">굴절</span> → 눈</p>
+      <div class="card tip mt12"><p class="f20">광원이 아닌 물체는 광원에서 나온 빛이 물체에서 반사한 후 눈으로 들어올 때 볼 수 있다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 9. 스스로 확인하기 1 ════════ -->
+<section class="slide" data-sec="1-3 확인하기" data-title="스스로 확인하기: 물체를 보는 과정">
+  <h2><span class="tag q">스스로 확인하기</span>물체를 보는 과정</h2>
+  <p class="f22">1. 스스로 빛을 내는 물체를 (　　)(이)라고 한다. <span class="ans step">광원</span></p>
+  <p class="f22 mt12">2. 광원에서 나온 빛이 물체에서 반사한 후 눈에 들어오면 물체를 볼 수 있다. (○, ×) <span class="ans step">○</span></p>
+  <p class="f22 mt12">3. <span class="small">사고력</span> 달은 스스로 빛을 내지 못하지만 밤하늘에 뜬 달은 밝게 보인다. 우리가 달을 보는 과정을 빛의 경로를 이용해 설명해 보자.</p>
+  <div class="board mt8" style="min-height:56px"></div>
+  <div class="answer step">태양에서 나온 빛이 달에서 반사되어 우리 눈으로 들어오기 때문에 달을 볼 수 있다.</div>
+</section>
+
+<!-- ════════ 10. 도입: 고양이와 거울 ════════ -->
+<section class="slide" data-sec="1-4 평면거울의 상" data-title="도입: 거울 속 고양이">
+  <h2><span class="no">04</span>평면거울에서 상이 생기는 원리</h2>
+  <div class="row">
+    <div class="col" style="flex:0 0 380px">
+      <svg class="fig" viewBox="0 0 380 260" style="width:380px" aria-label="평면거울 앞의 고양이와 거울 속에 보이는 고양이의 모습">
+        <rect x="0" y="0" width="380" height="260" rx="14" fill="#F4EFE6"/>
+        <rect x="176" y="30" width="28" height="200" fill="#BFD9EE" stroke="#5B6B8E" stroke-width="3"/>
+        <g fill="#8C8C8C"><ellipse cx="100" cy="180" rx="44" ry="30"/><circle cx="140" cy="140" r="24"/><path d="M128 120 l6 -20 l10 16 Z M146 118 l10 -18 l4 20 Z"/></g>
+        <g fill="#8C8C8C" opacity="0.4"><ellipse cx="280" cy="180" rx="44" ry="30"/><circle cx="240" cy="140" r="24"/><path d="M252 120 l-6 -20 l-10 16 Z M234 118 l-10 -18 l-4 20 Z"/></g>
+        <text class="tex" x="100" y="246" data-size="17" data-anchor="middle">고양이</text>
+        <text class="tex" x="280" y="246" data-size="17" data-anchor="middle">거울 속 모습</text>
+      </svg>
+    </div>
+    <div class="col stack">
+      <p class="f20">“헉! 너는 누구냐?”</p>
+      <div class="card q mt12"><p class="f22"><b>Q</b> 고양이는 거울을 통해 어떻게 자신의 모습을 볼 수 있을까?</p></div>
+      <div class="answer step">고양이에게서 반사된 빛이 거울에서 다시 반사하여 고양이의 눈으로 들어오기 때문이다.</div>
+      <div class="card tip mt12"><p class="f20"><b>상</b> 거울을 통해 보이는 물체의 모습</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 11. 해 보기: 평면거울 ════════ -->
+<section class="slide" data-sec="1-4 평면거울의 상" data-title="해 보기: 평면거울에 의한 상의 특징 관찰하기">
+  <h2><span class="tag">해 보기</span>평면거울에 의한 상의 특징 관찰하기</h2>
+  <div class="row">
+    <div class="col card">
+      <p class="f20">1 모눈종이에 기준선을 그리고, 그 위에 반투명 평면거울을 수직으로 세운다.</p>
+      <p class="f20 mt8">2 거울 앞에 물체 (가)를 놓고 거울에 비친 상을 관찰한 뒤, 거울 뒤쪽 상의 위치에 점을 찍는다.</p>
+      <p class="f20 mt8">3 상의 위치에 물체 (나)를 세워 물체와 상의 크기를 비교한다.</p>
+    </div>
+    <div class="col stack" style="flex:0 0 340px">
+      <div class="card"><p class="f19"><b>준비물</b> 반투명 평면거울, 크기와 모양이 같은 물체 2개, 모눈종이, 연필</p></div>
+      <div class="card tip mt8"><p class="f19"><b>반투명 거울</b> 앞의 상도 보이고, 뒤쪽도 비쳐 보여 상의 위치를 찾기 쉽다.</p></div>
+    </div>
+  </div>
+  <div class="card q mt12"><p class="f20"><b>Q</b> 물체–거울 거리와 거울–상 거리, 물체와 상의 크기는 어떠할까?</p><div class="answer step">두 거리는 같고, 물체와 상의 크기도 같다.</div></div>
+</section>
+
+<!-- ════════ 12. 실험실: 모눈종이 ════════ -->
+<section class="slide" data-sec="1-4 평면거울의 상" data-title="실험실: 모눈종이 위 반투명 거울">
+  <h2><span class="tag ex">실험실</span>반투명 거울로 상의 위치 찾기</h2>
+  <div class="lab" data-lab="ms2312grid">
+    <div class="lab-ctl">
+      <div class="small">물체 (가)를 옮기고 상의 위치에 점을 찍어 보자.</div>
+      <div class="ms2312-btns mt8"><button class="btn" data-o="near">가까이</button><button class="btn" data-o="far">멀리</button></div>
+      <div class="ms2312-btns mt8"><button class="btn" data-o="dot">상 위치에 점 찍기</button></div>
+      <div class="ms2312-btns mt8"><button class="btn" data-o="put">(나) 세우기</button><button class="btn" data-o="reset">처음으로</button></div>
+      <output class="kind ms2312-msg" data-o="msg"></output>
+    </div>
+    <div class="lab-fig" style="width:563px;height:443px">
+      <svg viewBox="0 0 560 440" width="560" height="440" aria-label="위에서 본 모눈종이 위의 거울, 물체와 상, 옆에서 본 물체와 상의 크기 비교"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 13. 평면거울 상의 특징 ════════ -->
+<section class="slide" data-sec="1-4 평면거울의 상" data-title="평면거울에 의한 상의 특징">
+  <h2>평면거울에 의한 상의 특징</h2>
+  <div class="row">
+    <div class="col" style="flex:0 0 420px">
+      <svg class="fig" viewBox="0 0 420 260" style="width:420px" aria-label="평면거울 앞의 물체와 거울 뒤의 상, 두 거리가 같음">
+        <rect x="0" y="0" width="420" height="260" rx="14" fill="#F7F9FC"/>
+        <rect x="202" y="30" width="16" height="190" fill="#BFD9EE" stroke="#5B6B8E" stroke-width="3"/>
+        <path d="M90 200 L90 90 L66 114 M90 90 L114 114" fill="none" stroke="#E53935" stroke-width="7" stroke-linecap="round"/>
+        <path d="M330 200 L330 90 L306 114 M330 90 L354 114" fill="none" stroke="#E53935" stroke-width="7" stroke-linecap="round" opacity="0.4" stroke-dasharray="10 7"/>
+        <g data-arw="90,236,202,236,#5B6B8E,2"></g><g data-arw="218,236,330,236,#5B6B8E,2"></g>
+        <text class="tex" x="90" y="70" data-size="17" data-anchor="middle">물체</text>
+        <text class="tex" x="330" y="70" data-size="17" data-anchor="middle">상</text>
+        <text class="tex" x="210" y="22" data-size="17" data-anchor="middle">거울</text>
+      </svg>
+    </div>
+    <div class="col stack">
+      <div class="card"><p class="f21"><b>위치</b> 상은 거울 <span class="ans step">뒤쪽</span>에 생긴다.</p></div>
+      <div class="card mt8"><p class="f21"><b>거리</b> 물체–거울 거리 <span class="blank"><span class="step">=</span></span> 거울–상 거리</p></div>
+      <div class="card mt8"><p class="f21"><b>크기</b> 상의 크기는 물체의 크기와 <span class="ans step">같다</span>.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 14. 상이 생기는 원리 ════════ -->
+<section class="slide" data-sec="1-4 평면거울의 상" data-title="평면거울에서 상이 생기는 원리">
+  <h2>평면거울에서 상이 생기는 원리</h2>
+  <div class="stages">
+    <div class="stage"><h3>➊ 반사</h3><p class="f20">물체에서 반사된 빛의 일부가 거울에 도달하면 <b>반사 법칙</b>에 따라 반사된다.</p></div>
+    <div class="stage"><h3>➋ 연장선</h3><p class="f20">반사 광선 중 눈으로 들어온 빛을 거울 뒤쪽으로 연장하면 <b>한 점</b>에서 만난다.</p></div>
+    <div class="stage"><h3>➌ 상</h3><p class="f20">사람은 연장선이 만난 점에서 빛이 나오는 것으로 인식한다. 그곳이 <b>상의 위치</b>이다.</p></div>
+  </div>
+  <div class="card q mt16"><p class="f20"><b>Q</b> 거울 뒤쪽에서 실제로 빛이 나올까?</p><div class="answer step">아니다. 빛은 거울 앞에서 반사될 뿐이고, 우리 눈이 연장선이 만나는 곳에서 빛이 오는 것처럼 인식한다.</div></div>
+</section>
+
+<!-- ════════ 15. 실험실: 상이 생기는 원리 ════════ -->
+<section class="slide" data-sec="1-4 평면거울의 상" data-title="실험실: 평면거울에서 상 찾기">
+  <h2><span class="tag ex">실험실</span>빛의 경로로 상 찾기</h2>
+  <div class="lab" data-lab="ms2312ray">
+    <div class="lab-ctl">
+      <div class="small">단계를 넘기며 상이 생기는 과정을 따라가자.</div>
+      <div class="ms2312-btns mt8"><button class="btn" data-o="next">다음 단계 ▶</button><button class="btn" data-o="reset">처음으로</button></div>
+      <div class="ms2312-btns mt8"><button class="btn" data-o="eye">눈 옮기기</button><button class="btn" data-o="obj">물체 옮기기</button></div>
+      <output class="kind ms2312-msg" data-o="msg"></output>
+    </div>
+    <div class="lab-fig" style="width:563px;height:443px">
+      <svg viewBox="0 0 560 440" width="560" height="440" aria-label="물체에서 나온 빛이 평면거울에서 반사해 눈에 들어오고, 연장선이 만나는 곳에 상이 생기는 과정"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 16. 스스로 확인하기 2 ════════ -->
+<section class="slide" data-sec="1-4 확인하기" data-title="스스로 확인하기: 평면거울의 상">
+  <h2><span class="tag q">스스로 확인하기</span>평면거울의 상</h2>
+  <p class="f22">1. 평면거울에서 생기는 상의 크기는 물체의 크기와 (　　). <span class="ans step">같다</span></p>
+  <p class="f22 mt12">2. 평면거울에서 15 cm 떨어진 곳에 물체를 두었을 때 거울에서 상까지의 거리는? <span class="ans step">15 cm</span></p>
+  <p class="f22 mt12">3. <span class="small">창의력</span> 평면거울을 이용해 공중에 떠 있는 것처럼 보이는 모습을 만드는 방법을 생각해 보자.</p>
+  <div class="board mt8" style="min-height:56px"></div>
+  <div class="answer step">세로로 세운 큰 평면거울의 모서리에 몸의 절반이 거울 앞에 오도록 선 뒤, 거울에 비치는 쪽 발을 들면 거울 속 상도 발을 들어 두 발이 모두 떠 있는 것처럼 보인다.</div>
+</section>
+
+<!-- ════════ 17. 정리 ════════ -->
+<section class="slide" data-sec="1-4 정리" data-title="배운 내용 정리">
+  <h2><span class="tag ink">정리</span>물체를 보는 과정과 평면거울의 상</h2>
+  <table class="tight ms2312-tbl">
+    <tr><th>물체</th><th>빛의 경로</th></tr>
+    <tr><td>광원</td><td>광원 → 눈</td></tr>
+    <tr><td>광원이 아닌 물체</td><td>광원 → 물체에서 <span class="blank"><span class="step">반사</span></span> → 눈</td></tr>
+    <tr><td>물속의 물체</td><td>광원 → 물체에서 반사 → 경계면에서 <span class="blank"><span class="step">굴절</span></span> → 눈</td></tr>
+  </table>
+  <table class="tight mt12 ms2312-tbl">
+    <tr><th>평면거울의 상</th><th>내용</th></tr>
+    <tr><td>생기는 원리</td><td>눈에 들어온 반사 광선의 <span class="blank"><span class="step">연장선</span></span>이 만나는 점</td></tr>
+    <tr><td>특징</td><td>거울 뒤쪽 · 거리가 같다 · 크기가 같다</td></tr>
+  </table>
+</section>
+
+<!-- ════════ 18. 다음 차시 ════════ -->
+<section class="slide" data-sec="1-4 정리" data-title="다음 차시 예고">
+  <h2>다음 시간: 거울과 렌즈</h2>
+  <p class="f22">볼록 거울, 오목 거울, 볼록 렌즈, 오목 렌즈로 물체를 보면 상은 어떻게 보일까?</p>
+  <div class="flow mt16"><div class="fnode">반사·굴절</div><div class="farr">→</div><div class="fnode">물체를 보는 과정</div><div class="farr">→</div><div class="fnode">평면거울의 상</div><div class="farr">→</div><div class="fnode hl">거울과 렌즈</div></div>
+</section>
