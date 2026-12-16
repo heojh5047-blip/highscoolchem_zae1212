@@ -344,6 +344,9 @@ function AdminConsole({ myUid }: { myUid: string }) {
             </button>
           </div>
         )}
+        {users && Object.keys(users).filter((k) => k !== myUid).length === 0 && (
+          <div className="notice info small">아직 이메일로 가입한 다른 교사가 없습니다. 지금 목록에는 관리자 본인 계정만 있습니다.</div>
+        )}
         <div className="tbl-wrap">
           <table className="tbl tight">
             <thead>
@@ -361,12 +364,18 @@ function AdminConsole({ myUid }: { myUid: string }) {
                 .sort((x, y) => y[1].createdAt - x[1].createdAt)
                 .map(([uid, u]) => (
                   <tr key={uid}>
-                    <td>{u.name}</td>
+                    <td>
+                      {u.name} {uid === myUid && <span className="chip info">나(지금 로그인한 관리자)</span>}
+                    </td>
                     <td>{u.school ?? ''}</td>
                     <td className="small">{new Date(u.createdAt).toLocaleDateString('ko-KR')}</td>
                     <td>{Object.values(index ?? {}).filter((r) => r.ownerUid === uid).length}</td>
                     <td>{u.blocked ? <span className="chip err">사용 제한</span> : <span className="chip ok">정상</span>}</td>
                     <td>
+                      {uid === myUid ? (
+                        <span className="small muted">본인 계정은 여기서 제한·삭제할 수 없습니다</span>
+                      ) : (
+                        <>
                       <button
                         className="btn small"
                         onClick={() =>
@@ -376,10 +385,10 @@ function AdminConsole({ myUid }: { myUid: string }) {
                       >
                         {u.blocked ? '제한 해제' : '사용 제한'}
                       </button>{' '}
-                      {uid !== myUid && (
-                        <button className="btn small danger" onClick={() => void deleteTeacher(uid, u)}>
-                          계정 삭제
-                        </button>
+                      <button className="btn small danger" onClick={() => void deleteTeacher(uid, u)}>
+                        계정 삭제
+                      </button>
+                        </>
                       )}
                     </td>
                   </tr>
