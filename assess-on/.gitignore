@@ -10,3 +10,4 @@ database-debug.log
 reference/
 tools/curriculum/out/
 *.tsbuildinfo
+__pycache__/
