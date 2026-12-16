@@ -32,7 +32,11 @@ export function CurriculumPage() {
 
   const search = async (text = q) => {
     const t = text.trim();
-    if (!t) return;
+    if (!t) {
+      setResult({ kind: 'none', message: '과목명이나 성취기준 코드를 입력한 뒤 검색 단추를 눌러 주세요.' });
+      document.getElementById('curr-q')?.focus();
+      return;
+    }
     setBusy(true);
     try {
       const codes = extractCodes(t).slice(0, 10);
@@ -74,30 +78,34 @@ export function CurriculumPage() {
           void search();
         }}
       >
-        <label className="f">
+        <label className="f" htmlFor="curr-q">
           과목명 또는 성취기준 코드
-          <div className="row" style={{ flexWrap: 'nowrap' }}>
-            <input
-              className="inp"
-              style={{ flex: 1 }}
-              list="subject-names"
-              value={q}
-              onChange={(e) => setQ(e.target.value)}
-              placeholder="예: 통합과학1, 화학 또는 [12화학02-03]"
-              aria-describedby="code-hint"
-            />
-            <button className="btn primary" type="submit" disabled={busy || !q.trim()}>
-              {busy ? '찾는 중…' : '검색'}
-            </button>
-          </div>
         </label>
+        <div className="row search-row">
+          <input
+            id="curr-q"
+            className="inp"
+            list="subject-names"
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            placeholder="예: 통합과학1, 화학 또는 [12화학02-03]"
+            aria-describedby="code-hint"
+          />
+          <button className="btn primary search-btn" type="submit" disabled={busy}>
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2.2" />
+              <path d="M16.5 16.5 21 21" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            </svg>
+            {busy ? '찾는 중…' : '검색'}
+          </button>
+        </div>
         <datalist id="subject-names">
           {subjectNames.map((n) => (
             <option key={n} value={n} />
           ))}
         </datalist>
         <p id="code-hint" className="muted small">
-          과목명을 넣으면 그 과목의 성취기준 전체를, 코드(대괄호 포함)를 넣으면 해당 성취기준의 성취수준을 보여 줍니다. 코드는 10개까지 함께 붙여 넣을 수 있습니다.
+          과목명이나 코드를 입력하고 <b>검색</b> 단추를 누르세요. 과목명을 넣으면 그 과목의 성취기준 전체를, 코드(대괄호 포함)를 넣으면 해당 성취기준의 성취수준을 보여 줍니다. 코드는 10개까지 함께 붙여 넣을 수 있습니다.
         </p>
       </form>
 

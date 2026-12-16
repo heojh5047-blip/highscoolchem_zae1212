@@ -208,3 +208,8 @@ textarea.inp { padding: 8px 12px; min-height: 70px; }
 .linklike { background: none; border: 0; padding: 0; color: var(--primary-dark); text-decoration: underline; cursor: pointer; font: inherit; }
 .tbl tr.clickable { cursor: pointer; }
 .tbl tr.clickable:hover, .tbl tr.clickable:focus { background: var(--primary-soft); outline: none; }
+
+/* 성취기준 찾기 검색줄 */
+.search-row { flex-wrap: nowrap; gap: 8px; margin-top: 6px; }
+.search-row .inp { flex: 1; min-width: 0; }
+.search-btn { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding-left: 20px; padding-right: 22px; min-height: 42px; font-size: 15px; }
