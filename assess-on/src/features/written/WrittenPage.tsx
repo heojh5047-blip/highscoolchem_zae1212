@@ -10,7 +10,32 @@ import { STEPS, isDirty, projectTitle, stepGate } from './state';
 import { TargetingStep } from './TargetingStep';
 import { ClosedResult } from './ClosedView';
 import { InvitePanel } from './InvitePanel';
-import { STATUS_LABEL } from './cloud';
+import { STATUS_LABEL, deleteUpdate } from './cloud';
+import type { CloudCtx } from './context';
+import { go as goHash } from '../../app/route';
+
+/** 대표 교사: 자기 평가 삭제(진행 중이든 마감이든) */
+function DeleteProjectButton({ cloud }: { cloud: CloudCtx }) {
+  const [busy, setBusy] = useState(false);
+  return (
+    <button
+      className="btn small danger no-print"
+      disabled={busy}
+      onClick={async () => {
+        const msg =
+          cloud.status === 'closed'
+            ? '마감된 결과를 삭제할까요? 되돌릴 수 없습니다.'
+            : '이 평가를 삭제할까요? 문항·타겟팅·정답률·참여 교사 연결이 모두 지워지고 되돌릴 수 없습니다.';
+        if (!window.confirm(msg)) return;
+        setBusy(true);
+        if (await cloud.run(deleteUpdate(cloud.pid, cloud.uid, cloud.snap.invite?.code ?? null))) goHash('#/mine');
+        else setBusy(false);
+      }}
+    >
+      {busy ? '삭제 중…' : '평가 삭제'}
+    </button>
+  );
+}
 
 export function WrittenPage() {
   const { cloud } = useWritten();
@@ -22,9 +47,12 @@ export function WrittenPage() {
             <h1>지필평가 추정분할점수</h1>
             <p className="lead">최종 마감된 평가입니다. 원자료는 삭제되어 다시 산출할 수 없습니다.</p>
           </div>
-          <a className="btn small spacer no-print" href="#/mine">
-            나의 평가 목록
-          </a>
+          <div className="row spacer">
+            <a className="btn small no-print" href="#/mine">
+              나의 평가 목록
+            </a>
+            <DeleteProjectButton cloud={cloud} />
+          </div>
         </div>
         <ClosedResult meta={cloud.snap.meta} result={cloud.snap.result} />
       </div>
@@ -72,9 +100,12 @@ function WrittenSteps() {
           </p>
         </div>
         {cloud ? (
-          <a className="btn small spacer no-print" href="#/mine">
-            나의 평가 목록
-          </a>
+          <div className="row spacer">
+            <a className="btn small no-print" href="#/mine">
+              나의 평가 목록
+            </a>
+            <DeleteProjectButton cloud={cloud} />
+          </div>
         ) : (
         <button
           className="btn small spacer no-print"

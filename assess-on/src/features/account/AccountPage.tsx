@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { authErrorMessage, canOwn, roleLabel, useAuth } from '../../app/auth';
 import { fb } from '../../lib/fb';
+import { withdrawUpdate } from '../written/cloud';
 
 type Tab = 'login' | 'signup' | 'reset';
 
@@ -85,6 +86,28 @@ export function AccountPage() {
       if (!st.user) return;
       await d.set(d.ref(db, `users/${st.user.uid}`), { name: name.trim() || '교사', school: school.trim(), createdAt: d.serverTimestamp() });
       return '프로필을 만들었습니다.';
+    });
+
+  const [wd, setWd] = useState<{ open: boolean; pw: string }>({ open: false, pw: '' });
+  const withdraw = () =>
+    run(async () => {
+      const { auth, db, a, d } = await authApi();
+      const cur = auth.currentUser;
+      if (!cur?.email || !st.user) return;
+      // 본인 확인을 먼저 한다(최근 로그인 필요). 실패하면 아무것도 지우지 않는다.
+      await a.reauthenticateWithCredential(cur, a.EmailAuthProvider.credential(cur.email, wd.pw));
+      const uid = st.user.uid;
+      const idx = ((await d.get(d.ref(db, `userProjects/${uid}`))).val() ?? {}) as Record<string, 'owner' | 'guest'>;
+      const entries = await Promise.all(
+        Object.entries(idx).map(async ([pid, role]) => ({
+          pid,
+          role,
+          inviteCode: role === 'owner' ? (((await d.get(d.ref(db, `projects/${pid}/invite/code`)).catch(() => null))?.val() as string | null) ?? null) : null,
+        })),
+      );
+      await d.update(d.ref(db), withdrawUpdate(uid, entries));
+      await a.deleteUser(cur);
+      window.location.hash = '#/';
     });
 
   const msgEl = msg ? <div className={`notice ${msg.ok ? 'ok' : 'err'}`}>{msg.text}</div> : null;
@@ -177,6 +200,46 @@ export function AccountPage() {
             </button>
           </div>
         </section>
+        {u.provider === 'password' && !st.isAdmin && (
+          <section className="card">
+            <h2>회원 탈퇴</h2>
+            <p className="small muted">
+              로그인 계정과 프로필, 내가 만든 평가(진행 중·마감 결과 모두)를 지웁니다. 되돌릴 수 없으며, 탈퇴 뒤에는 같은 이메일로 다시 가입할 수 있습니다.
+            </p>
+            {st.profile?.blocked ? (
+              <div className="notice warn small">사용이 제한된 계정은 스스로 탈퇴할 수 없습니다. 문의처로 연락해 주세요.</div>
+            ) : !wd.open ? (
+              <button className="btn small danger" onClick={() => setWd({ open: true, pw: '' })}>
+                회원 탈퇴…
+              </button>
+            ) : (
+              <form
+                className="row"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  if (window.confirm('정말 탈퇴할까요? 내가 만든 평가가 모두 지워지고 되돌릴 수 없습니다.')) void withdraw();
+                }}
+              >
+                <input
+                  className="inp"
+                  type="password"
+                  autoComplete="current-password"
+                  placeholder="본인 확인용 비밀번호"
+                  aria-label="본인 확인용 비밀번호"
+                  required
+                  value={wd.pw}
+                  onChange={(e) => setWd({ open: true, pw: e.target.value })}
+                />
+                <button className="btn small danger" type="submit" disabled={busy || !wd.pw}>
+                  {busy ? '처리 중…' : '탈퇴하기'}
+                </button>
+                <button className="btn small" type="button" onClick={() => setWd({ open: false, pw: '' })}>
+                  취소
+                </button>
+              </form>
+            )}
+          </section>
+        )}
       </div>
     );
   }

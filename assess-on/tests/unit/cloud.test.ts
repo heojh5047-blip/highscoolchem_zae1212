@@ -4,6 +4,9 @@ import { boundariesFor } from '../../src/domain/types';
 import { computeWritten } from '../../src/domain/written';
 import type { DbMeta, ProjectSnap } from '../../src/features/written/cloud';
 import {
+  adminDeleteTeacherUpdate,
+  adminDeleteUpdate,
+  withdrawUpdate,
   EMPTY_SNAP,
   approveUpdate,
   closeUpdate,
@@ -213,5 +216,33 @@ describe('cloud 매핑', () => {
   it('workingOf: 빈 상태는 null', () => {
     const s: WrittenState = initialState();
     expect(workingOf(s)).toBeNull();
+  });
+});
+
+describe('삭제 업데이트', () => {
+  it('관리자 평가 삭제: 원자료·색인·초대 코드', () => {
+    expect(adminDeleteUpdate('p1', 'ABC')).toEqual({ 'projects/p1': null, 'projectIndex/p1': null, 'invitations/ABC': null });
+    expect(adminDeleteUpdate('p1', null)).toEqual({ 'projects/p1': null, 'projectIndex/p1': null });
+  });
+  it('관리자 교사 계정 삭제: 프로필·목록 색인·만든 평가 전부', () => {
+    expect(adminDeleteTeacherUpdate('u1', [{ pid: 'p1', inviteCode: null }, { pid: 'p2', inviteCode: 'X' }])).toEqual({
+      'users/u1': null,
+      'userProjects/u1': null,
+      'projects/p1': null,
+      'projectIndex/p1': null,
+      'projects/p2': null,
+      'projectIndex/p2': null,
+      'invitations/X': null,
+    });
+  });
+  it('회원 탈퇴: 만든 평가는 삭제, 참여 기록은 색인만', () => {
+    expect(withdrawUpdate('u1', [{ pid: 'p1', role: 'owner', inviteCode: 'X' }, { pid: 'p2', role: 'guest', inviteCode: null }])).toEqual({
+      'users/u1': null,
+      'projects/p1': null,
+      'projectIndex/p1': null,
+      'userProjects/u1/p1': null,
+      'invitations/X': null,
+      'userProjects/u1/p2': null,
+    });
   });
 });

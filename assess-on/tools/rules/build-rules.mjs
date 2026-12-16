@@ -240,8 +240,8 @@ const JOIN_OK = [
 const closingDelete = (k) => `${OWNER} && !newData.exists() && newData.parent().child('meta/status').val() === 'closed' && ${STATUS} === 'reviewing'`;
 
 const project = {
-  // 프로젝트 전체 삭제: 대표(언제든), 관리자(마감 전 프로젝트만, 원자료를 읽지 않고)
-  '.write': `!newData.exists() && (${OWNER} || (${ADMIN} && ${STATUS} !== 'closed'))`,
+  // 프로젝트 전체 삭제: 대표(언제든), 관리자(언제든, 원자료를 읽지 않고 통째로)
+  '.write': `!newData.exists() && (${OWNER} || ${ADMIN})`,
   meta,
   working,
   slots: { '.read': OWNER, '.write': closingDelete('slots'), $s: slot },
@@ -270,7 +270,8 @@ const project = {
     },
   },
   invite: {
-    '.read': OWNER,
+    // 관리자는 삭제할 때 초대 코드 색인도 함께 지우려고 코드만 읽는다(원자료 아님)
+    '.read': `${OWNER} || ${ADMIN}`,
     '.write': `${OWNER} && ${STATUS} !== 'closed'`,
     '.validate': "newData.hasChildren(['code', 'expiresAt'])",
     ...strict({
@@ -312,6 +313,8 @@ const rules = {
         '.write': [
           `(${AUTH} && auth.uid === $uid && (auth.token.firebase.sign_in_provider === 'password' || auth.token.firebase.sign_in_provider === 'google.com') && data.child('blocked').val() !== true && newData.exists() && newData.child('blocked').val() === data.child('blocked').val())`,
           `(${ADMIN} && newData.exists())`,
+          // 계정 삭제: 관리자, 또는 사용 제한되지 않은 본인(회원 탈퇴)
+          `(!newData.exists() && (${ADMIN} || (${AUTH} && auth.uid === $uid && data.child('blocked').val() !== true)))`,
         ].join(' || '),
         '.validate': "newData.hasChildren(['name', 'createdAt'])",
         ...strict({
@@ -326,6 +329,8 @@ const rules = {
       // 본인 목록용 색인(권한 근거로 쓰지 않음)
       $uid: {
         '.read': `${AUTH} && auth.uid === $uid`,
+        // 관리자가 교사 계정을 지울 때 목록 색인도 통째로 지운다
+        '.write': `${ADMIN} && !newData.exists()`,
         $pid: {
           '.write': `${AUTH} && auth.uid === $uid`,
           '.validate': "newData.val() === 'owner' || newData.val() === 'guest'",
@@ -354,7 +359,7 @@ const rules = {
         '.write': [
           `(${AUTH} && newData.exists() && newData.child('ownerUid').val() === auth.uid && (!data.exists() || data.child('ownerUid').val() === auth.uid))`,
           `(${AUTH} && !newData.exists() && data.child('ownerUid').val() === auth.uid)`,
-          `(${ADMIN} && !newData.exists() && data.child('status').val() !== 'closed')`,
+          `(${ADMIN} && !newData.exists())`,
         ].join(' || '),
         '.validate': `newData.hasChildren(['ownerUid', 'status', 'createdAt', 'updatedAt']) && ${up(2)}.child('projects').child($pid).child('meta/status').val() === newData.child('status').val() && ${up(2)}.child('projects').child($pid).child('meta/ownerUid').val() === newData.child('ownerUid').val()`,
         ...strict({

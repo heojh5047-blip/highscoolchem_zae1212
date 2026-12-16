@@ -194,7 +194,7 @@ describe('타 학교·관리자 접근 차단', () => {
     const adm = google('adm');
     await assertSucceeds(adm.ref('projectIndex').once('value'));
     await assertSucceeds(adm.ref('users').once('value'));
-    for (const p of ['meta', 'working', 'slots', 'slots/teacher1', 'invite', 'membership'])
+    for (const p of ['meta', 'working', 'slots', 'slots/teacher1', 'membership', 'joinRequests', 'result'])
       await assertFails(adm.ref(`projects/${PID}/${p}`).once('value'));
     await assertFails(adm.ref('admins').once('value'));
   });
@@ -503,19 +503,46 @@ describe('산출·마감', () => {
     expect(Object.keys(left as object).sort()).toEqual(['meta', 'result']);
   });
 
-  it('관리자는 마감 전 프로젝트만 원자료를 읽지 않고 삭제, 대표는 마감 결과도 삭제', async () => {
+  it('관리자는 진행 중·마감된 평가 모두 원자료를 읽지 않고 삭제, 대표도 자기 평가를 삭제', async () => {
     await setupCollecting();
     const adm = google('adm');
     await assertFails(google('fake').ref(`projects/${PID}`).remove());
     await assertSucceeds(adm.ref().update({ [`projects/${PID}`]: null, [`projectIndex/${PID}`]: null, [`invitations/${CODE}`]: null }));
     await env.clearDatabase();
+    await env.withSecurityRulesDisabled(async (c) => {
+      await c.database().ref('admins/adm').set(true);
+    });
     const { a } = await allSubmittedProject();
     await writeRates(a, 'teacher3', 'alice', completeRates);
     await submit(a, 'teacher3', 'alice');
     await a.ref().update(setStatus('reviewing'));
     await a.ref().update(closeUpdate());
-    await assertFails(google('adm').ref(`projects/${PID}`).remove());
+    await assertFails(google('adm').ref(`projects/${PID}/result`).once('value'));
+    await assertFails(pw('eve').ref().update({ [`projects/${PID}`]: null, [`projectIndex/${PID}`]: null }));
+    await assertSucceeds(google('adm').ref().update({ [`projects/${PID}`]: null, [`projectIndex/${PID}`]: null }));
+  });
+
+  it('대표 교사는 마감된 자기 평가도 삭제', async () => {
+    const { a } = await allSubmittedProject();
+    await writeRates(a, 'teacher3', 'alice', completeRates);
+    await submit(a, 'teacher3', 'alice');
+    await a.ref().update(setStatus('reviewing'));
+    await a.ref().update(closeUpdate());
     await assertSucceeds(a.ref().update({ [`projects/${PID}`]: null, [`projectIndex/${PID}`]: null, [`userProjects/alice/${PID}`]: null }));
+  });
+
+  it('관리자는 초대 코드만 읽고 교사 계정 자료(프로필·목록 색인)를 지운다', async () => {
+    await setupCollecting();
+    const adm = google('adm');
+    await assertSucceeds(adm.ref(`projects/${PID}/invite`).once('value'));
+    await assertFails(pw('eve').ref(`projects/${PID}/invite`).once('value'));
+    await env.withSecurityRulesDisabled(async (c) => {
+      await c.database().ref('users/alice').set({ name: '김교사', createdAt: TS });
+    });
+    await assertFails(pw('eve').ref().update({ 'users/alice': null, 'userProjects/alice': null }));
+    await assertFails(google('fake').ref('userProjects/alice').remove());
+    await assertSucceeds(adm.ref().update({ 'users/alice': null, 'userProjects/alice': null, [`projects/${PID}`]: null, [`projectIndex/${PID}`]: null, [`invitations/${CODE}`]: null }));
+    await assertFails(adm.ref('userProjects/alice/x').set('owner')); // 지우기만
   });
 });
 
@@ -529,6 +556,14 @@ describe('사용자 프로필', () => {
     await assertFails(anon('g1').ref('users/g1').set({ name: 'x', createdAt: TS }));
     await assertSucceeds(google('adm').ref('users/alice/blocked').set(true));
     await assertFails(a.ref('users/alice/name').set('바꿈')); // 차단 후 스스로 수정 불가
+    await assertFails(a.ref('users/alice').remove()); // 차단된 계정은 스스로 탈퇴로 기록을 지우지 못함
+  });
+
+  it('본인은 회원 탈퇴로 자기 프로필을 지우고, 남의 프로필은 못 지운다', async () => {
+    const a = pw('alice');
+    await a.ref('users/alice').set({ name: '김교사', createdAt: TS });
+    await assertFails(pw('eve').ref('users/alice').remove());
+    await assertSucceeds(a.ref().update({ 'users/alice': null }));
   });
 });
 

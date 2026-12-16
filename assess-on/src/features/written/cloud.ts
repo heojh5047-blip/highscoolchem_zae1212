@@ -438,6 +438,30 @@ export function deleteUpdate(pid: string, uid: string, inviteCode: string | null
   return u;
 }
 
+/** 관리자: 평가 통째 삭제(원자료를 읽지 않음). 대표 교사의 목록 색인은 본인만 지울 수 있어 남는다(‘삭제된 평가’로 표시). */
+export function adminDeleteUpdate(pid: string, inviteCode: string | null): Record<string, unknown> {
+  const u: Record<string, unknown> = { [`projects/${pid}`]: null, [`projectIndex/${pid}`]: null };
+  if (inviteCode) u[`invitations/${inviteCode}`] = null;
+  return u;
+}
+
+/** 관리자: 교사 계정 자료 삭제(프로필·목록 색인·그 교사가 만든 평가 전부). 로그인 계정 자체는 콘솔에서만 지울 수 있다. */
+export function adminDeleteTeacherUpdate(uid: string, owned: { pid: string; inviteCode: string | null }[]): Record<string, unknown> {
+  const u: Record<string, unknown> = { [`users/${uid}`]: null, [`userProjects/${uid}`]: null };
+  for (const o of owned) Object.assign(u, adminDeleteUpdate(o.pid, o.inviteCode));
+  return u;
+}
+
+/** 회원 탈퇴: 본인이 만든 평가 전부와 목록 색인·프로필 */
+export function withdrawUpdate(uid: string, entries: { pid: string; role: 'owner' | 'guest'; inviteCode: string | null }[]): Record<string, unknown> {
+  const u: Record<string, unknown> = { [`users/${uid}`]: null };
+  for (const e of entries) {
+    if (e.role === 'owner') Object.assign(u, deleteUpdate(e.pid, uid, e.inviteCode));
+    else u[`userProjects/${uid}/${e.pid}`] = null;
+  }
+  return u;
+}
+
 /** 참여 교사: 자기 칸 정답률 저장(이름·uid는 바꾸지 않음) */
 export function guestRatesUpdate(pid: string, sid: string, d: DbSlot, rates: RateTable, uid: string): Record<string, unknown> {
   const p = `projects/${pid}/slots/${sid}`;

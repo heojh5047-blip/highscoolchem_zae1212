@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { authErrorMessage, useAuth } from '../../app/auth';
 import { copyText } from '../../app/files';
 import { fb } from '../../lib/fb';
-import { STATUS_LABEL, SERVER_TS } from '../written/cloud';
+import { STATUS_LABEL, SERVER_TS, adminDeleteTeacherUpdate, adminDeleteUpdate } from '../written/cloud';
 import type { Status } from '../written/cloud';
 import { useNotices } from './notices';
 
@@ -79,10 +79,10 @@ export function AdminPage() {
         </button>
       </div>
     );
-  return <AdminConsole />;
+  return <AdminConsole myUid={a.user.uid} />;
 }
 
-function AdminConsole() {
+function AdminConsole({ myUid }: { myUid: string }) {
   const [index, setIndex] = useState<Record<string, IndexRow> | null>(null);
   const [users, setUsers] = useState<Record<string, UserRow> | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -91,6 +91,8 @@ function AdminConsole() {
   const notices = useNotices(50);
   const [title, setTitle] = useState('');
   const [body, setBody] = useState('');
+  const [showClosed, setShowClosed] = useState(false);
+  const [deleted, setDeleted] = useState<{ uid: string; name: string } | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -146,15 +148,42 @@ function AdminConsole() {
   }, [index, users]);
 
   const open = Object.entries(index ?? {})
-    .filter(([, r]) => r.status !== 'closed')
+    .filter(([, r]) => showClosed || r.status !== 'closed')
     .sort((x, y) => x[1].updatedAt - y[1].updatedAt);
+
+  /** 초대 코드는 색인(invitations)도 함께 지우려고 읽는다. 원자료는 읽지 않는다. */
+  const inviteCodeOf = async (pid: string) => {
+    const { db } = await fb();
+    const { ref, get } = await import('firebase/database');
+    return ((await get(ref(db, `projects/${pid}/invite/code`)).catch(() => null))?.val() as string | null) ?? null;
+  };
+  const ownerName = (uid: string) => users?.[uid]?.name ?? '(프로필 없음)';
+  const deleteProject = async (pid: string, r: IndexRow) => {
+    const msg =
+      r.status === 'closed'
+        ? `${ownerName(r.ownerUid)} 교사의 마감된 결과를 삭제할까요? 되돌릴 수 없습니다.`
+        : `${ownerName(r.ownerUid)} 교사의 진행 중인 평가를 삭제할까요? 문항·정답률·참여 교사 연결이 모두 지워지고 되돌릴 수 없습니다.`;
+    if (!window.confirm(msg)) return;
+    await run(adminDeleteUpdate(pid, await inviteCodeOf(pid)));
+  };
+  const deleteTeacher = async (uid: string, u: UserRow) => {
+    const owned = Object.entries(index ?? {}).filter(([, r]) => r.ownerUid === uid);
+    if (
+      !window.confirm(
+        `${u.name} 교사의 계정 자료를 삭제할까요?\n\n· 프로필(이름·학교)\n· 이 교사가 만든 평가 ${owned.length}건(진행 중·마감 결과 모두)\n\n되돌릴 수 없습니다.`,
+      )
+    )
+      return;
+    const list = await Promise.all(owned.map(async ([pid]) => ({ pid, inviteCode: await inviteCodeOf(pid) })));
+    if (await run(adminDeleteTeacherUpdate(uid, list))) setDeleted({ uid, name: u.name });
+  };
 
   return (
     <div className="page" style={{ maxWidth: 1200 }}>
       <div className="page-head">
         <div>
           <h1>관리자</h1>
-          <p className="lead">운영 메타데이터(상태·시각·인원)만 봅니다. 평가의 문항·정답률·결과 원자료는 관리자도 읽을 수 없습니다.</p>
+          <p className="lead">운영 메타데이터(상태·시각·인원)만 봅니다. 평가의 문항·정답률·결과 원자료는 관리자도 읽을 수 없습니다(삭제는 가능).</p>
         </div>
         <button className="btn small spacer" onClick={() => setTick((t) => t + 1)}>
           새로 고침
@@ -162,7 +191,7 @@ function AdminConsole() {
       </div>
       {err && <div className="notice err">{err}</div>}
       <div className="notice info small row">
-        <span>관리자 계정으로 대표 교사 기능(공동 평가 만들기·문항정보표·초대)도 쓸 수 있습니다. 관리자로서 남의 평가 원자료는 볼 수 없습니다.</span>
+        <span>관리자 계정으로 대표 교사 기능(공동 평가 만들기·문항정보표·초대)도 쓸 수 있습니다. 관리자로서 남의 평가 원자료는 볼 수 없고, 삭제만 할 수 있습니다.</span>
         <a className="btn small primary spacer" href="#/written">
           지필평가로
         </a>
@@ -245,9 +274,14 @@ function AdminConsole() {
         </section>
       </div>
       <section className="card">
-        <h2>진행 중 평가 정리</h2>
+        <div className="row">
+          <h2>평가 관리</h2>
+          <label className="row small spacer">
+            <input type="checkbox" checked={showClosed} onChange={(e) => setShowClosed(e.target.checked)} /> 마감된 평가도 보기
+          </label>
+        </div>
         <p className="small muted">
-          오래 방치된 평가를 삭제할 수 있습니다(마감된 결과는 대표 교사만 삭제). {STALE_DAYS}일 넘게 수정이 없는 평가를 표시합니다. 원자료는 열어 보지 않고 통째로 지웁니다.
+          진행 중이든 마감되었든 평가를 삭제할 수 있습니다. 원자료는 열어 보지 않고 통째로 지웁니다. {STALE_DAYS}일 넘게 수정이 없는 평가에는 ‘방치’를 표시합니다.
         </p>
         {open.length === 0 ? (
           <p className="muted small">없음</p>
@@ -256,9 +290,10 @@ function AdminConsole() {
             <table className="tbl tight">
               <thead>
                 <tr>
+                  <th>대표 교사</th>
                   <th>ID</th>
                   <th>상태</th>
-                  <th>교사</th>
+                  <th>교사 수</th>
                   <th>만든 날</th>
                   <th>최근 수정</th>
                   <th />
@@ -266,9 +301,10 @@ function AdminConsole() {
               </thead>
               <tbody>
                 {open.map(([pid, r]) => {
-                  const stale = now - r.updatedAt > STALE_DAYS * 86400000;
+                  const stale = r.status !== 'closed' && now - r.updatedAt > STALE_DAYS * 86400000;
                   return (
                     <tr key={pid}>
+                      <td>{ownerName(r.ownerUid)}</td>
                       <td className="mono small">{pid.slice(0, 10)}…</td>
                       <td>
                         <span className={`chip ${STATUS_LABEL[r.status]?.cls ?? 'gray'}`}>{STATUS_LABEL[r.status]?.label ?? r.status}</span>
@@ -279,10 +315,7 @@ function AdminConsole() {
                         {new Date(r.updatedAt).toLocaleDateString('ko-KR')} {stale && <span className="chip warn">방치</span>}
                       </td>
                       <td>
-                        <button
-                          className="btn small danger"
-                          onClick={() => window.confirm('이 평가를 삭제할까요? 되돌릴 수 없습니다.') && void run({ [`projects/${pid}`]: null, [`projectIndex/${pid}`]: null })}
-                        >
+                        <button className="btn small danger" onClick={() => void deleteProject(pid, r)}>
                           삭제
                         </button>
                       </td>
@@ -296,6 +329,21 @@ function AdminConsole() {
       </section>
       <section className="card">
         <h2>가입 교사</h2>
+        <p className="small muted">
+          ‘계정 삭제’는 프로필과 그 교사가 만든 평가를 모두 지웁니다. 로그인 계정(이메일·비밀번호)은 이 화면에서 지울 수 없어, 같은 이메일로 다시 로그인하면 빈 계정으로 처음부터 쓰게 됩니다. 같은 이메일로
+          새로 <strong>회원가입</strong>하게 하려면 Firebase 콘솔 → Authentication → 사용자에서 UID로 찾아 삭제해 주세요. 교사 본인은 ‘계정’ 화면의 회원 탈퇴로 로그인 계정까지 지울 수 있습니다.
+        </p>
+        {deleted && (
+          <div className="notice ok small row">
+            <span>
+              {deleted.name} 교사의 계정 자료를 삭제했습니다. 로그인 계정까지 지우려면 콘솔 Authentication에서 UID <code>{deleted.uid}</code>를 찾아 삭제하세요.
+            </span>
+            <CopyUid uid={deleted.uid} />
+            <button className="btn small spacer" onClick={() => setDeleted(null)}>
+              닫기
+            </button>
+          </div>
+        )}
         <div className="tbl-wrap">
           <table className="tbl tight">
             <thead>
@@ -303,6 +351,7 @@ function AdminConsole() {
                 <th>이름</th>
                 <th>학교</th>
                 <th>가입일</th>
+                <th>만든 평가</th>
                 <th>상태</th>
                 <th />
               </tr>
@@ -315,6 +364,7 @@ function AdminConsole() {
                     <td>{u.name}</td>
                     <td>{u.school ?? ''}</td>
                     <td className="small">{new Date(u.createdAt).toLocaleDateString('ko-KR')}</td>
+                    <td>{Object.values(index ?? {}).filter((r) => r.ownerUid === uid).length}</td>
                     <td>{u.blocked ? <span className="chip err">사용 제한</span> : <span className="chip ok">정상</span>}</td>
                     <td>
                       <button
@@ -325,7 +375,12 @@ function AdminConsole() {
                         }
                       >
                         {u.blocked ? '제한 해제' : '사용 제한'}
-                      </button>
+                      </button>{' '}
+                      {uid !== myUid && (
+                        <button className="btn small danger" onClick={() => void deleteTeacher(uid, u)}>
+                          계정 삭제
+                        </button>
+                      )}
                     </td>
                   </tr>
                 ))}
