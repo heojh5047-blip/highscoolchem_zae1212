@@ -1,0 +1,6 @@
+/* 2-2-2 대륙 이동설과 판의 경계 — 덱 전용 (.ms2222-) */
+.slide.cover h1.ms2222-h1{font-size:72px}
+.ms2222-btns .btn.on{background:#2E9E6A;color:#fff;border-color:#2E9E6A}
+.ms2222-msg{font-size:20px;line-height:1.5}
+.ms2222-list{list-style:none;padding-left:0}
+.ms2222-tbl td,.ms2222-tbl th{text-align:center}
