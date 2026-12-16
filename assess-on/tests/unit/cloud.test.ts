@@ -154,33 +154,41 @@ describe('cloud 매핑', () => {
     expect(() => closeUpdate(PID, { ...snap, meta: { ...snap.meta!, status: 'collecting' } }, r)).toThrow();
   });
 
-  it('입력 중 평가단계 변경: revision 증가, 제출 해제, 4단계로 가면 E 값 삭제', () => {
+  it('입력 중 평가단계 변경: 입력값(E 포함)은 지우지 않고, 4단계→5단계만 제출을 푼다', () => {
     const rates = { 'objective-easy': { A: 90, B: 75, C: 65, D: 50, E: 30 } };
-    const snap: ProjectSnap = {
+    const mk = (includeE: boolean, status: DbMeta['status']): ProjectSnap => ({
       ...base(),
-      meta: meta({ status: 'reviewing', revision: 3, info: { ...meta().info, includeE: true } }),
+      meta: meta({ status, revision: 3, info: { ...meta().info, includeE } }),
       working: { items: [{ ...item(1, 'easy', '100'), level: 'C' }], groups: { 'objective-easy': { count: 1, points: '100' } }, uploaded: true },
       slots: {
         teacher1: { name: '대표 교사', rev: 4, rates, submitted: true, submittedRev: 3 },
         teacher2: { name: '김', rev: 2, uid: 'g1', rates, submitted: true, submittedRev: 3 },
       },
-    };
-    const cur = toState(snap);
-    expect(cur.slots.map((x) => x.status)).toEqual(['submitted', 'submitted']);
-    const u = diffUpdate(cur, reducer(cur, { t: 'info', patch: { includeE: false } }), snap, PID, 'own');
-    expect(u[`projects/${PID}/meta/info/includeE`]).toBe(false);
-    expect(u[`projects/${PID}/meta/revision`]).toBe(4);
-    expect(u[`projects/${PID}/meta/status`]).toBe('collecting');
+    });
+    // 5단계 → 4단계(입력 중): revision 그대로, 제출 유지, 칸 쓰기 없음
+    const on = mk(true, 'collecting');
+    const c1 = toState(on);
+    const u1 = diffUpdate(c1, reducer(c1, { t: 'info', patch: { includeE: false } }), on, PID, 'own');
+    expect(u1[`projects/${PID}/meta/info/includeE`]).toBe(false);
+    expect(u1[`projects/${PID}/meta/revision`]).toBeUndefined();
+    expect(Object.keys(u1).some((k) => k.includes('/slots/'))).toBe(false);
+    // 검토 중이었다면 입력 단계로(결과가 바뀌므로 다시 산출 확정)
+    const rv = mk(true, 'reviewing');
+    const c2 = toState(rv);
+    expect(diffUpdate(c2, reducer(c2, { t: 'info', patch: { includeE: false } }), rv, PID, 'own')[`projects/${PID}/meta/status`]).toBe('collecting');
+    // 4단계 → 5단계: revision 증가, 제출 해제, 입력값은 그대로(쓰지 않음)
+    const off = mk(false, 'collecting');
+    const c3 = toState(off);
+    const u3 = diffUpdate(c3, reducer(c3, { t: 'info', patch: { includeE: true } }), off, PID, 'own');
+    expect(u3[`projects/${PID}/meta/revision`]).toBe(4);
     for (const id of ['teacher1', 'teacher2']) {
-      expect(u[`projects/${PID}/slots/${id}/submitted`]).toBe(false);
-      expect(u[`projects/${PID}/slots/${id}/rates`]).toEqual({ 'objective-easy': { A: 90, B: 75, C: 65, D: 50 } });
+      expect(u3[`projects/${PID}/slots/${id}/submitted`]).toBe(false);
+      expect(u3[`projects/${PID}/slots/${id}/rates`]).toBeUndefined();
     }
-    expect(u[`projects/${PID}/slots/teacher2/rev`]).toBe(3);
     // 타겟팅 전에는 revision을 올리지 않는다
     const draft: ProjectSnap = { ...base() };
-    const c2 = toState(draft);
-    const u2 = diffUpdate(c2, reducer(c2, { t: 'info', patch: { includeE: true } }), draft, PID, 'own');
-    expect(u2[`projects/${PID}/meta/revision`]).toBeUndefined();
+    const c4 = toState(draft);
+    expect(diffUpdate(c4, reducer(c4, { t: 'info', patch: { includeE: true } }), draft, PID, 'own')[`projects/${PID}/meta/revision`]).toBeUndefined();
   });
 
   it('인원 줄이기는 칸과 배정 색인을 함께 지운다', () => {

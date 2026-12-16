@@ -129,11 +129,13 @@ export function reducer(s: WrittenState, a: Action): WrittenState {
       const info = { ...s.info, ...a.patch };
       info.teacherCount = Math.min(MAX_TEACHERS, Math.max(1, Math.trunc(info.teacherCount) || 1));
       let next: WrittenState = { ...s, info, slots: makeSlots(info.teacherCount, s.slots) };
-      if (a.patch.includeE !== undefined && a.patch.includeE !== s.info.includeE)
+      // 4단계→5단계: E 입력이 새로 필요하므로 제출을 푼다. 5단계→4단계는 A~D가 그대로라 제출 유지.
+      // 어느 쪽이든 입력해 둔 정답률(E 포함)은 지우지 않는다.
+      if (a.patch.includeE === true && !s.info.includeE)
         next = {
           ...next,
           slots: next.slots.map((x) => (x.status === 'submitted' ? { ...x, status: 'editing' } : x)),
-          flash: s.slots.some((x) => x.status === 'submitted') ? '평가단계(4단계·5단계)를 바꿔 제출된 정답률이 모두 수정 중으로 바뀌었습니다. 다시 확인해 제출해 주세요.' : s.flash,
+          flash: s.slots.some((x) => x.status === 'submitted') ? '5단계로 바꿔 제출된 칸이 수정 중으로 바뀌었습니다. E 정답률을 확인해 다시 제출해 주세요(입력해 둔 값은 그대로입니다).' : s.flash,
         };
       return next;
     }

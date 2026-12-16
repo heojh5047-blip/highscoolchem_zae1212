@@ -110,7 +110,7 @@ export function SlotPage({ pid }: { pid: string }) {
     const cur = slotRef.current ?? slot;
     const base = cur.rates ?? {};
     const next: RateTable = { ...base, [g]: { ...(base[g] ?? {}), [b]: v } };
-    void run(guestRatesUpdate(pid, sid, cur, next, uid, meta.info.includeE));
+    void run(guestRatesUpdate(pid, sid, cur, next, uid));
   };
 
   return (

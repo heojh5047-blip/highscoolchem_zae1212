@@ -319,7 +319,8 @@ describe('정답률 입력·제출', () => {
     await assertSucceeds(writeRates(g, 'teacher2', 'g1', { 'objective-easy': { A: 0 } }));
     for (const v of [73, 105, -5, 2.5]) await assertFails(writeRates(g, 'teacher2', 'g1', { 'objective-easy': { A: v } }));
     await assertFails(writeRates(g, 'teacher2', 'g1', { 'objective-easy': { A: '80' as never } }));
-    await assertFails(writeRates(g, 'teacher2', 'g1', { 'objective-easy': { E: 20 } })); // E 미산출
+    await assertSucceeds(writeRates(g, 'teacher2', 'g1', { 'objective-easy': { E: 20 } })); // 4단계에서도 E 값은 보관(계산·제출 조건에서만 제외)
+    await assertFails(writeRates(g, 'teacher2', 'g1', { 'objective-easy': { F: 20 } }));
     await assertFails(writeRates(g, 'teacher2', 'g1', { 'objective-hard': { A: 80 } })); // 문항 없는 집단
     await assertFails(writeRates(g, 'teacher2', 'g1', { 'objective-weird': { A: 80 } }));
     await assertSucceeds(writeRates(g, 'teacher2', 'g1', { 'objective-easy': { A: null } }));
@@ -380,21 +381,17 @@ describe('정답률 입력·제출', () => {
     await assertSucceeds(writeRates(g, 'teacher2', 'g1', { 'objective-easy': { E: 25 }, 'subjective-hard': { E: 10 } }));
     await assertFails(submit(g, 'teacher2', 'g1', 1)); // 이전 revision 제출 불가
     await assertSucceeds(submit(g, 'teacher2', 'g1', 2));
-    // 다시 4단계로: E 값을 지우고 revision 증가
-    const rev2 = await slotRev('teacher2');
-    await assertSucceeds(
-      a.ref().update({
-        [`projects/${PID}/meta/info/includeE`]: false,
-        [`projects/${PID}/meta/revision`]: 3,
-        [`projects/${PID}/slots/teacher2/submitted`]: false,
-        [`projects/${PID}/slots/teacher2/rates`]: completeRates,
-        [`projects/${PID}/slots/teacher2/rev`]: rev2 + 1,
-        [`projects/${PID}/slots/teacher2/editedBy`]: 'alice',
-        [`projects/${PID}/slots/teacher2/editedAt`]: TS,
-      }),
-    );
-    await assertFails(writeRates(g, 'teacher2', 'g1', { 'objective-easy': { E: 25 } }));
-    await assertSucceeds(submit(g, 'teacher2', 'g1', 3));
+    // 다시 4단계로: revision을 올리지 않아도 되고, 제출과 E 값이 그대로 남는다
+    await assertFails(g.ref().update({ [`projects/${PID}/meta/info/includeE`]: false })); // 참여 교사는 못 바꿈
+    await assertSucceeds(a.ref().update({ [`projects/${PID}/meta/info/includeE`]: false }));
+    await env.withSecurityRulesDisabled(async (c) => {
+      const slot = (await c.database().ref(`projects/${PID}/slots/teacher2`).once('value')).val();
+      expect(slot.submitted).toBe(true);
+      expect(slot.submittedRev).toBe(2);
+      expect(slot.rates['objective-easy'].E).toBe(25);
+    });
+    // 4단계 → 5단계는 다시 revision 증가가 필요
+    await assertFails(a.ref().update({ [`projects/${PID}/meta/info/includeE`]: true }));
   });
 
   it('대표는 접속하지 않은 칸을 대리 입력·제출한다', async () => {

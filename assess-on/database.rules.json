@@ -150,7 +150,7 @@
               ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 10"
             },
             "includeE": {
-              ".validate": "newData.isBoolean() && (!data.exists() || newData.val() === data.val() || newData.parent().parent().child('status').val().matches(/^(draft|targeting)$/) || newData.parent().parent().child('revision').val() > data.parent().parent().child('revision').val())"
+              ".validate": "newData.isBoolean() && (!data.exists() || newData.val() === data.val() || newData.val() === false || newData.parent().parent().child('status').val().matches(/^(draft|targeting)$/) || newData.parent().parent().child('revision').val() > data.parent().parent().child('revision').val())"
             },
             "$other": {
               ".validate": false
@@ -274,7 +274,7 @@
               "$g": {
                 ".validate": "$g.matches(/^(objective|subjective)-(easy|medium|hard)$/)",
                 "$b": {
-                  ".validate": "($b.matches(/^[A-D]$/) || ($b === 'E' && newData.parent().parent().parent().parent().parent().child('meta/info/includeE').val() === true)) && newData.parent().parent().parent().parent().parent().child('working/groups').child($g).child('count').val() > 0 && newData.isNumber() && newData.val() >= 0 && newData.val() <= 100 && newData.val() % 5 === 0"
+                  ".validate": "($b.matches(/^[A-E]$/)) && newData.parent().parent().parent().parent().parent().child('working/groups').child($g).child('count').val() > 0 && newData.isNumber() && newData.val() >= 0 && newData.val() <= 100 && newData.val() % 5 === 0"
                 }
               }
             },

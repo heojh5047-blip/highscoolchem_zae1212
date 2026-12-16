@@ -70,12 +70,7 @@ export function RatesStep({ next }: { next: () => void }) {
                 onChange={() => {
                   if (s.info.includeE === on) return;
                   const submitted = s.slots.filter((x) => x.status === 'submitted').length;
-                  const hasE = !!cloud && !on && s.slots.some((x) => Object.values(x.rates).some((r) => typeof r?.E === 'number'));
-                  const warn = [
-                    submitted ? `제출된 ${submitted}개 칸이 모두 수정 중으로 바뀌어 다시 제출해야 합니다.` : '',
-                    hasE ? '입력해 둔 E 정답률은 지워집니다.' : '',
-                  ].filter(Boolean);
-                  if (warn.length && !window.confirm(`평가단계를 ${label}로 바꿀까요?\n${warn.join('\n')}`)) return;
+                  if (on && submitted && !window.confirm(`5단계로 바꿀까요?\n제출된 ${submitted}개 칸은 E 정답률을 확인해 다시 제출해야 합니다. 입력해 둔 값은 지워지지 않습니다.`)) return;
                   dispatch({ t: 'info', patch: { includeE: on } });
                 }}
               />
@@ -86,7 +81,9 @@ export function RatesStep({ next }: { next: () => void }) {
             </label>
           ))}
         </div>
-        <p className="small muted">나이스 ‘예상정답률입력’ 화면의 평가단계와 같게 고릅니다. 5단계를 고르면 E 정답률 칸이 열립니다.</p>
+        <p className="small muted">
+          나이스 ‘예상정답률입력’ 화면의 평가단계와 같게 고릅니다. 5단계를 고르면 E 정답률 칸이 열립니다. 바꿔도 입력해 둔 정답률은 지워지지 않으며, 4단계에서는 E 값을 숨기고 계산에서만 뺍니다.
+        </p>
       </fieldset>
 
       <div className="row" role="tablist" aria-label="교사 칸">

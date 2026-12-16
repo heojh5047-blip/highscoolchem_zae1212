@@ -106,9 +106,10 @@ const meta = {
       grade: { '.validate': str(10) },
       subject: { '.validate': str(60) },
       examRound: { '.validate': str(10) },
-      // 평가단계(4단계 A~D / 5단계 A~E): 타겟팅 전에는 자유, 입력·검토 중에는 같은 쓰기에서 revision을 올려 이전 제출을 무효로 할 때만
+      // 평가단계(4단계 A~D / 5단계 A~E): 타겟팅 전에는 자유. 입력·검토 중 5단계→4단계는 A~D 제출이 그대로 유효하므로 허용,
+      // 4단계→5단계는 E 입력이 새로 필요하므로 같은 쓰기에서 revision을 올려 이전 제출을 무효로 할 때만
       includeE: {
-        '.validate': `newData.isBoolean() && (!data.exists() || newData.val() === data.val() || newData.parent().parent().child('status').val().matches(/^(draft|targeting)$/) || newData.parent().parent().child('revision').val() > data.parent().parent().child('revision').val())`,
+        '.validate': `newData.isBoolean() && (!data.exists() || newData.val() === data.val() || newData.val() === false || newData.parent().parent().child('status').val().matches(/^(draft|targeting)$/) || newData.parent().parent().child('revision').val() > data.parent().parent().child('revision').val())`,
       },
     }),
   }),
@@ -179,7 +180,8 @@ const guestSlotWrite = [
 const rateCell = (gDepth) => ({
   // rates/$g/$b: 쓰기 후 프로젝트는 up(gDepth)
   '.validate': [
-    `$b.matches(/^[A-D]$/) || ($b === 'E' && ${up(gDepth)}.child('meta/info/includeE').val() === true)`,
+    // E는 4단계(A~D)일 때도 보관한다(다시 5단계로 바꾸면 그대로 쓰도록). 계산·제출 조건에서만 빠진다.
+    `$b.matches(/^[A-E]$/)`,
   ]
     .map((x) => `(${x})`)
     .concat([
