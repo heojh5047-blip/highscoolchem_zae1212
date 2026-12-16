@@ -213,3 +213,6 @@ textarea.inp { padding: 8px 12px; min-height: 70px; }
 .search-row { flex-wrap: nowrap; gap: 8px; margin-top: 6px; }
 .search-row .inp { flex: 1; min-width: 0; }
 .search-btn { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; padding-left: 20px; padding-right: 22px; min-height: 42px; font-size: 15px; }
+
+/* 모든 화면 아래 개발자 표기 */
+.site-footer { max-width: 1240px; margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--line, #e2e8f0); color: var(--muted); font-size: 12px; }

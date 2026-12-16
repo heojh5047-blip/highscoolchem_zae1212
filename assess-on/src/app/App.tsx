@@ -136,6 +136,7 @@ function Shell() {
         </nav>
         <main id="main" className="main" tabIndex={-1}>
           <Page route={route} />
+          <footer className="site-footer no-print">개발: 허재형(여수고등학교)</footer>
         </main>
       </div>
     </>

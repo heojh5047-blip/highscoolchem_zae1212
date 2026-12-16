@@ -36,7 +36,12 @@ export function GuidePage() {
           <li>계산은 사용자의 브라우저에서 이루어집니다. 서버가 계산을 검증하지 않으므로, 결과는 학교 규정 절차에 따라 확인해 주세요.</li>
         </ul>
       </section>
-      <p className="small muted">개발: 허재형(여수고등학교)</p>
+      <section className="card">
+        <h2>문의</h2>
+        <p>
+          여수고등학교 허재형 · 업무메일 또는 <a href="mailto:jab15@naver.com">jab15@naver.com</a>
+        </p>
+      </section>
     </div>
   );
 }
