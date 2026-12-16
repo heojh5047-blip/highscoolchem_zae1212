@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { fmt2, parseDec } from '../../domain/decimal';
+import { fmt0, fmt2, parseDec } from '../../domain/decimal';
 import type { Boundary, Issue } from '../../domain/types';
 import { BOUNDARIES_AD, BOUNDARIES_AE, BOUNDARY_LABEL } from '../../domain/types';
 import { writeXlsx } from '../../domain/xlsx/writer';
@@ -336,7 +336,8 @@ export function SemesterPage() {
               {r.boundaries.map((b) => (
                 <div key={b} className="result-box">
                   <div className="small muted">{BOUNDARY_LABEL[b]}</div>
-                  <div className="big">{fmt2(r.final[b])}</div>
+                  <div className="big">{fmt0(r.final[b])}</div>
+                  <div className="small muted">계산값 {fmt2(r.final[b])}</div>
                 </div>
               ))}
             </div>
@@ -400,17 +401,17 @@ export function SemesterPage() {
                 </tbody>
                 <tfoot>
                   <tr>
-                    <th>학기말 추정분할점수</th>
+                    <th>학기말 추정분할점수(정수)</th>
                     {r.boundaries.map((b) => (
                       <td key={b} className="r">
-                        {fmt2(r.final[b])}
+                        {fmt0(r.final[b])} <span className="muted small">({fmt2(r.final[b])})</span>
                       </td>
                     ))}
                   </tr>
                 </tfoot>
               </table>
             </div>
-            <p className="small muted">계산은 반올림 없이 하고, 화면 값만 소수 둘째 자리에서 반올림합니다. 합계 행도 반올림 전 값으로 더합니다.</p>
+            <p className="small muted">계산은 반올림 없이 합니다. 중간값은 소수 둘째 자리까지 보이고, 최종 추정분할점수는 반올림 전 값을 소수 첫째 자리에서 반올림한 정수입니다(괄호는 계산값).</p>
           </>
         )}
       </section>

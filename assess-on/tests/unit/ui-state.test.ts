@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fmt2 } from '../../src/domain/decimal';
+import { Dec, fmt0, fmt2 } from '../../src/domain/decimal';
 import type { ParsedItem, ParseResult } from '../../src/domain/neis/parse';
 import type { Difficulty, ItemType } from '../../src/domain/types';
 import { BOUNDARIES_AD, boundariesFor } from '../../src/domain/types';
@@ -139,6 +139,15 @@ describe('지필 작업 상태(메모리)', () => {
   });
 });
 
+describe('학기말 최종 정수 반올림', () => {
+  it('반올림 전 원시값을 HALF_UP으로 정수화한다(표시값 재반올림 아님)', () => {
+    expect(fmt0(new Dec('70.5'))).toBe('71');
+    expect(fmt0(new Dec('70.495'))).toBe('70'); // 2자리 표시는 70.50이지만 정수는 70
+    expect(fmt0(new Dec('48.97'))).toBe('49');
+    expect(fmt0(null)).toBe('');
+  });
+});
+
 describe('학기말 화면 모델', () => {
   const md13 = (): SemForm => {
     const f = initialForm();
@@ -163,7 +172,8 @@ describe('학기말 화면 모델', () => {
     const ev = evaluate(md13());
     expect(ev.ratioSum).toBe('100');
     expect(BOUNDARIES_AD.map((b) => fmt2(ev.result!.final[b]))).toEqual(['81.56', '70.48', '59.64', '48.97']);
-    expect(resultTsv(ev.result!).split('\n').at(-1)).toBe('학기말 추정분할점수\t81.56\t70.48\t59.64\t48.97');
+    // 최종값은 정수(반올림 전 값에서 HALF_UP)
+    expect(resultTsv(ev.result!).split('\n').at(-1)).toBe('학기말 추정분할점수\t82\t70\t60\t49');
     expect(readXlsx(writeXlsx(semesterSheets(md13(), ev.result!, '20261216'))).map((x) => x.name)).toEqual(['결과', '입력값']);
   });
 

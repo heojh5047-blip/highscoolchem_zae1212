@@ -1,4 +1,4 @@
-import { fmt2, parseDec, sum } from '../../domain/decimal';
+import { fmt0, fmt2, parseDec, sum } from '../../domain/decimal';
 import type { LevelValues, SemesterInput, SemesterResult } from '../../domain/semester';
 import { compareModes, computeSemester, detectEMode, validateSemester } from '../../domain/semester';
 import type { Boundary, Issue } from '../../domain/types';
@@ -120,7 +120,7 @@ export function resultTsv(r: SemesterResult): string {
     line('지필 환산 합', r.writtenSum),
     ...r.perfParts.map((p) => line(`${p.name} (${p.ratio.toFixed()}%)`, p.values)),
     line('수행 환산 합', r.perfSum),
-    line('학기말 추정분할점수', r.final),
+    ['학기말 추정분할점수', ...r.boundaries.map((b) => fmt0(r.final[b]))],
   ];
   return rows.map((x) => x.join('\t')).join('\n');
 }
@@ -133,7 +133,7 @@ export function semesterSheets(f: SemForm, r: SemesterResult, stamp: string): Sh
   const rows: (WCell | string | number | null)[][] = [
     [{ v: '학기말 추정분할점수(ASSESS-ON)', s: 'title' }],
     [{ v: `작성일 ${stamp} · 브라우저에서 계산한 값이며 서버에 저장되지 않았습니다.`, s: 'note' }],
-    [{ v: '계산은 반올림 없이 하고, 표시값만 소수 둘째 자리에서 반올림했습니다.', s: 'note' }],
+    [{ v: '계산은 반올림 없이 하고, 중간값은 소수 둘째 자리, 최종 추정분할점수는 반올림 전 값을 소수 첫째 자리에서 반올림한 정수로 표시했습니다.', s: 'note' }],
     [],
     [H('구분'), ...bs.map((b) => H(BOUNDARY_LABEL[b]))],
   ];
@@ -142,7 +142,8 @@ export function semesterSheets(f: SemForm, r: SemesterResult, stamp: string): Sh
   rows.push(line('지필 환산 합', r.writtenSum));
   r.perfParts.forEach((p) => rows.push(line(`${p.name} (${p.ratio.toFixed()}%)`, p.values)));
   rows.push(line('수행 환산 합', r.perfSum));
-  rows.push(line('학기말 추정분할점수', r.final));
+  rows.push([T('학기말 추정분할점수(정수)'), ...bs.map((b): WCell => ({ v: Number(fmt0(r.final[b])), s: 'int' }))]);
+  rows.push(line('참고: 반올림 전 계산값', r.final));
 
   const inRows: (WCell | string | number | null)[][] = [
     [{ v: '입력값', s: 'title' }],

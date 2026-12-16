@@ -16,6 +16,12 @@ export function fmt2(x: Dec | null | undefined): string {
   return x.toDecimalPlaces(2, Dec.ROUND_HALF_UP).toFixed(2);
 }
 
+/** 학기말 최종값 표시용 정수(소수 첫째 자리에서 HALF_UP). 반올림 전 원시값을 바로 반올림한다. */
+export function fmt0(x: Dec | null | undefined): string {
+  if (x === null || x === undefined) return '';
+  return x.toDecimalPlaces(0, Dec.ROUND_HALF_UP).toFixed(0);
+}
+
 /** 사용자가 입력한 숫자 문자열/숫자를 Decimal로. 빈값은 null, 형식 오류는 undefined. */
 export function parseDec(v: unknown): Dec | null | undefined {
   if (v === null || v === undefined) return null;
