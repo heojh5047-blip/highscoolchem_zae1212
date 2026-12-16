@@ -258,6 +258,23 @@ export class CurriculumStore {
     return p;
   }
 
+  /** 과목명으로 찾기: 정확히 같으면 그 과목만, 아니면 이름에 검색어가 들어간 과목들(띄어쓰기·괄호 무시). */
+  async findSubjects(query: string): Promise<{ name: string; file: string; count: number }[]> {
+    const q = subjectKey(query);
+    if (!q) return [];
+    const index = await this.getIndex();
+    const all = index.groups.flatMap((g) => g.subjects.map((s) => ({ name: s.name, file: g.file, count: s.count })));
+    const exact = all.filter((s) => subjectKey(s.name) === q);
+    return exact.length ? exact : all.filter((s) => subjectKey(s.name).includes(q));
+  }
+
+  /** 과목 하나의 전체 성취기준 */
+  async getSubject(name: string, file: string): Promise<{ subject: SubjectData; disclaimer: string } | null> {
+    const data = await this.loadFile(file);
+    const subject = data.subjects.find((s) => s.name === name);
+    return subject ? { subject, disclaimer: data.disclaimer } : null;
+  }
+
   /**
    * @param subjectName 문항정보표의 과목명(예: '화학(4)'). 서로 다른 과목이 같은 코드를 쓰는 경우에만 쓰인다.
    */

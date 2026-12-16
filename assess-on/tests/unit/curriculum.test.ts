@@ -109,6 +109,19 @@ describe('형식 오류는 자료 전체를 거부', () => {
 });
 
 describe('CurriculumStore 조회', () => {
+  it('과목명 검색: 정확히 같으면 그 과목, 아니면 이름이 들어간 과목들', async () => {
+    const { store } = diskStore();
+    expect((await store.findSubjects('화학')).map((s) => s.name)).toEqual(['화학']);
+    expect((await store.findSubjects(' 통합 과학1 ')).map((s) => s.name)).toEqual(['통합과학1']);
+    const part = (await store.findSubjects('통합과학')).map((s) => s.name);
+    expect(part).toEqual(expect.arrayContaining(['통합과학1', '통합과학2']));
+    expect(await store.findSubjects('없는과목')).toEqual([]);
+    expect(await store.findSubjects('  ')).toEqual([]);
+    const hit = (await store.findSubjects('화학'))[0]!;
+    const r = await store.getSubject(hit.name, hit.file);
+    expect(r?.subject.standards.some((x) => x.code === '[12화학02-03]')).toBe(true);
+  });
+
   it('[12화학02-03]: 고시문 원문과 A~E 서술문', async () => {
     const { store } = diskStore();
     const r = await store.lookup('[12화학02-03]');

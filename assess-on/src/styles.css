@@ -205,3 +205,6 @@ textarea.inp { padding: 8px 12px; min-height: 70px; }
 .levelset .opt input { margin-top: 3px; }
 .topbar .who.admin-link { border-style: dashed; color: #dbe8f5; }
 @media (max-width: 720px) { .topbar .who.admin-link { display: none; } }
+.linklike { background: none; border: 0; padding: 0; color: var(--primary-dark); text-decoration: underline; cursor: pointer; font: inherit; }
+.tbl tr.clickable { cursor: pointer; }
+.tbl tr.clickable:hover, .tbl tr.clickable:focus { background: var(--primary-soft); outline: none; }
