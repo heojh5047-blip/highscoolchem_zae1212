@@ -106,7 +106,10 @@ const meta = {
       grade: { '.validate': str(10) },
       subject: { '.validate': str(60) },
       examRound: { '.validate': str(10) },
-      includeE: { '.validate': `newData.isBoolean() && (!data.exists() || newData.val() === data.val() || newData.parent().parent().child('status').val().matches(/^(draft|targeting)$/))` },
+      // 평가단계(4단계 A~D / 5단계 A~E): 타겟팅 전에는 자유, 입력·검토 중에는 같은 쓰기에서 revision을 올려 이전 제출을 무효로 할 때만
+      includeE: {
+        '.validate': `newData.isBoolean() && (!data.exists() || newData.val() === data.val() || newData.parent().parent().child('status').val().matches(/^(draft|targeting)$/) || newData.parent().parent().child('revision').val() > data.parent().parent().child('revision').val())`,
+      },
     }),
   }),
 };

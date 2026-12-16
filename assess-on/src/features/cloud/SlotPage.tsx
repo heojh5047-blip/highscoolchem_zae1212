@@ -110,7 +110,7 @@ export function SlotPage({ pid }: { pid: string }) {
     const cur = slotRef.current ?? slot;
     const base = cur.rates ?? {};
     const next: RateTable = { ...base, [g]: { ...(base[g] ?? {}), [b]: v } };
-    void run(guestRatesUpdate(pid, sid, cur, next, uid));
+    void run(guestRatesUpdate(pid, sid, cur, next, uid, meta.info.includeE));
   };
 
   return (
@@ -130,6 +130,9 @@ export function SlotPage({ pid }: { pid: string }) {
       ) : submitted ? (
         <div className="notice ok">제출했습니다. 고치려면 대표 교사에게 제출 취소를 요청하세요.</div>
       ) : null}
+      <p className="small muted">
+        평가단계: <strong>{meta.info.includeE ? '5단계(A~E, 미도달 경계 포함)' : '4단계(A~D)'}</strong> · 대표 교사가 정합니다.
+      </p>
       {byOwner && slot.editedAt && <div className="notice warn small">대표 교사가 이 칸을 수정했습니다({new Date(slot.editedAt).toLocaleString('ko-KR')}).</div>}
       {err && (
         <div className="notice err small" role="alert">

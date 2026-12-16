@@ -356,6 +356,47 @@ describe('정답률 입력·제출', () => {
     await assertSucceeds(writeRates(g, 'teacher2', 'g1', { 'objective-easy': { A: 90 } }));
   });
 
+  it('평가단계 변경(4단계↔5단계): 입력 중에는 revision을 올려야 하고, 5단계면 E까지 채워야 제출', async () => {
+    const { a, g } = await withGuest();
+    await writeRates(g, 'teacher2', 'g1', completeRates);
+    await assertSucceeds(submit(g, 'teacher2', 'g1'));
+    const eOn = { [`projects/${PID}/meta/info/includeE`]: true };
+    await assertFails(a.ref().update(eOn)); // revision 그대로면 거부
+    await assertFails(pw('bob').ref().update({ ...eOn, [`projects/${PID}/meta/revision`]: 2 })); // 다른 대표
+    const rev = await slotRev('teacher2');
+    await assertSucceeds(
+      a.ref().update({
+        ...eOn,
+        [`projects/${PID}/meta/revision`]: 2,
+        [`projects/${PID}/slots/teacher2/submitted`]: false,
+        [`projects/${PID}/slots/teacher2/rev`]: rev + 1,
+        [`projects/${PID}/slots/teacher2/editedBy`]: 'alice',
+        [`projects/${PID}/slots/teacher2/editedAt`]: TS,
+      }),
+    );
+    // A~D만으로는 제출 불가, E까지 채우면 새 revision으로 제출
+    await assertFails(submit(g, 'teacher2', 'g1', 2));
+    await assertFails(writeRates(g, 'teacher2', 'g1', { 'objective-easy': { E: 23 } }));
+    await assertSucceeds(writeRates(g, 'teacher2', 'g1', { 'objective-easy': { E: 25 }, 'subjective-hard': { E: 10 } }));
+    await assertFails(submit(g, 'teacher2', 'g1', 1)); // 이전 revision 제출 불가
+    await assertSucceeds(submit(g, 'teacher2', 'g1', 2));
+    // 다시 4단계로: E 값을 지우고 revision 증가
+    const rev2 = await slotRev('teacher2');
+    await assertSucceeds(
+      a.ref().update({
+        [`projects/${PID}/meta/info/includeE`]: false,
+        [`projects/${PID}/meta/revision`]: 3,
+        [`projects/${PID}/slots/teacher2/submitted`]: false,
+        [`projects/${PID}/slots/teacher2/rates`]: completeRates,
+        [`projects/${PID}/slots/teacher2/rev`]: rev2 + 1,
+        [`projects/${PID}/slots/teacher2/editedBy`]: 'alice',
+        [`projects/${PID}/slots/teacher2/editedAt`]: TS,
+      }),
+    );
+    await assertFails(writeRates(g, 'teacher2', 'g1', { 'objective-easy': { E: 25 } }));
+    await assertSucceeds(submit(g, 'teacher2', 'g1', 3));
+  });
+
   it('대표는 접속하지 않은 칸을 대리 입력·제출한다', async () => {
     const { a } = await withGuest();
     await assertSucceeds(writeRates(a, 'teacher3', 'alice', completeRates));

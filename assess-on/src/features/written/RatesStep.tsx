@@ -53,6 +53,42 @@ export function RatesStep({ next }: { next: () => void }) {
         <div className="notice warn small">산출·검토 중이라 참여 교사 입력이 잠겨 있습니다. 대표 교사가 값을 고치면 입력 단계로 돌아갑니다.</div>
       )}
 
+      <fieldset className="card levelset">
+        <legend>평가단계</legend>
+        <div className="row">
+          {(
+            [
+              [false, '4단계 (A~D)', '분할점수 4개 · 나이스 평가단계 ‘5수준(A-E)’'],
+              [true, '5단계 (A~E)', '분할점수 5개(E/미도달 경계 포함) · ‘5수준(A-E)+미도달’ · 공통과목 최소 성취수준 보장'],
+            ] as const
+          ).map(([on, label, hint]) => (
+            <label key={label} className={`opt${s.info.includeE === on ? ' on' : ''}`}>
+              <input
+                type="radio"
+                name="levels"
+                checked={s.info.includeE === on}
+                onChange={() => {
+                  if (s.info.includeE === on) return;
+                  const submitted = s.slots.filter((x) => x.status === 'submitted').length;
+                  const hasE = !!cloud && !on && s.slots.some((x) => Object.values(x.rates).some((r) => typeof r?.E === 'number'));
+                  const warn = [
+                    submitted ? `제출된 ${submitted}개 칸이 모두 수정 중으로 바뀌어 다시 제출해야 합니다.` : '',
+                    hasE ? '입력해 둔 E 정답률은 지워집니다.' : '',
+                  ].filter(Boolean);
+                  if (warn.length && !window.confirm(`평가단계를 ${label}로 바꿀까요?\n${warn.join('\n')}`)) return;
+                  dispatch({ t: 'info', patch: { includeE: on } });
+                }}
+              />
+              <span>
+                <strong>{label}</strong>
+                <span className="small muted"> {hint}</span>
+              </span>
+            </label>
+          ))}
+        </div>
+        <p className="small muted">나이스 ‘예상정답률입력’ 화면의 평가단계와 같게 고릅니다. 5단계를 고르면 E 정답률 칸이 열립니다.</p>
+      </fieldset>
+
       <div className="row" role="tablist" aria-label="교사 칸">
         {s.slots.map((x) => (
           <button key={x.id} role="tab" aria-selected={x.id === slot.id} className={`btn small ${x.id === slot.id ? 'primary' : ''}`} onClick={() => setActive(x.id)}>

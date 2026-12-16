@@ -150,7 +150,7 @@
               ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 10"
             },
             "includeE": {
-              ".validate": "newData.isBoolean() && (!data.exists() || newData.val() === data.val() || newData.parent().parent().child('status').val().matches(/^(draft|targeting)$/))"
+              ".validate": "newData.isBoolean() && (!data.exists() || newData.val() === data.val() || newData.parent().parent().child('status').val().matches(/^(draft|targeting)$/) || newData.parent().parent().child('revision').val() > data.parent().parent().child('revision').val())"
             },
             "$other": {
               ".validate": false

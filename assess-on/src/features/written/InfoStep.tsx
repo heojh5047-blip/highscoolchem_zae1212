@@ -6,7 +6,7 @@ import { MAX_TEACHERS, preUploadIssues } from './state';
 
 export function InfoStep({ next }: { next: () => void }) {
   const { s, dispatch, cloud } = useWritten();
-  // 공동 평가: 타겟팅 확정 뒤에는 인원·E 포함 여부를 바꿀 수 없다(서버 규칙과 같음)
+  // 공동 평가: 타겟팅 확정 뒤에는 인원을 바꿀 수 없다(서버 규칙과 같음). 평가단계는 정답률 입력 화면에서도 바꿀 수 있다.
   const fixed = !!cloud && s.targetingConfirmed;
   const issues = preUploadIssues(s.info);
   const set = (patch: Partial<BasicInfo>) => dispatch({ t: 'info', patch });
@@ -70,13 +70,13 @@ export function InfoStep({ next }: { next: () => void }) {
         </label>
       </div>
       <label className="row">
-        <input type="checkbox" checked={s.info.includeE} disabled={fixed} onChange={(e) => set({ includeE: e.target.checked })} />
+        <input type="checkbox" checked={s.info.includeE} onChange={(e) => set({ includeE: e.target.checked })} />
         <span>
-          E/미도달 경계(하한)도 산출합니다.{' '}
-          <span className="muted small">나이스 ‘평가단계’가 ‘5수준(A-E)+미도달’이면 체크, ‘5수준(A-E)’이면 비워 둡니다(A~D 입력).</span>
+          5단계(A~E, E/미도달 경계 포함)로 입력합니다.{' '}
+          <span className="muted small">나이스 ‘평가단계’가 ‘5수준(A-E)+미도달’이면 체크(공통과목 최소 성취수준 보장), ‘5수준(A-E)’이면 비워 둡니다(4단계, A~D 입력). 정답률 입력 화면에서도 바꿀 수 있습니다.</span>
         </span>
       </label>
-      {fixed && <p className="small muted">타겟팅을 확정한 뒤라 참여 교사 수와 E 경계 포함 여부는 바꿀 수 없습니다. 바꾸려면 타겟팅 확정을 먼저 푸세요.</p>}
+      {fixed && <p className="small muted">타겟팅을 확정한 뒤라 참여 교사 수는 바꿀 수 없습니다. 바꾸려면 타겟팅 확정을 먼저 푸세요.</p>}
       <IssueList issues={issues} />
       <div className="row">
         <button className="btn primary" disabled={hasErrors(issues)} onClick={next}>

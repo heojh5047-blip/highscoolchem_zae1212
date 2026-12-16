@@ -206,12 +206,13 @@ export function nextStatusOf(next: WrittenState, current: Status): Status {
   return current === 'collecting' || current === 'reviewing' ? current : 'collecting';
 }
 
-function cleanRates(r: RateTable): RateTable | null {
+/** 저장할 정답률만: 숫자이고, E는 E 입력(5단계)일 때만 */
+export function cleanRates(r: RateTable, includeE: boolean): RateTable | null {
   const out: RateTable = {};
   for (const g of GROUP_KEYS) {
     const row = r[g];
     if (!row) continue;
-    const kept = Object.fromEntries(Object.entries(row).filter(([, v]) => typeof v === 'number' && Number.isFinite(v)));
+    const kept = Object.fromEntries(Object.entries(row).filter(([b, v]) => typeof v === 'number' && Number.isFinite(v) && (includeE || b !== 'E')));
     if (Object.keys(kept).length) out[g] = kept;
   }
   return Object.keys(out).length ? out : null;
@@ -258,18 +259,23 @@ export function diffUpdate(prev: WrittenState, next: WrittenState, snap: Project
     } else u[`${base}/working`] = wNext;
   }
 
+  const eOn = next.info.includeE;
+  const eChanged = prev.info.includeE !== eOn;
+  const cr = (r: RateTable) => JSON.stringify(cleanRates(r, eOn));
   let status = nextStatusOf(next, meta.status);
   // 검토(reviewing) 중에 칸을 고치면 입력 단계로 돌아간다(산출은 다시 해야 함)
   const slotsChanged = next.slots.some((ns) => {
     const ps = prev.slots.find((x) => x.id === ns.id);
-    return ps && (ps.name !== ns.name || ps.status !== ns.status || JSON.stringify(cleanRates(ps.rates)) !== JSON.stringify(cleanRates(ns.rates)));
+    return ps && (ps.name !== ns.name || ps.status !== ns.status || cr(ps.rates) !== cr(ns.rates));
   });
-  if (status === 'reviewing' && slotsChanged) status = 'collecting';
+  if (status === 'reviewing' && (slotsChanged || eChanged)) status = 'collecting';
   let revision = meta.revision;
-  if (status === 'collecting' && meta.status !== 'collecting' && meta.status !== 'reviewing') {
+  // 타겟팅 (재)확정, 또는 입력 중 평가단계(4단계↔5단계) 변경 → revision을 올려 이전 제출을 모두 무효로
+  if ((status === 'collecting' && meta.status !== 'collecting' && meta.status !== 'reviewing') || (eChanged && (status === 'collecting' || status === 'reviewing'))) {
     revision = meta.revision + 1;
     u[`${base}/meta/revision`] = revision;
   }
+  const bumped = revision !== meta.revision;
   if (status !== meta.status) {
     u[`${base}/meta/status`] = status;
     u[`projectIndex/${pid}/status`] = status;
@@ -279,15 +285,20 @@ export function diffUpdate(prev: WrittenState, next: WrittenState, snap: Project
     const ps = prev.slots.find((x) => x.id === ns.id);
     const d = snap.slots?.[ns.id];
     if (!ps || !d) continue;
-    const changed = ps.name !== ns.name || JSON.stringify(cleanRates(ps.rates)) !== JSON.stringify(cleanRates(ns.rates)) || ps.status !== ns.status;
+    const ratesChanged = cr(ps.rates) !== cr(ns.rates);
+    // E를 끄면 저장된 E 값도 지운다(남겨 두면 규칙상 다음 저장이 거부됨)
+    const hasStaleE = !eOn && Object.values(d.rates ?? {}).some((row) => row && typeof row.E === 'number');
+    // revision이 오르면 남아 있는 제출 표시를 모두 내린다(참여 교사가 다시 입력·제출할 수 있도록)
+    const staleSubmit = bumped && d.submitted === true;
+    const changed = ps.name !== ns.name || ratesChanged || ps.status !== ns.status || hasStaleE || staleSubmit;
     if (!changed) continue;
     const p = `${base}/slots/${ns.id}`;
     if (ps.name !== ns.name) u[`${p}/name`] = ns.name.trim().slice(0, 20) || d.name;
-    if (JSON.stringify(cleanRates(ps.rates)) !== JSON.stringify(cleanRates(ns.rates))) u[`${p}/rates`] = cleanRates(ns.rates);
-    if (ns.status === 'submitted' && ps.status !== 'submitted') {
+    if (ratesChanged || hasStaleE) u[`${p}/rates`] = cleanRates(ns.rates, eOn);
+    if (ns.status === 'submitted' && ps.status !== 'submitted' && !bumped) {
       u[`${p}/submitted`] = true;
       u[`${p}/submittedRev`] = revision;
-    } else if (ns.status !== 'submitted' && d.submitted) u[`${p}/submitted`] = false;
+    } else if (d.submitted && (ns.status !== 'submitted' || bumped)) u[`${p}/submitted`] = false;
     u[`${p}/rev`] = d.rev + 1;
     u[`${p}/editedBy`] = uid;
     u[`${p}/editedAt`] = SERVER_TS;
@@ -430,9 +441,9 @@ export function deleteUpdate(pid: string, uid: string, inviteCode: string | null
 }
 
 /** 참여 교사: 자기 칸 정답률 저장(이름·uid는 바꾸지 않음) */
-export function guestRatesUpdate(pid: string, sid: string, d: DbSlot, rates: RateTable, uid: string): Record<string, unknown> {
+export function guestRatesUpdate(pid: string, sid: string, d: DbSlot, rates: RateTable, uid: string, includeE: boolean): Record<string, unknown> {
   const p = `projects/${pid}/slots/${sid}`;
-  return { [`${p}/rates`]: cleanRates(rates), [`${p}/rev`]: d.rev + 1, [`${p}/editedBy`]: uid, [`${p}/editedAt`]: SERVER_TS };
+  return { [`${p}/rates`]: cleanRates(rates, includeE), [`${p}/rev`]: d.rev + 1, [`${p}/editedBy`]: uid, [`${p}/editedAt`]: SERVER_TS };
 }
 
 /** 참여 교사: 제출(제출 취소는 대표 교사만) */

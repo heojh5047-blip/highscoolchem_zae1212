@@ -68,12 +68,19 @@ export function WrittenHub() {
     setBusy(true);
     setErr(null);
     try {
-      const { db } = await fb();
+      const { db, auth } = await fb();
       const { ref, update } = await import('firebase/database');
       const pid = newPid();
       const info = { ...initialState().info, year: String(new Date().getFullYear()), teacherCount: 2 };
       const [first, second] = createUpdates(pid, a.user.uid, info);
-      await update(ref(db), first);
+      try {
+        await update(ref(db), first);
+      } catch {
+        // 이메일 인증 직후에는 DB 연결이 인증 전 토큰을 아직 쓰고 있을 수 있다: 토큰을 새로 받아 한 번 더
+        await auth.currentUser?.getIdToken(true);
+        await new Promise((r) => setTimeout(r, 800));
+        await update(ref(db), first);
+      }
       await update(ref(db), second);
       go(hrefOf('written', pid));
     } catch (e) {

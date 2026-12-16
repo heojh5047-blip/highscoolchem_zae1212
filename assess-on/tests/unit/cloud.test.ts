@@ -154,6 +154,35 @@ describe('cloud 매핑', () => {
     expect(() => closeUpdate(PID, { ...snap, meta: { ...snap.meta!, status: 'collecting' } }, r)).toThrow();
   });
 
+  it('입력 중 평가단계 변경: revision 증가, 제출 해제, 4단계로 가면 E 값 삭제', () => {
+    const rates = { 'objective-easy': { A: 90, B: 75, C: 65, D: 50, E: 30 } };
+    const snap: ProjectSnap = {
+      ...base(),
+      meta: meta({ status: 'reviewing', revision: 3, info: { ...meta().info, includeE: true } }),
+      working: { items: [{ ...item(1, 'easy', '100'), level: 'C' }], groups: { 'objective-easy': { count: 1, points: '100' } }, uploaded: true },
+      slots: {
+        teacher1: { name: '대표 교사', rev: 4, rates, submitted: true, submittedRev: 3 },
+        teacher2: { name: '김', rev: 2, uid: 'g1', rates, submitted: true, submittedRev: 3 },
+      },
+    };
+    const cur = toState(snap);
+    expect(cur.slots.map((x) => x.status)).toEqual(['submitted', 'submitted']);
+    const u = diffUpdate(cur, reducer(cur, { t: 'info', patch: { includeE: false } }), snap, PID, 'own');
+    expect(u[`projects/${PID}/meta/info/includeE`]).toBe(false);
+    expect(u[`projects/${PID}/meta/revision`]).toBe(4);
+    expect(u[`projects/${PID}/meta/status`]).toBe('collecting');
+    for (const id of ['teacher1', 'teacher2']) {
+      expect(u[`projects/${PID}/slots/${id}/submitted`]).toBe(false);
+      expect(u[`projects/${PID}/slots/${id}/rates`]).toEqual({ 'objective-easy': { A: 90, B: 75, C: 65, D: 50 } });
+    }
+    expect(u[`projects/${PID}/slots/teacher2/rev`]).toBe(3);
+    // 타겟팅 전에는 revision을 올리지 않는다
+    const draft: ProjectSnap = { ...base() };
+    const c2 = toState(draft);
+    const u2 = diffUpdate(c2, reducer(c2, { t: 'info', patch: { includeE: true } }), draft, PID, 'own');
+    expect(u2[`projects/${PID}/meta/revision`]).toBeUndefined();
+  });
+
   it('인원 줄이기는 칸과 배정 색인을 함께 지운다', () => {
     const snap: ProjectSnap = { ...base(), slots: { ...base().slots, teacher2: { name: '김', rev: 1, uid: 'g1' } }, membership: { g1: 'teacher2' } };
     const cur = toState(snap);

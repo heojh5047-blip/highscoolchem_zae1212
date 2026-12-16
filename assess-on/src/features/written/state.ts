@@ -130,7 +130,11 @@ export function reducer(s: WrittenState, a: Action): WrittenState {
       info.teacherCount = Math.min(MAX_TEACHERS, Math.max(1, Math.trunc(info.teacherCount) || 1));
       let next: WrittenState = { ...s, info, slots: makeSlots(info.teacherCount, s.slots) };
       if (a.patch.includeE !== undefined && a.patch.includeE !== s.info.includeE)
-        next = { ...next, slots: next.slots.map((x) => (x.status === 'submitted' ? { ...x, status: 'editing' } : x)) };
+        next = {
+          ...next,
+          slots: next.slots.map((x) => (x.status === 'submitted' ? { ...x, status: 'editing' } : x)),
+          flash: s.slots.some((x) => x.status === 'submitted') ? '평가단계(4단계·5단계)를 바꿔 제출된 정답률이 모두 수정 중으로 바뀌었습니다. 다시 확인해 제출해 주세요.' : s.flash,
+        };
       return next;
     }
     case 'loaded': {
