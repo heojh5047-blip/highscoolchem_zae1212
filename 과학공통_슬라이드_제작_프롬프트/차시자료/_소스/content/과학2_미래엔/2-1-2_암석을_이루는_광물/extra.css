@@ -1,0 +1,6 @@
+/* 2-1-2 암석을 이루는 광물 — 덱 전용 (.ms2212-) */
+.slide.cover h1.ms2212-h1{font-size:84px}
+.ms2212-btns .btn.on{background:#2E9E6A;color:#fff;border-color:#2E9E6A}
+.ms2212-msg{font-size:20px;line-height:1.5}
+.ms2212-list{list-style:none;padding-left:0}
+.ms2212-tbl td,.ms2212-tbl th{text-align:center}
