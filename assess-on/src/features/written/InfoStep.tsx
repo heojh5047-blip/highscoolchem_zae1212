@@ -60,7 +60,8 @@ export function InfoStep({ next }: { next: () => void }) {
       <label className="row">
         <input type="checkbox" checked={s.info.includeE} onChange={(e) => set({ includeE: e.target.checked })} />
         <span>
-          E/미도달 경계(하한)도 산출합니다. <span className="muted small">학교 학업성적관리규정에 따라 선택하세요. 기본은 A~D입니다.</span>
+          E/미도달 경계(하한)도 산출합니다.{' '}
+          <span className="muted small">나이스 ‘평가단계’가 ‘5수준(A-E)+미도달’이면 체크, ‘5수준(A-E)’이면 비워 둡니다(A~D 입력).</span>
         </span>
       </label>
       <IssueList issues={issues} />

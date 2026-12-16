@@ -195,3 +195,14 @@ describe('학기말 화면 모델', () => {
     expect(ev.ratioSum).toBe('101');
   });
 });
+
+describe('가중치 → 65% 기준 수준(참고 표시)', () => {
+  it('4.8 → A, 3.0 → C, 3.5 → B(반올림), 빈 집단 null', async () => {
+    const { nearestLevel } = await import('../../src/features/written/RatesTable');
+    expect(nearestLevel(new Dec('4.8'))).toBe('A');
+    expect(nearestLevel(new Dec('3'))).toBe('C');
+    expect(nearestLevel(new Dec('3.5'))).toBe('B');
+    expect(nearestLevel(new Dec('1.2'))).toBe('E');
+    expect(nearestLevel(null)).toBeNull();
+  });
+});
