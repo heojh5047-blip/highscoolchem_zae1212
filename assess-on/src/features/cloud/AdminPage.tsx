@@ -161,6 +161,12 @@ function AdminConsole() {
         </button>
       </div>
       {err && <div className="notice err">{err}</div>}
+      <div className="notice info small row">
+        <span>관리자 계정으로 대표 교사 기능(공동 평가 만들기·문항정보표·초대)도 쓸 수 있습니다. 관리자로서 남의 평가 원자료는 볼 수 없습니다.</span>
+        <a className="btn small primary spacer" href="#/written">
+          지필평가로
+        </a>
+      </div>
       <div className="row">
         {[
           ['가입 교사', stats.users],

@@ -83,8 +83,8 @@ const statusValidate = [
 const meta = {
   '.read': `${OWNER} || ${MEMBER}`,
   '.write': [
-    // 생성: 이메일 인증을 마친 비밀번호 계정, 차단되지 않은 사용자, 본인이 대표
-    `(!data.exists() && newData.exists() && ${AUTH} && ${VERIFIED_PW} && ${NOT_BLOCKED} && newData.child('ownerUid').val() === auth.uid && newData.child('revision').val() === 0)`,
+    // 생성: 이메일 인증을 마친 비밀번호 계정 또는 등록된 관리자(Google+admins), 차단되지 않은 사용자, 본인이 대표
+    `(!data.exists() && newData.exists() && ${AUTH} && ((${VERIFIED_PW}) || ${ADMIN}) && ${NOT_BLOCKED} && newData.child('ownerUid').val() === auth.uid && newData.child('revision').val() === 0)`,
     // 수정: 대표, 마감 전
     `(${OWNER} && data.exists() && newData.exists() && data.child('status').val() !== 'closed')`,
   ].join(' || '),

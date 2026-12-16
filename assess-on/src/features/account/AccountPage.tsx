@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { authErrorMessage, roleLabel, useAuth } from '../../app/auth';
+import { authErrorMessage, canOwn, roleLabel, useAuth } from '../../app/auth';
 import { fb } from '../../lib/fb';
 
 type Tab = 'login' | 'signup' | 'reset';
@@ -45,7 +45,9 @@ export function AccountPage() {
   const signIn = () =>
     run(async () => {
       const { auth, a } = await authApi();
-      await a.signInWithEmailAndPassword(auth, email.trim(), pw);
+      const cred = await a.signInWithEmailAndPassword(auth, email.trim(), pw);
+      // 인증을 마친 대표 교사는 바로 지필평가(공동 평가 목록)로
+      if (cred.user.emailVerified) window.location.hash = '#/written';
     });
   const reset = () =>
     run(async () => {
@@ -155,6 +157,16 @@ export function AccountPage() {
           )}
           {msgEl}
           <div className="row">
+            {canOwn(st) && (
+              <>
+                <a className="btn small primary" href="#/written">
+                  지필평가(공동 평가 만들기·열기)
+                </a>
+                <a className="btn small" href="#/mine">
+                  나의 평가
+                </a>
+              </>
+            )}
             {st.isAdmin && (
               <a className="btn small" href="#/admin">
                 관리자 화면
@@ -224,7 +236,7 @@ export function AccountPage() {
           {tab === 'login' ? '로그인' : tab === 'signup' ? '가입하고 인증 메일 받기' : '재설정 메일 보내기'}
         </button>
       </form>
-      <p className="small muted">관리자는 등록된 Google 계정으로 <a href="#/admin">관리자 화면</a>에서 로그인합니다.</p>
+      <p className="small muted">관리자는 등록된 Google 계정으로 <a href="#/admin">관리자 화면</a>에서 로그인하며, 관리자 계정으로도 공동 평가를 만들 수 있습니다.</p>
     </div>
   );
 }

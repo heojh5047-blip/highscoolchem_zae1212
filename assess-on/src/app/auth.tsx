@@ -117,12 +117,14 @@ export function useAuth(): AuthState {
 
 /** 대표 교사로 프로젝트를 만들 수 있는 상태인지 */
 export function canOwn(a: AuthState): boolean {
-  return !!a.user && a.user.provider === 'password' && a.user.emailVerified && a.profile?.blocked !== true;
+  if (!a.user || a.profile?.blocked === true) return false;
+  // 이메일 인증한 대표 교사, 또는 등록된 관리자(대표 교사 기능도 사용)
+  return (a.user.provider === 'password' && a.user.emailVerified) || a.isAdmin;
 }
 
 export function roleLabel(a: AuthState): string {
   if (!a.user) return '로그인 안 함';
-  if (a.isAdmin) return '관리자';
+  if (a.isAdmin) return '관리자·대표 교사';
   if (a.user.provider === 'anonymous') return '참여 교사';
   if (a.user.provider === 'password') return a.user.emailVerified ? '대표 교사' : '대표 교사(이메일 인증 전)';
   return '로그인됨';

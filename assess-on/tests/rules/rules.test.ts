@@ -138,11 +138,18 @@ describe('기본 거부·공지', () => {
 });
 
 describe('프로젝트 생성', () => {
-  it('이메일 인증한 비밀번호 계정만 생성', async () => {
+  it('이메일 인증한 비밀번호 계정과 등록된 관리자만 생성', async () => {
     await assertFails(pw('bob', false).ref().update(createUpdate('bob', 'pb')));
     await assertFails(anon('g1').ref().update(createUpdate('g1', 'pg')));
-    await assertFails(google('gg').ref().update(createUpdate('gg', 'pgg')));
+    await assertFails(google('gg').ref().update(createUpdate('gg', 'pgg'))); // 등록 안 된 Google 계정
     await assertSucceeds(pw('alice').ref().update(createUpdate('alice')));
+    // 등록된 관리자(Google)는 대표 교사로도 평가를 만들고 자기 평가를 읽는다
+    const adm = google('adm');
+    await assertSucceeds(adm.ref().update(createUpdate('adm', 'pa')));
+    await assertSucceeds(adm.ref().update(slotsUpdate(2, 'pa')));
+    await assertSucceeds(adm.ref('projects/pa/slots').once('value'));
+    // 관리자여도 남의 평가 원자료는 못 읽는다
+    await assertFails(adm.ref(`projects/${PID}/slots`).once('value'));
   });
 
   it('다른 사람을 대표로 지정하거나 남의 프로젝트를 덮어쓸 수 없다', async () => {

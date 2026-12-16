@@ -135,7 +135,7 @@ export function WrittenHub() {
                   ? '이메일 인증을 마치면 공동 평가를 만들 수 있습니다.'
                   : a.profile?.blocked
                     ? '이 계정은 사용이 제한되었습니다.'
-                    : '대표 교사는 이메일·비밀번호로 로그인합니다(이메일 인증 필요). 참여 교사는 로그인 없이 초대 링크로 들어옵니다.'}
+                    : '대표 교사는 이메일·비밀번호로 로그인합니다(이메일 인증 필요). 등록된 관리자는 Google 로그인으로도 만들 수 있습니다. 참여 교사는 로그인 없이 초대 링크로 들어옵니다.'}
               </div>
               <div className="row">
                 <a className="btn primary" href="#/account">
