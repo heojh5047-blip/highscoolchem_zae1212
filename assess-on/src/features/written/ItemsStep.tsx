@@ -63,6 +63,9 @@ export function ItemsStep({ next }: { next: () => void }) {
         style={drag ? { outline: '3px dashed var(--primary)' } : undefined}
       >
         <h2 id="up-h">나이스 문항정보표 올리기</h2>
+        <div className="notice warn small">
+          나이스 문항정보표 화면의 <strong>저장 버튼 → ‘XLS data’</strong>로 내려받은 파일을 올려 주세요. PDF·DOC·XLS·PPT·HWP 등 다른 형식으로 저장한 파일은 올리지 마세요.
+        </div>
         <p className="small">
           나이스에서 내려받은 <strong>문항정보표(xlsx)</strong>를 올리면 문항 유형·번호·성취기준·난이도·배점만 읽습니다.
           정답 열과 내용영역 열은 읽지 않으며, 파일은 이 브라우저 안에서만 열고 원본을 보관하거나 전송하지 않습니다.
