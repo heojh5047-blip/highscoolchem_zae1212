@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+.firebase/
+firebase-debug*.log
+database-debug.log
+# 개발 참고 자료(공식 PDF/HWP, 컨설팅 원본, 원본 나이스 샘플)는 저장소·배포에 포함하지 않음
+reference/
+tools/curriculum/out/
+*.tsbuildinfo
