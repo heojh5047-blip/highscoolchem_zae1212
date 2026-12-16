@@ -203,3 +203,5 @@ textarea.inp { padding: 8px 12px; min-height: 70px; }
 .levelset .opt { display: flex; align-items: flex-start; gap: 8px; border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; cursor: pointer; flex: 1 1 320px; background: #fff; }
 .levelset .opt.on { border-color: var(--primary); background: var(--primary-soft); }
 .levelset .opt input { margin-top: 3px; }
+.topbar .who.admin-link { border-style: dashed; color: #dbe8f5; }
+@media (max-width: 720px) { .topbar .who.admin-link { display: none; } }

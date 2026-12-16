@@ -114,6 +114,11 @@ function Shell() {
           <span className={`save${save.warn ? ' warn' : ''}`} role="status">
             {save.text}
           </span>
+          {a.ready && !a.isAdmin && (
+            <a className="who admin-link" href="#/admin" title="등록된 Google 계정으로 관리자 로그인">
+              관리자 로그인
+            </a>
+          )}
           <a className="who" href="#/account" title="계정">
             {a.ready ? (a.user ? `${a.profile?.name ? `${a.profile.name} · ` : ''}${roleLabel(a)}` : '로그인') : '…'}
           </a>

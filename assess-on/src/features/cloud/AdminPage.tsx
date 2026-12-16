@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { authErrorMessage, useAuth } from '../../app/auth';
+import { copyText } from '../../app/files';
 import { fb } from '../../lib/fb';
 import { STATUS_LABEL, SERVER_TS } from '../written/cloud';
 import type { Status } from '../written/cloud';
@@ -26,6 +27,15 @@ async function googleSignIn() {
   const { auth } = await fb();
   const { GoogleAuthProvider, signInWithPopup, browserPopupRedirectResolver } = await import('firebase/auth');
   await signInWithPopup(auth, new GoogleAuthProvider(), browserPopupRedirectResolver);
+}
+
+function CopyUid({ uid }: { uid: string }) {
+  const [done, setDone] = useState<boolean | null>(null);
+  return (
+    <button className="btn small" onClick={async () => setDone(await copyText(uid))}>
+      {done === null ? 'UID 복사' : done ? '복사됨' : '복사 실패 — 직접 선택해 복사'}
+    </button>
+  );
 }
 
 /** 관리자: 운영 메타데이터·공지·정리만. 평가 원자료(문항·정답률)는 읽지 않는다(규칙으로도 막힘). */
@@ -59,8 +69,9 @@ export function AdminPage() {
         <div className="notice warn">
           이 Google 계정은 관리자로 등록되어 있지 않습니다. 운영자가 Firebase 콘솔의 Realtime Database에 <code>admins/{'{UID}'}: true</code>를 등록해야 합니다.
         </div>
-        <p className="small">
+        <p className="small row">
           이 계정의 UID: <code>{a.user.uid}</code>
+          <CopyUid uid={a.user.uid} />
         </p>
         <p className="small muted">등록 뒤 ‘다시 확인’을 누르세요.</p>
         <button className="btn" onClick={() => void a.refresh()}>
