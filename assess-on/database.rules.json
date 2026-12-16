@@ -1,0 +1,397 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "admins": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid"
+      }
+    },
+    "users": {
+      ".read": "(auth != null && auth.token.firebase.sign_in_provider === 'google.com' && root.child('admins').child(auth.uid).val() === true)",
+      "$uid": {
+        ".read": "(auth != null && auth.uid === $uid) || (auth != null && auth.token.firebase.sign_in_provider === 'google.com' && root.child('admins').child(auth.uid).val() === true)",
+        ".write": "(auth != null && auth.uid === $uid && (auth.token.firebase.sign_in_provider === 'password' || auth.token.firebase.sign_in_provider === 'google.com') && data.child('blocked').val() !== true && newData.exists() && newData.child('blocked').val() === data.child('blocked').val()) || ((auth != null && auth.token.firebase.sign_in_provider === 'google.com' && root.child('admins').child(auth.uid).val() === true) && newData.exists())",
+        ".validate": "newData.hasChildren(['name', 'createdAt'])",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+        },
+        "school": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 60"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && newData.val() <= now"
+        },
+        "blocked": {
+          ".validate": "newData.isBoolean()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "userProjects": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        "$pid": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.val() === 'owner' || newData.val() === 'guest'"
+        }
+      }
+    },
+    "invitations": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "(auth != null && !data.exists() && newData.exists() && $code.matches(/^[A-Za-z0-9_-]{22,64}$/) && root.child('projects').child(newData.child('pid').val()).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true) || (auth != null && data.exists() && !newData.exists() && (root.child('projects').child(data.child('pid').val()).child('meta/ownerUid').val() === auth.uid || (auth != null && auth.token.firebase.sign_in_provider === 'google.com' && root.child('admins').child(auth.uid).val() === true)))",
+        ".validate": "newData.hasChildren(['pid', 'expiresAt'])",
+        "pid": {
+          ".validate": "newData.isString() && newData.parent().parent().parent().child('projects').child(newData.val()).child('invite/code').val() === $code"
+        },
+        "expiresAt": {
+          ".validate": "newData.isNumber() && newData.val() > now && newData.val() <= now + 2678400000"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "projectIndex": {
+      ".read": "(auth != null && auth.token.firebase.sign_in_provider === 'google.com' && root.child('admins').child(auth.uid).val() === true)",
+      "$pid": {
+        ".write": "(auth != null && newData.exists() && newData.child('ownerUid').val() === auth.uid && (!data.exists() || data.child('ownerUid').val() === auth.uid)) || (auth != null && !newData.exists() && data.child('ownerUid').val() === auth.uid) || ((auth != null && auth.token.firebase.sign_in_provider === 'google.com' && root.child('admins').child(auth.uid).val() === true) && !newData.exists() && data.child('status').val() !== 'closed')",
+        ".validate": "newData.hasChildren(['ownerUid', 'status', 'createdAt', 'updatedAt']) && newData.parent().parent().child('projects').child($pid).child('meta/status').val() === newData.child('status').val() && newData.parent().parent().child('projects').child($pid).child('meta/ownerUid').val() === newData.child('ownerUid').val()",
+        "ownerUid": {
+          ".validate": "newData.isString()"
+        },
+        "status": {
+          ".validate": "newData.isString()"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && newData.val() <= now"
+        },
+        "updatedAt": {
+          ".validate": "newData.isNumber() && newData.val() <= now"
+        },
+        "closedAt": {
+          ".validate": "newData.isNumber() && newData.val() <= now"
+        },
+        "teacherCount": {
+          ".validate": "newData.isNumber()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "notices": {
+      ".read": true,
+      "$id": {
+        ".write": "(auth != null && auth.token.firebase.sign_in_provider === 'google.com' && root.child('admins').child(auth.uid).val() === true)",
+        ".validate": "newData.hasChildren(['title', 'body', 'createdAt'])",
+        "title": {
+          ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 100"
+        },
+        "body": {
+          ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 2000"
+        },
+        "createdAt": {
+          ".validate": "newData.isNumber() && newData.val() <= now"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "projects": {
+      "$pid": {
+        ".write": "!newData.exists() && ((auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true) || ((auth != null && auth.token.firebase.sign_in_provider === 'google.com' && root.child('admins').child(auth.uid).val() === true) && root.child('projects').child($pid).child('meta/status').val() !== 'closed'))",
+        "meta": {
+          ".read": "(auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('projects').child($pid).child('membership').child(auth.uid).exists())",
+          ".write": "(!data.exists() && newData.exists() && auth != null && auth.token.firebase.sign_in_provider === 'password' && auth.token.email_verified === true && root.child('users').child(auth.uid).child('blocked').val() !== true && newData.child('ownerUid').val() === auth.uid && newData.child('revision').val() === 0) || ((auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true) && data.exists() && newData.exists() && data.child('status').val() !== 'closed')",
+          ".validate": "newData.hasChildren(['ownerUid', 'status', 'teacherCount', 'revision', 'createdAt', 'updatedAt', 'schemaVersion', 'info'])",
+          "ownerUid": {
+            ".validate": "!data.exists() || newData.val() === data.val()"
+          },
+          "status": {
+            ".validate": "newData.val().matches(/^(draft|targeting|collecting|reviewing|closed)$/) && newData.parent().parent().parent().parent().child('projectIndex').child($pid).child('status').val() === newData.val() && (!data.exists() ? newData.val() === 'draft' : true) && (newData.val() !== 'collecting' || data.val() === 'collecting' || data.val() === 'reviewing' || newData.parent().child('revision').val() > data.parent().child('revision').val()) && (newData.val() !== 'reviewing' || data.val() === 'reviewing' || ((newData.parent().parent().child('slots/teacher1').child('submitted').val() === true && newData.parent().parent().child('slots/teacher1').child('submittedRev').val() === newData.parent().parent().child('meta/revision').val()) && (newData.parent().parent().child('meta/teacherCount').val() < 2 || (newData.parent().parent().child('slots/teacher2').child('submitted').val() === true && newData.parent().parent().child('slots/teacher2').child('submittedRev').val() === newData.parent().parent().child('meta/revision').val())) && (newData.parent().parent().child('meta/teacherCount').val() < 3 || (newData.parent().parent().child('slots/teacher3').child('submitted').val() === true && newData.parent().parent().child('slots/teacher3').child('submittedRev').val() === newData.parent().parent().child('meta/revision').val())) && (newData.parent().parent().child('meta/teacherCount').val() < 4 || (newData.parent().parent().child('slots/teacher4').child('submitted').val() === true && newData.parent().parent().child('slots/teacher4').child('submittedRev').val() === newData.parent().parent().child('meta/revision').val())) && (newData.parent().parent().child('meta/teacherCount').val() < 5 || (newData.parent().parent().child('slots/teacher5').child('submitted').val() === true && newData.parent().parent().child('slots/teacher5').child('submittedRev').val() === newData.parent().parent().child('meta/revision').val())) && (newData.parent().parent().child('meta/teacherCount').val() < 6 || (newData.parent().parent().child('slots/teacher6').child('submitted').val() === true && newData.parent().parent().child('slots/teacher6').child('submittedRev').val() === newData.parent().parent().child('meta/revision').val())) && (newData.parent().parent().child('meta/teacherCount').val() < 7 || (newData.parent().parent().child('slots/teacher7').child('submitted').val() === true && newData.parent().parent().child('slots/teacher7').child('submittedRev').val() === newData.parent().parent().child('meta/revision').val())) && (newData.parent().parent().child('meta/teacherCount').val() < 8 || (newData.parent().parent().child('slots/teacher8').child('submitted').val() === true && newData.parent().parent().child('slots/teacher8').child('submittedRev').val() === newData.parent().parent().child('meta/revision').val())) && (newData.parent().parent().child('meta/teacherCount').val() < 9 || (newData.parent().parent().child('slots/teacher9').child('submitted').val() === true && newData.parent().parent().child('slots/teacher9').child('submittedRev').val() === newData.parent().parent().child('meta/revision').val())) && (newData.parent().parent().child('meta/teacherCount').val() < 10 || (newData.parent().parent().child('slots/teacher10').child('submitted').val() === true && newData.parent().parent().child('slots/teacher10').child('submittedRev').val() === newData.parent().parent().child('meta/revision').val())))) && (newData.val() !== 'closed' || (data.val() === 'reviewing' && newData.parent().parent().child('result').exists() && newData.parent().parent().child('result/revision').val() === newData.parent().child('revision').val() && !newData.parent().parent().child('working').exists() && !newData.parent().parent().child('slots').exists() && !newData.parent().parent().child('membership').exists() && !newData.parent().parent().child('joinRequests').exists() && !newData.parent().parent().child('invite').exists() && (!root.child('projects').child($pid).child('invite/code').exists() || !newData.parent().parent().parent().parent().child('invitations').child(root.child('projects').child($pid).child('invite/code').val()).exists())))"
+          },
+          "revision": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && (!data.exists() || newData.val() >= data.val())"
+          },
+          "teacherCount": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 1 && newData.val() <= 10 && (!data.exists() || newData.val() === data.val() || newData.parent().child('status').val().matches(/^(draft|targeting)$/))"
+          },
+          "schemaVersion": {
+            ".validate": "newData.val() === 1"
+          },
+          "createdAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now && (!data.exists() || newData.val() === data.val())"
+          },
+          "updatedAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now"
+          },
+          "closedAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now"
+          },
+          "info": {
+            "year": {
+              ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 10"
+            },
+            "semester": {
+              ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 10"
+            },
+            "grade": {
+              ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 10"
+            },
+            "subject": {
+              ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 60"
+            },
+            "examRound": {
+              ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 10"
+            },
+            "includeE": {
+              ".validate": "newData.isBoolean() && (!data.exists() || newData.val() === data.val() || newData.parent().parent().child('status').val().matches(/^(draft|targeting)$/))"
+            },
+            "$other": {
+              ".validate": false
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "working": {
+          ".read": "(auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true) || (auth != null && root.child('projects').child($pid).child('membership').child(auth.uid).exists())",
+          ".write": "((auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true) && root.child('projects').child($pid).child('meta/status').val() !== 'closed' && newData.exists() && newData.parent().child('meta/status').val().matches(/^(draft|targeting)$/)) || ((auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true) && !newData.exists() && newData.parent().child('meta/status').val() === 'closed')",
+          "items": {
+            "$i": {
+              "key": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+              },
+              "type": {
+                ".validate": "newData.val() === 'objective' || newData.val() === 'subjective'"
+              },
+              "no": {
+                ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 10"
+              },
+              "standardsText": {
+                ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 3000"
+              },
+              "codes": {
+                "$i": {
+                  ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+                }
+              },
+              "difficulty": {
+                ".validate": "newData.val().matches(/^(easy|medium|hard)$/)"
+              },
+              "marks": {
+                "$i": {
+                  ".validate": "newData.val().matches(/^(easy|medium|hard)$/)"
+                }
+              },
+              "points": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
+              },
+              "pointsRaw": {
+                ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 40"
+              },
+              "typeAssumed": {
+                ".validate": "newData.isBoolean()"
+              },
+              "rows": {
+                "$i": {
+                  ".validate": "newData.isNumber()"
+                }
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "targeting": {
+            "$k": {
+              ".validate": "newData.val().matches(/^[A-E]$/)"
+            }
+          },
+          "groups": {
+            "$g": {
+              ".validate": "$g.matches(/^(objective|subjective)-(easy|medium|hard)$/) && newData.hasChildren(['count', 'points'])",
+              "count": {
+                ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 300"
+              },
+              "points": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "parsedMeta": {
+            "$k": {
+              ".validate": "$k.matches(/^(subject|year|semester|examRound|grade|declaredItemCount|declaredTotal|declaredObjective|declaredSubjective|summary)$/)"
+            }
+          },
+          "parseNotes": {
+            "$i": {
+              "level": {
+                ".validate": "newData.val() === 'error' || newData.val() === 'warning'"
+              },
+              "code": {
+                ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 40"
+              },
+              "message": {
+                ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 300"
+              },
+              "at": {
+                ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 60"
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "uploaded": {
+            ".validate": "newData.isBoolean()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "slots": {
+          ".read": "(auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true)",
+          ".write": "(auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true) && !newData.exists() && newData.parent().child('meta/status').val() === 'closed' && root.child('projects').child($pid).child('meta/status').val() === 'reviewing'",
+          "$s": {
+            ".read": "(auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true) || (auth != null && data.child('uid').val() === auth.uid)",
+            ".write": "((auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true) && root.child('projects').child($pid).child('meta/status').val() !== 'closed') || (auth != null && data.child('uid').val() === auth.uid && newData.child('uid').val() === auth.uid && newData.child('name').val() === data.child('name').val() && root.child('projects').child($pid).child('meta/status').val() === 'collecting' && newData.parent().parent().child('meta/status').val() === 'collecting' && data.child('submitted').val() !== true)",
+            ".validate": "($s === 'teacher1' || ($s === 'teacher2' && newData.parent().parent().child('meta/teacherCount').val() >= 2) || ($s === 'teacher3' && newData.parent().parent().child('meta/teacherCount').val() >= 3) || ($s === 'teacher4' && newData.parent().parent().child('meta/teacherCount').val() >= 4) || ($s === 'teacher5' && newData.parent().parent().child('meta/teacherCount').val() >= 5) || ($s === 'teacher6' && newData.parent().parent().child('meta/teacherCount').val() >= 6) || ($s === 'teacher7' && newData.parent().parent().child('meta/teacherCount').val() >= 7) || ($s === 'teacher8' && newData.parent().parent().child('meta/teacherCount').val() >= 8) || ($s === 'teacher9' && newData.parent().parent().child('meta/teacherCount').val() >= 9) || ($s === 'teacher10' && newData.parent().parent().child('meta/teacherCount').val() >= 10)) && newData.hasChildren(['name', 'rev']) && (!data.exists() ? newData.child('rev').val() === 0 : newData.child('rev').val() === data.child('rev').val() + 1) && (newData.child('submitted').val() !== true || ((!((newData.parent().parent().child('working/groups/objective-easy/count').isNumber() && newData.parent().parent().child('working/groups/objective-easy/count').val() > 0)) || newData.child('rates/objective-easy/A').isNumber()) && (!((newData.parent().parent().child('working/groups/objective-easy/count').isNumber() && newData.parent().parent().child('working/groups/objective-easy/count').val() > 0)) || newData.child('rates/objective-easy/B').isNumber()) && (!((newData.parent().parent().child('working/groups/objective-easy/count').isNumber() && newData.parent().parent().child('working/groups/objective-easy/count').val() > 0)) || newData.child('rates/objective-easy/C').isNumber()) && (!((newData.parent().parent().child('working/groups/objective-easy/count').isNumber() && newData.parent().parent().child('working/groups/objective-easy/count').val() > 0)) || newData.child('rates/objective-easy/D').isNumber()) && (!((newData.parent().parent().child('working/groups/objective-easy/count').isNumber() && newData.parent().parent().child('working/groups/objective-easy/count').val() > 0) && newData.parent().parent().child('meta/info/includeE').val() === true) || newData.child('rates/objective-easy/E').isNumber()) && (!((newData.parent().parent().child('working/groups/objective-medium/count').isNumber() && newData.parent().parent().child('working/groups/objective-medium/count').val() > 0)) || newData.child('rates/objective-medium/A').isNumber()) && (!((newData.parent().parent().child('working/groups/objective-medium/count').isNumber() && newData.parent().parent().child('working/groups/objective-medium/count').val() > 0)) || newData.child('rates/objective-medium/B').isNumber()) && (!((newData.parent().parent().child('working/groups/objective-medium/count').isNumber() && newData.parent().parent().child('working/groups/objective-medium/count').val() > 0)) || newData.child('rates/objective-medium/C').isNumber()) && (!((newData.parent().parent().child('working/groups/objective-medium/count').isNumber() && newData.parent().parent().child('working/groups/objective-medium/count').val() > 0)) || newData.child('rates/objective-medium/D').isNumber()) && (!((newData.parent().parent().child('working/groups/objective-medium/count').isNumber() && newData.parent().parent().child('working/groups/objective-medium/count').val() > 0) && newData.parent().parent().child('meta/info/includeE').val() === true) || newData.child('rates/objective-medium/E').isNumber()) && (!((newData.parent().parent().child('working/groups/objective-hard/count').isNumber() && newData.parent().parent().child('working/groups/objective-hard/count').val() > 0)) || newData.child('rates/objective-hard/A').isNumber()) && (!((newData.parent().parent().child('working/groups/objective-hard/count').isNumber() && newData.parent().parent().child('working/groups/objective-hard/count').val() > 0)) || newData.child('rates/objective-hard/B').isNumber()) && (!((newData.parent().parent().child('working/groups/objective-hard/count').isNumber() && newData.parent().parent().child('working/groups/objective-hard/count').val() > 0)) || newData.child('rates/objective-hard/C').isNumber()) && (!((newData.parent().parent().child('working/groups/objective-hard/count').isNumber() && newData.parent().parent().child('working/groups/objective-hard/count').val() > 0)) || newData.child('rates/objective-hard/D').isNumber()) && (!((newData.parent().parent().child('working/groups/objective-hard/count').isNumber() && newData.parent().parent().child('working/groups/objective-hard/count').val() > 0) && newData.parent().parent().child('meta/info/includeE').val() === true) || newData.child('rates/objective-hard/E').isNumber()) && (!((newData.parent().parent().child('working/groups/subjective-easy/count').isNumber() && newData.parent().parent().child('working/groups/subjective-easy/count').val() > 0)) || newData.child('rates/subjective-easy/A').isNumber()) && (!((newData.parent().parent().child('working/groups/subjective-easy/count').isNumber() && newData.parent().parent().child('working/groups/subjective-easy/count').val() > 0)) || newData.child('rates/subjective-easy/B').isNumber()) && (!((newData.parent().parent().child('working/groups/subjective-easy/count').isNumber() && newData.parent().parent().child('working/groups/subjective-easy/count').val() > 0)) || newData.child('rates/subjective-easy/C').isNumber()) && (!((newData.parent().parent().child('working/groups/subjective-easy/count').isNumber() && newData.parent().parent().child('working/groups/subjective-easy/count').val() > 0)) || newData.child('rates/subjective-easy/D').isNumber()) && (!((newData.parent().parent().child('working/groups/subjective-easy/count').isNumber() && newData.parent().parent().child('working/groups/subjective-easy/count').val() > 0) && newData.parent().parent().child('meta/info/includeE').val() === true) || newData.child('rates/subjective-easy/E').isNumber()) && (!((newData.parent().parent().child('working/groups/subjective-medium/count').isNumber() && newData.parent().parent().child('working/groups/subjective-medium/count').val() > 0)) || newData.child('rates/subjective-medium/A').isNumber()) && (!((newData.parent().parent().child('working/groups/subjective-medium/count').isNumber() && newData.parent().parent().child('working/groups/subjective-medium/count').val() > 0)) || newData.child('rates/subjective-medium/B').isNumber()) && (!((newData.parent().parent().child('working/groups/subjective-medium/count').isNumber() && newData.parent().parent().child('working/groups/subjective-medium/count').val() > 0)) || newData.child('rates/subjective-medium/C').isNumber()) && (!((newData.parent().parent().child('working/groups/subjective-medium/count').isNumber() && newData.parent().parent().child('working/groups/subjective-medium/count').val() > 0)) || newData.child('rates/subjective-medium/D').isNumber()) && (!((newData.parent().parent().child('working/groups/subjective-medium/count').isNumber() && newData.parent().parent().child('working/groups/subjective-medium/count').val() > 0) && newData.parent().parent().child('meta/info/includeE').val() === true) || newData.child('rates/subjective-medium/E').isNumber()) && (!((newData.parent().parent().child('working/groups/subjective-hard/count').isNumber() && newData.parent().parent().child('working/groups/subjective-hard/count').val() > 0)) || newData.child('rates/subjective-hard/A').isNumber()) && (!((newData.parent().parent().child('working/groups/subjective-hard/count').isNumber() && newData.parent().parent().child('working/groups/subjective-hard/count').val() > 0)) || newData.child('rates/subjective-hard/B').isNumber()) && (!((newData.parent().parent().child('working/groups/subjective-hard/count').isNumber() && newData.parent().parent().child('working/groups/subjective-hard/count').val() > 0)) || newData.child('rates/subjective-hard/C').isNumber()) && (!((newData.parent().parent().child('working/groups/subjective-hard/count').isNumber() && newData.parent().parent().child('working/groups/subjective-hard/count').val() > 0)) || newData.child('rates/subjective-hard/D').isNumber()) && (!((newData.parent().parent().child('working/groups/subjective-hard/count').isNumber() && newData.parent().parent().child('working/groups/subjective-hard/count').val() > 0) && newData.parent().parent().child('meta/info/includeE').val() === true) || newData.child('rates/subjective-hard/E').isNumber())))",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
+            },
+            "uid": {
+              ".validate": "newData.isString() && newData.parent().parent().parent().child('membership').child(newData.val()).val() === $s && ($s === 'teacher1' || newData.parent().parent().child('teacher1/uid').val() !== newData.val()) && ($s === 'teacher2' || newData.parent().parent().child('teacher2/uid').val() !== newData.val()) && ($s === 'teacher3' || newData.parent().parent().child('teacher3/uid').val() !== newData.val()) && ($s === 'teacher4' || newData.parent().parent().child('teacher4/uid').val() !== newData.val()) && ($s === 'teacher5' || newData.parent().parent().child('teacher5/uid').val() !== newData.val()) && ($s === 'teacher6' || newData.parent().parent().child('teacher6/uid').val() !== newData.val()) && ($s === 'teacher7' || newData.parent().parent().child('teacher7/uid').val() !== newData.val()) && ($s === 'teacher8' || newData.parent().parent().child('teacher8/uid').val() !== newData.val()) && ($s === 'teacher9' || newData.parent().parent().child('teacher9/uid').val() !== newData.val()) && ($s === 'teacher10' || newData.parent().parent().child('teacher10/uid').val() !== newData.val())"
+            },
+            "rates": {
+              "$g": {
+                ".validate": "$g.matches(/^(objective|subjective)-(easy|medium|hard)$/)",
+                "$b": {
+                  ".validate": "($b.matches(/^[A-D]$/) || ($b === 'E' && newData.parent().parent().parent().parent().parent().child('meta/info/includeE').val() === true)) && newData.parent().parent().parent().parent().parent().child('working/groups').child($g).child('count').val() > 0 && newData.isNumber() && newData.val() >= 0 && newData.val() <= 100 && newData.val() % 5 === 0"
+                }
+              }
+            },
+            "submitted": {
+              ".validate": "newData.isBoolean() && (newData.val() === false || newData.parent().child('submittedRev').val() === newData.parent().parent().parent().child('meta/revision').val())"
+            },
+            "submittedRev": {
+              ".validate": "newData.isNumber()"
+            },
+            "rev": {
+              ".validate": "newData.isNumber() && newData.val() % 1 === 0"
+            },
+            "editedBy": {
+              ".validate": "newData.val() === auth.uid"
+            },
+            "editedAt": {
+              ".validate": "newData.isNumber() && newData.val() <= now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "membership": {
+          ".read": "(auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true)",
+          ".write": "(auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true) && !newData.exists() && newData.parent().child('meta/status').val() === 'closed' && root.child('projects').child($pid).child('meta/status').val() === 'reviewing'",
+          "$uid": {
+            ".read": "(auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true) || (auth != null && auth.uid === $uid)",
+            ".write": "(auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true) && root.child('projects').child($pid).child('meta/status').val() !== 'closed'",
+            ".validate": "newData.isString() && newData.val().matches(/^teacher([1-9]|10)$/) && newData.parent().parent().child('slots').child(newData.val()).child('uid').val() === $uid"
+          }
+        },
+        "joinRequests": {
+          ".read": "(auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true)",
+          ".write": "(auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true) && !newData.exists() && newData.parent().child('meta/status').val() === 'closed' && root.child('projects').child($pid).child('meta/status').val() === 'reviewing'",
+          "$uid": {
+            ".read": "(auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true) || (auth != null && auth.uid === $uid)",
+            ".write": "(auth != null && auth.uid === $uid && ((!data.exists() && newData.exists() && newData.child('code').isString() && newData.child('code').val().matches(/^[A-Za-z0-9_-]{22,64}$/) && root.child('invitations').child(newData.child('code').val()).child('pid').val() === $pid && root.child('invitations').child(newData.child('code').val()).child('expiresAt').val() > now && root.child('projects').child($pid).child('meta').exists() && root.child('projects').child($pid).child('meta/status').val() !== 'closed' && !root.child('projects').child($pid).child('membership').child(auth.uid).exists() && root.child('projects').child($pid).child('meta/ownerUid').val() !== auth.uid) || !newData.exists())) || ((auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true) && !newData.exists())",
+            ".validate": "newData.hasChildren(['name', 'code', 'at'])",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 20"
+            },
+            "code": {
+              ".validate": "newData.isString()"
+            },
+            "at": {
+              ".validate": "newData.isNumber() && newData.val() <= now"
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "invite": {
+          ".read": "(auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true)",
+          ".write": "(auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true) && root.child('projects').child($pid).child('meta/status').val() !== 'closed'",
+          ".validate": "newData.hasChildren(['code', 'expiresAt'])",
+          "code": {
+            ".validate": "newData.isString() && newData.val().matches(/^[A-Za-z0-9_-]{22,64}$/) && newData.parent().parent().parent().parent().child('invitations').child(newData.val()).child('pid').val() === $pid"
+          },
+          "expiresAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "result": {
+          ".read": "(auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true)",
+          ".write": "(auth != null && root.child('projects').child($pid).child('meta/ownerUid').val() === auth.uid && root.child('users').child(auth.uid).child('blocked').val() !== true) && !data.exists() && newData.exists() && root.child('projects').child($pid).child('meta/status').val() === 'reviewing' && newData.parent().child('meta/status').val() === 'closed'",
+          ".validate": "newData.hasChildren(['revision', 'boundaries', 'teachers', 'mean', 'spread', 'closedAt', 'teacherCount'])",
+          "revision": {
+            ".validate": "newData.isNumber()"
+          },
+          "teacherCount": {
+            ".validate": "newData.isNumber()"
+          },
+          "closedAt": {
+            ".validate": "newData.isNumber() && newData.val() <= now"
+          },
+          "boundaries": {
+            "$i": {
+              ".validate": "newData.val().matches(/^[A-E]$/)"
+            }
+          },
+          "teachers": {
+            "$t": {
+              "cuts": {
+                "$b": {
+                  ".validate": "$b.matches(/^[A-E]$/) && newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+                }
+              },
+              "$other": {
+                ".validate": false
+              }
+            }
+          },
+          "mean": {
+            "$b": {
+              ".validate": "$b.matches(/^[A-E]$/) && newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+            }
+          },
+          "spread": {
+            "$b": {
+              ".validate": "$b.matches(/^[A-E]$/) && newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+            }
+          },
+          "$other": {
+            ".validate": false
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}
