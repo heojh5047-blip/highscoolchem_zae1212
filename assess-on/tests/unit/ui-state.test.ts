@@ -7,7 +7,7 @@ import { computeWritten } from '../../src/domain/written';
 import { evaluate, initialForm, resultTsv, semesterSheets, type SemForm } from '../../src/features/semester/model';
 import { writtenSheets } from '../../src/features/written/export';
 import type { Action, WrittenState } from '../../src/features/written/state';
-import { groupInputs, initialState, reducer, stepGate, teacherInputs } from '../../src/features/written/state';
+import { groupInputs, initialState, reducer, stepGate, suggestIncludeE, teacherInputs } from '../../src/features/written/state';
 import { writeXlsx } from '../../src/domain/xlsx/writer';
 import { readXlsx } from '../../src/domain/xlsx/reader';
 
@@ -56,7 +56,8 @@ function rateActions(id: string, t: Record<string, Record<string, number>>): Act
 }
 
 function ready(): WrittenState {
-  let s = run(initialState(), { t: 'info', patch: { teacherCount: 3 } }, { t: 'loaded', fileName: 'x.xlsx', result: parsed });
+  // MD 13장 값은 A~D(4단계) 기준. 통합과학([10…])이라 자동 5단계가 되므로 대표 교사가 4단계로 바꾼 것으로 둔다.
+  let s = run(initialState(), { t: 'info', patch: { teacherCount: 3 } }, { t: 'loaded', fileName: 'x.xlsx', result: parsed }, { t: 'info', patch: { includeE: false } });
   s = run(s, { t: 'confirmItems', on: true });
   s = run(s, ...items.map((i) => ({ t: 'target', key: i.key, level: 'C' }) as Action));
   return run(s, { t: 'confirmTargeting', on: true });
@@ -125,7 +126,7 @@ describe('지필 작업 상태(메모리)', () => {
   });
 
   it('배점 수정은 숫자로 정규화하고, 숫자가 아니면 null', () => {
-    let s = run(initialState(), { t: 'loaded', fileName: 'x.xlsx', result: parsed });
+    let s = run(initialState(), { t: 'loaded', fileName: 'x.xlsx', result: parsed }, { t: 'info', patch: { includeE: false } });
     s = run(s, { t: 'editItem', index: 0, patch: { points: ' 3.80 ' } });
     expect(s.items[0]!.points).toBe('3.8');
     s = run(s, { t: 'editItem', index: 0, patch: { points: '3점' } });
@@ -204,5 +205,19 @@ describe('가중치 → 65% 기준 수준(참고 표시)', () => {
     expect(nearestLevel(new Dec('3.5'))).toBe('B');
     expect(nearestLevel(new Dec('1.2'))).toBe('E');
     expect(nearestLevel(null)).toBeNull();
+  });
+});
+
+describe('평가단계 자동 선택', () => {
+  it('[10…] 공통과목이면 5단계, 그 외 4단계', () => {
+    expect(suggestIncludeE(items)).toBe(true);
+    const chem = items.map((i) => ({ ...i, codes: ['[12화학02-01]'] }));
+    expect(suggestIncludeE(chem)).toBe(false);
+    expect(suggestIncludeE([...items, ...chem])).toBe(false);
+    expect(suggestIncludeE([])).toBe(false);
+    const s = run(initialState(), { t: 'loaded', fileName: 'x', result: parsed });
+    expect(s.info.includeE).toBe(true);
+    const s2 = run(s, { t: 'loaded', fileName: 'y', result: { ...parsed, items: chem } });
+    expect(s2.info.includeE).toBe(false);
   });
 });

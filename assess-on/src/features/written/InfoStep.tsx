@@ -73,7 +73,7 @@ export function InfoStep({ next }: { next: () => void }) {
         <input type="checkbox" checked={s.info.includeE} onChange={(e) => set({ includeE: e.target.checked })} />
         <span>
           5단계(A~E, E/미도달 경계 포함)로 입력합니다.{' '}
-          <span className="muted small">나이스 ‘평가단계’가 ‘5수준(A-E)+미도달’이면 체크(공통과목 최소 성취수준 보장), ‘5수준(A-E)’이면 비워 둡니다(4단계, A~D 입력). 정답률 입력 화면에서도 바꿀 수 있습니다.</span>
+          <span className="muted small">나이스 ‘평가단계’가 ‘5수준(A-E)+미도달’이면 체크(공통과목 최소 성취수준 보장), ‘5수준(A-E)’이면 비워 둡니다(4단계, A~D 입력). 문항정보표를 올리면 성취기준 코드로 자동 선택되며(<code>[10…]</code> 공통과목 → 5단계, 그 외 → 4단계), 정답률 입력 화면에서 바꿀 수 있습니다.</span>
         </span>
       </label>
       {fixed && <p className="small muted">타겟팅을 확정한 뒤라 참여 교사 수는 바꿀 수 없습니다. 바꾸려면 타겟팅 확정을 먼저 푸세요.</p>}

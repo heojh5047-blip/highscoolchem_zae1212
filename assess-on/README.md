@@ -18,7 +18,7 @@ npm run rules:build  # tools/rules/build-rules.mjs → database.rules.json 생�
 npm run test:rules   # 에뮬레이터에서 보안 규칙 권한 테스트(Java 21 이상 필요)
 ```
 
-`.env.local`(git 제외)에 웹앱 구성값을 `VITE_FIREBASE_*` 이름으로 넣는다(`.env.example` 참고). 구성값은 공개 식별값이며 보안은 Security Rules가 담당한다.
+웹앱 구성값은 `.env.production`에 있다(공개 식별값이며 비밀 키가 아님, 보안은 Security Rules가 담당). `npm run dev`도 이 값을 쓰려면 `cp .env.production .env.local`.
 
 ## 폴더
 

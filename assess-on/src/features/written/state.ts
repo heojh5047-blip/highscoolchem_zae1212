@@ -123,6 +123,12 @@ function normalizePoints(raw: string): { points: string | null; pointsRaw: strin
   return { points: d ? d.toFixed() : null, pointsRaw: t };
 }
 
+/** 모든 성취기준 코드가 [10…](1학년 공통과목)이면 5단계(E/미도달 포함)를 기본으로 */
+export function suggestIncludeE(items: ParsedItem[]): boolean {
+  const codes = items.flatMap((i) => i.codes);
+  return codes.length > 0 && codes.every((c) => /^\[10/.test(c));
+}
+
 export function reducer(s: WrittenState, a: Action): WrittenState {
   switch (a.t) {
     case 'info': {
@@ -146,7 +152,8 @@ export function reducer(s: WrittenState, a: Action): WrittenState {
       const parseNotes = result.issues.filter((i) => !itemIssues.some((j) => sameIssue(i, j)));
       return {
         ...s,
-        info: fillInfo(s.info, result.meta),
+        // 평가단계 기본값: 공통과목([10…] 성취기준)이면 5단계(A~E), 그 외 4단계(A~D). 대표 교사가 바꿀 수 있다.
+        info: { ...fillInfo(s.info, result.meta), includeE: suggestIncludeE(result.items) },
         fileName: a.fileName,
         items: result.items,
         meta: result.meta,

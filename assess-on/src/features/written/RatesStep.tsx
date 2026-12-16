@@ -5,7 +5,7 @@ import { boundariesFor, hasErrors } from '../../domain/types';
 import { teacherCuts, validateRates } from '../../domain/written';
 import { useWritten } from './context';
 import type { SlotStatus } from './state';
-import { groupInputs, groupSummaries } from './state';
+import { groupInputs, groupSummaries, suggestIncludeE } from './state';
 import { RatesTable } from './RatesTable';
 import type { DbSlot } from './cloud';
 
@@ -81,8 +81,13 @@ export function RatesStep({ next }: { next: () => void }) {
             </label>
           ))}
         </div>
+        <p className="small">
+          자동 선택: 성취기준 코드가 <code>[10…]</code>(공통과목)이면 5단계, 그 외 과목은 4단계. 이 평가의 문항은{' '}
+          <strong>{suggestIncludeE(s.items) ? '공통과목 → 5단계' : '공통과목이 아님 → 4단계'}</strong>
+          {suggestIncludeE(s.items) !== s.info.includeE && <span className="chip warn" style={{ marginLeft: 6 }}>자동 선택과 다르게 바꿈</span>}
+        </p>
         <p className="small muted">
-          나이스 ‘예상정답률입력’ 화면의 평가단계와 같게 고릅니다. 5단계를 고르면 E 정답률 칸이 열립니다. 바꿔도 입력해 둔 정답률은 지워지지 않으며, 4단계에서는 E 값을 숨기고 계산에서만 뺍니다.
+          평가단계는 대표 교사가 정합니다. 나이스 ‘예상정답률입력’ 화면의 평가단계와 같게 고릅니다. 5단계를 고르면 E 정답률 칸이 열립니다. 바꿔도 입력해 둔 정답률은 지워지지 않으며, 4단계에서는 E 값을 숨기고 계산에서만 뺍니다.
         </p>
       </fieldset>
 
