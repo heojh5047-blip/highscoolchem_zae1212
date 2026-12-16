@@ -2,7 +2,7 @@
 
 성취평가제 기반 추정분할점수 산출 지원 시스템 (개발: 여수고등학교 허재형)
 
-> 현재 3단계(화면)까지 완료. 학기말 계산과 지필평가 전 과정(문항정보표 → 타겟팅 → 정답률 → 잠정 산출 → 엑셀·인쇄)이 브라우저 메모리 안에서 동작한다. 로그인·공동 입력·최종 마감은 4단계(Firebase)에서 연결한다. 설치·실행·관리자 등록·보안·재배포 안내는 배포 단계에서 이 문서에 정리한다.
+> 현재 4단계(Firebase 연동)까지 완료, 실제 배포 전. 사용하는 Firebase 기능은 Authentication(이메일·비밀번호, 익명, Google), Realtime Database, Security Rules, Hosting뿐이다(Spark 요금제).
 
 ## 개발 명령
 
@@ -12,13 +12,20 @@ npm test        # 단위 테스트(Vitest)
 npm run lint
 npm run typecheck
 npm run build   # dist 생성 + 개발 자료 미포함 검사
-npm run dev     # 개발 서버(http://localhost:5173)
+npm run dev     # 개발 서버(http://localhost:5173) — 실제 Firebase(.env.local) 사용
+npm run dev:emu # 에뮬레이터(auth·database, demo 프로젝트) + 개발 서버 — 실제 데이터에 닿지 않음
+npm run rules:build  # tools/rules/build-rules.mjs → database.rules.json 생성
+npm run test:rules   # 에뮬레이터에서 보안 규칙 권한 테스트(Java 21 이상 필요)
 ```
+
+`.env.local`(git 제외)에 웹앱 구성값을 `VITE_FIREBASE_*` 이름으로 넣는다(`.env.example` 참고). 구성값은 공개 식별값이며 보안은 Security Rules가 담당한다.
 
 ## 폴더
 
 - `src/app/` 화면 틀(상단 막대·사이드바·주소 #/written 등), 공용 도우미
-- `src/features/` 화면: `written/`(지필 6단계, 상태는 `state.ts` 리듀서), `semester/`, `curriculum/`, `home/`, `guide/`, `pending/`(4단계 예정 화면 안내)
+- `src/features/` 화면: `written/`(지필 6단계, 상태는 `state.ts` 리듀서. `cloud.ts`가 서버 자료↔화면 상태 변환과 다중 경로 쓰기를 만든다), `cloud/`(참여·참여 교사 입력·나의 평가·관리자·공지), `account/`, `semester/`, `curriculum/`, `home/`, `guide/`
+- `src/lib/` Firebase 초기화(처음 필요할 때 동적 로드)
+- `tools/rules/` 보안 규칙 생성기, `tests/rules/` 규칙 권한 테스트
 - `src/domain/` 순수 파싱·계산 함수(브라우저 내부 실행)
   - `xlsx/` fflate 기반 최소 XLSX 읽기·쓰기(수식 미실행, 크기 상한)
   - `neis/` 나이스 문항정보표 파서(정답·출제자·학교 정보 미수집)
@@ -29,8 +36,42 @@ npm run dev     # 개발 서버(http://localhost:5173)
 - `tests/unit/` 단위 테스트, `tests/fixtures/` 비식별 가공 fixture
 - `reference/` 개발용 원본 자료(공식 PDF/HWP, 원본 샘플, 디자인 참고). **git·배포 제외**
 
-## 3단계 화면의 저장 원칙
+## 저장 원칙
 
-- 입력값은 React 메모리에만 있다. 서버·localStorage·IndexedDB에 저장하지 않으며, 입력이 있을 때 탭을 닫으면 브라우저가 확인 창을 띄운다.
-- 문항정보표는 브라우저 안에서만 읽고 버린다(정답·내용영역 열 미수집). 출력 엑셀은 사용자가 직접 내려받는 파일이다.
-- 계산은 브라우저에서 한다. 서버 검증으로 표시하지 않는다.
+- **학기말 계산**과 **지필 ‘저장 없이 계산’**: 입력값은 브라우저 메모리에만 있다. 서버·localStorage·IndexedDB에 저장하지 않는다.
+- **지필 공동 평가**: 기본 정보, 문항 목록(유형·번호·성취기준·난이도·배점), 타겟팅, 교사별 정답률만 Realtime Database에 저장한다. 정답·내용영역·시험 원안·나이스 파일 원본은 저장하지 않으며 규칙도 허용 필드 외 저장을 거부한다.
+- **최종 마감**은 결과(교사 번호별 분할점수·평균·편차, 이름·UID 없음) 저장과 원자료·초대 코드 삭제를 한 번의 쓰기로 처리하고, 규칙이 이를 검사한다. 마감 뒤에는 수정할 수 없다.
+- 계산은 브라우저에서 한다. 규칙은 값의 범위·5% 단위·제출 조건·상태 전환을 검사하지만 분할점수 계산을 서버에서 검증하지는 않는다.
+
+## 역할과 권한(규칙 요약)
+
+| 역할 | 로그인 | 할 수 있는 일 |
+|---|---|---|
+| 대표 교사 | 이메일·비밀번호(이메일 인증 필수) | 평가 생성, 문항·타겟팅, 초대 링크, 참여 승인, 모든 칸 대리 입력·제출 취소, 산출·마감·삭제 |
+| 참여 교사 | 초대 링크 + 이름(익명 로그인) | 승인된 자기 칸만 입력·제출(입력 단계에서만). 다른 칸·다른 평가는 읽을 수 없음 |
+| 관리자 | Google + `admins/{UID}=true` | 운영 메타데이터·가입 교사 목록·공지·마감 전 평가 삭제·사용 제한. 평가 원자료는 읽을 수 없음 |
+
+Google 로그인만으로는 관리자가 되지 않는다. 다른 학교(다른 대표 교사)의 평가는 어떤 역할도 읽을 수 없다.
+
+## Firebase 콘솔 준비(배포 전 1회)
+
+1. Authentication → 로그인 방법: **이메일/비밀번호**, **익명**, **Google** 사용 설정
+2. Authentication → 설정 → 승인된 도메인: `asses-on.web.app`, `asses-on.firebaseapp.com` 확인
+3. Realtime Database: `asia-southeast1` 인스턴스 확인(규칙은 배포 명령으로 올린다)
+4. 관리자 등록: 관리자 계정으로 사이트의 ‘관리자’ 화면(#/admin)에서 Google 로그인 → 표시된 UID를 복사 → 콘솔 Realtime Database에서 `admins/{UID}` 값을 `true`(불리언)로 추가
+
+## 배포·재배포
+
+```bash
+npm ci && npm run lint && npm run typecheck && npm test && npm run test:rules && npm run build
+npx firebase login          # 처음 한 번(배포하는 사람이 직접)
+npx firebase deploy --only hosting,database --project asses-on
+```
+
+권한 테스트(`test:rules`)가 하나라도 실패하면 배포하지 않는다. `dist`에는 개발 자료(reference, 샘플, PDF)가 들어가지 않으며 `build`가 이를 검사한다.
+
+## 알려진 제한
+
+- 참여 교사는 익명 로그인이라 같은 브라우저에서만 이어서 입력할 수 있다. 다른 기기로 들어오면 대표 교사가 연결 해제 후 다시 승인한다.
+- 관리자가 진행 중 평가를 삭제하면 초대 코드 항목(`invitations/`)은 남을 수 있으나, 평가가 없으므로 참여에 쓸 수 없다.
+- 학기말 계산은 서버에 저장하지 않으므로 사용 통계가 없다.

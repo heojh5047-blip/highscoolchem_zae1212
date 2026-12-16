@@ -5,7 +5,9 @@ import type { BasicInfo } from './state';
 import { MAX_TEACHERS, preUploadIssues } from './state';
 
 export function InfoStep({ next }: { next: () => void }) {
-  const { s, dispatch } = useWritten();
+  const { s, dispatch, cloud } = useWritten();
+  // 공동 평가: 타겟팅 확정 뒤에는 인원·E 포함 여부를 바꿀 수 없다(서버 규칙과 같음)
+  const fixed = !!cloud && s.targetingConfirmed;
   const issues = preUploadIssues(s.info);
   const set = (patch: Partial<BasicInfo>) => dispatch({ t: 'info', patch });
   const bad = (k: string) => (issueAt(issues, k) ? true : undefined);
@@ -48,7 +50,17 @@ export function InfoStep({ next }: { next: () => void }) {
         </label>
         <label className="f">
           참여 교사 수(대표 교사 포함)
-          <select className="inp" value={s.info.teacherCount} onChange={(e) => set({ teacherCount: Number(e.target.value) })}>
+          <select
+            className="inp"
+            value={s.info.teacherCount}
+            disabled={fixed}
+            onChange={(e) => {
+              const n = Number(e.target.value);
+              const lost = cloud ? s.slots.slice(n).filter((x) => cloud.snap.slots?.[x.id]?.uid || x.status !== 'empty') : [];
+              if (lost.length && !window.confirm(`${lost.map((x) => x.name).join(', ')} 칸이 삭제됩니다(입력값·참여 교사 연결 포함). 줄일까요?`)) return;
+              set({ teacherCount: n });
+            }}
+          >
             {Array.from({ length: MAX_TEACHERS }, (_, i) => i + 1).map((n) => (
               <option key={n} value={n}>
                 {n}명
@@ -58,12 +70,13 @@ export function InfoStep({ next }: { next: () => void }) {
         </label>
       </div>
       <label className="row">
-        <input type="checkbox" checked={s.info.includeE} onChange={(e) => set({ includeE: e.target.checked })} />
+        <input type="checkbox" checked={s.info.includeE} disabled={fixed} onChange={(e) => set({ includeE: e.target.checked })} />
         <span>
           E/미도달 경계(하한)도 산출합니다.{' '}
           <span className="muted small">나이스 ‘평가단계’가 ‘5수준(A-E)+미도달’이면 체크, ‘5수준(A-E)’이면 비워 둡니다(A~D 입력).</span>
         </span>
       </label>
+      {fixed && <p className="small muted">타겟팅을 확정한 뒤라 참여 교사 수와 E 경계 포함 여부는 바꿀 수 없습니다. 바꾸려면 타겟팅 확정을 먼저 푸세요.</p>}
       <IssueList issues={issues} />
       <div className="row">
         <button className="btn primary" disabled={hasErrors(issues)} onClick={next}>

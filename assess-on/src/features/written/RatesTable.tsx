@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { Dec, fmt2 } from '../../domain/decimal';
 import type { Boundary, GroupKey, Issue, Level } from '../../domain/types';
 import { GROUP_KEYS, LEVELS, groupLabel } from '../../domain/types';
@@ -11,6 +12,50 @@ export function parseRate(v: string): number | null {
   if (t === '') return null;
   const n = Number(t);
   return Number.isFinite(n) ? n : NaN;
+}
+
+/** 저장할 수 있는 값인가: 빈칸(null) 또는 0~100의 5 단위 */
+export function isCommittable(v: number | null): boolean {
+  return v === null || (Number.isFinite(v) && v >= 0 && v <= 100 && v % 5 === 0);
+}
+
+/**
+ * 정답률 한 칸. 입력 중인 글자는 칸 안에만 두고, 저장 가능한 값(빈칸·0~100의 5 단위)이 되면 바로 반영한다.
+ * 예: 85를 칠 때 중간값 8은 저장하지 않는다(서버 규칙이 거부하므로).
+ */
+export function RateInput(props: { value: number | null | undefined; disabled: boolean; label: string; invalid: boolean; title?: string; onCommit: (v: number | null) => void }) {
+  const ext = props.value === null || props.value === undefined || Number.isNaN(props.value) ? '' : String(props.value);
+  const [text, setText] = useState(ext);
+  const [seen, setSeen] = useState(ext);
+  // 다른 사람이 값을 바꾸면(또는 저장이 거부되어 되돌려지면) 칸도 따라간다
+  if (seen !== ext) {
+    setSeen(ext);
+    if (parseRate(text) !== (ext === '' ? null : Number(ext))) setText(ext);
+  }
+  const parsed = parseRate(text);
+  const bad = !isCommittable(parsed);
+  return (
+    <input
+      className="inp num"
+      type="number"
+      min={0}
+      max={100}
+      step={5}
+      value={text}
+      disabled={props.disabled}
+      aria-label={props.label}
+      aria-invalid={bad || props.invalid ? true : undefined}
+      title={bad ? '0~100 사이 5 단위로 입력합니다.' : props.title}
+      onChange={(e) => {
+        setText(e.target.value);
+        const x = parseRate(e.target.value);
+        if (isCommittable(x)) props.onCommit(x);
+      }}
+      onBlur={() => {
+        if (bad) setText(ext);
+      }}
+    />
+  );
 }
 
 /** 평균 가중치(A=5 … E=1)에 가장 가까운 수준. 정답률 약 65%를 둘 위치의 참고 표시용(자동 입력 아님). */
@@ -72,18 +117,13 @@ export function RatesTable(props: {
                     const hint = near === b;
                     return (
                       <td key={b} className="r" style={hint ? { background: '#f2f8ff' } : undefined}>
-                        <input
-                          className="inp num"
-                          type="number"
-                          min={0}
-                          max={100}
-                          step={5}
-                          value={v === null || v === undefined || Number.isNaN(v) ? '' : v}
+                        <RateInput
+                          value={v}
                           disabled={!props.editable}
-                          aria-label={`${groupLabel(k)} ${b} 최소능력자 예상정답률`}
-                          aria-invalid={iss && iss.level === 'error' && iss.code !== 'RATE_MISSING' ? true : undefined}
+                          label={`${groupLabel(k)} ${b} 최소능력자 예상정답률`}
+                          invalid={!!iss && iss.level === 'error' && iss.code !== 'RATE_MISSING'}
                           title={iss?.code === 'RATE_MISSING' ? undefined : iss?.message}
-                          onChange={(e) => props.onRate(k, b, parseRate(e.target.value))}
+                          onCommit={(x) => props.onRate(k, b, x)}
                         />
                       </td>
                     );

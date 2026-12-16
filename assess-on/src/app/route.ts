@@ -1,20 +1,44 @@
 import { useEffect, useState } from 'react';
 
-export type RouteName = 'home' | 'written' | 'semester' | 'join' | 'curriculum' | 'mine' | 'guide';
-export const ROUTES: readonly RouteName[] = ['home', 'written', 'semester', 'join', 'curriculum', 'mine', 'guide'];
+export type RouteName = 'home' | 'written' | 'semester' | 'join' | 'curriculum' | 'mine' | 'guide' | 'account' | 'admin' | 'slot';
+export const ROUTES: readonly RouteName[] = ['home', 'written', 'semester', 'join', 'curriculum', 'mine', 'guide', 'account', 'admin', 'slot'];
 
-/** '#/semester' → 'semester'. 모르는 주소는 홈. */
-export function parseHash(hash: string): RouteName {
-  const name = hash.replace(/^#\/?/, '').split(/[/?]/)[0] ?? '';
-  return (ROUTES as readonly string[]).includes(name) ? (name as RouteName) : 'home';
+export interface Route {
+  name: RouteName;
+  /** 경로 뒤쪽 조각: '#/written/abc' → ['abc'] */
+  params: string[];
+  query: Record<string, string>;
 }
 
-export function hrefOf(r: RouteName): string {
-  return r === 'home' ? '#/' : `#/${r}`;
+/** '#/written/abc?x=1' → { name: 'written', params: ['abc'], query: { x: '1' } }. 모르는 주소는 홈. */
+export function parseHash(hash: string): Route {
+  const raw = hash.replace(/^#\/?/, '');
+  const [path = '', qs = ''] = raw.split('?');
+  const parts = path.split('/').filter(Boolean).map((p) => {
+    try {
+      return decodeURIComponent(p);
+    } catch {
+      return p;
+    }
+  });
+  const first = parts[0] ?? '';
+  const name = (ROUTES as readonly string[]).includes(first) ? (first as RouteName) : 'home';
+  const query: Record<string, string> = {};
+  for (const [k, v] of new URLSearchParams(qs)) query[k] = v;
+  return { name, params: name === 'home' ? [] : parts.slice(1), query };
 }
 
-export function useRoute(): RouteName {
-  const [route, setRoute] = useState<RouteName>(() => parseHash(window.location.hash));
+export function hrefOf(r: RouteName, ...params: string[]): string {
+  if (r === 'home') return '#/';
+  return `#/${[r, ...params.map(encodeURIComponent)].join('/')}`;
+}
+
+export function go(href: string): void {
+  window.location.hash = href.replace(/^#/, '');
+}
+
+export function useRoute(): Route {
+  const [route, setRoute] = useState<Route>(() => parseHash(window.location.hash));
   useEffect(() => {
     const on = () => {
       setRoute(parseHash(window.location.hash));

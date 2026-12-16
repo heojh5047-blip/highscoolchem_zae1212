@@ -15,14 +15,14 @@ const I = (v: number | null | undefined): WCell => ({ v: v ?? null, s: 'int' });
  * 근거 자료 엑셀(잠정). 정답·내용영역·시험 원안은 애초에 수집하지 않으므로 들어가지 않는다.
  * 문항별로는 유형·번호·성취기준 코드·난이도·배점·타겟팅만 남긴다.
  */
-export function writtenSheets(s: WrittenState, r: WrittenResult, stamp: string): SheetSpec[] {
+export function writtenSheets(s: WrittenState, r: WrittenResult, stamp: string, cloud = false): SheetSpec[] {
   const bs: readonly Boundary[] = boundariesFor(s.info.includeE);
   const groups = groupSummaries(s.items, s.targeting);
   const title = projectTitle(s.info);
 
   const summary: (WCell | null)[][] = [
     [{ v: `지필평가 추정분할점수 근거 자료 — ${title}`, s: 'title' }],
-    [{ v: `작성일 ${stamp} · 잠정 산출(최종 마감 전). 이 파일은 브라우저에서 만들었고 서버에 저장되지 않았습니다.`, s: 'note' }],
+    [{ v: `작성일 ${stamp} · 잠정 산출(최종 마감 전). ${cloud ? '이 파일은 브라우저에서 만들었으며, 서버의 원자료는 최종 마감 때 삭제됩니다.' : '이 파일은 브라우저에서 만들었고 서버에 저장되지 않았습니다.'}`, s: 'note' }],
     [{ v: '계산은 반올림 없이 하고, 표시값만 소수 둘째 자리에서 반올림했습니다. 평균은 교사별 원시값의 평균입니다.', s: 'note' }],
     [],
     [H('구분'), ...bs.map((b) => H(BOUNDARY_LABEL[b]))],

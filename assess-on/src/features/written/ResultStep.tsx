@@ -9,6 +9,7 @@ import { writeXlsx } from '../../domain/xlsx/writer';
 import { useWritten } from './context';
 import { writtenSheets } from './export';
 import { groupInputs, projectTitle, teacherInputs } from './state';
+import { closeUpdate, statusUpdate } from './cloud';
 
 function useResult(): { r: WrittenResult | null; issues: ReturnType<typeof validateAllTeachers> } {
   const { s } = useWritten();
@@ -72,6 +73,28 @@ function ResultTable({ r }: { r: WrittenResult }) {
   );
 }
 
+function ReviewControls({ ready }: { ready: boolean }) {
+  const { cloud } = useWritten();
+  if (!cloud) return null;
+  if (cloud.status === 'reviewing')
+    return (
+      <div className="row">
+        <span className="chip">산출·검토 중 · 참여 교사 입력 잠김</span>
+        <button className="btn small" onClick={() => void cloud.run(statusUpdate(cloud.pid, 'collecting'))}>
+          입력 다시 열기
+        </button>
+      </div>
+    );
+  return (
+    <div className="row">
+      <button className="btn primary" disabled={!ready || cloud.status !== 'collecting'} onClick={() => void cloud.run(statusUpdate(cloud.pid, 'reviewing'))}>
+        산출 확정하고 검토(참여 교사 입력 잠금)
+      </button>
+      <span className="small muted">검토 상태에서만 최종 마감할 수 있습니다. 검토 중에도 입력을 다시 열어 고친 뒤 다시 산출할 수 있습니다.</span>
+    </div>
+  );
+}
+
 export function ResultStep({ next }: { next: () => void }) {
   const { r, issues } = useResult();
   return (
@@ -87,9 +110,10 @@ export function ResultStep({ next }: { next: () => void }) {
         </p>
         {r ? <ResultTable r={r} /> : <div className="notice warn">아직 산출할 수 없습니다. 모든 교사 칸을 제출해 주세요.</div>}
         <IssueList issues={issues} />
+        <ReviewControls ready={!!r} />
       </section>
       <div className="actionbar">
-        <span className="small muted">값을 바꾸려면 4단계(정답률 입력)에서 해당 교사 칸의 제출을 취소하고 고치면 됩니다.</span>
+        <span className="small muted">값을 바꾸려면 ‘정답률 입력’에서 해당 교사 칸의 제출을 취소하고 고치면 됩니다.</span>
         <button className="btn primary spacer" disabled={!r} onClick={next}>
           다음: 출력·마감
         </button>
@@ -99,7 +123,8 @@ export function ResultStep({ next }: { next: () => void }) {
 }
 
 export function OutputStep() {
-  const { s } = useWritten();
+  const { s, cloud } = useWritten();
+  const [closing, setClosing] = useState(false);
   const { r } = useResult();
   const [msg, setMsg] = useState<string | null>(null);
   const stamp = todayStamp();
@@ -123,7 +148,7 @@ export function OutputStep() {
             <button className="btn small" onClick={async () => setMsg((await copyText(tsv)) ? '결과 표를 복사했습니다.' : '복사하지 못했습니다.')}>
               표 복사
             </button>
-            <button className="btn small" onClick={() => downloadBytes(writeXlsx(writtenSheets(s, r, stamp)), `${safeFileName(title)}_추정분할점수_잠정_${stamp}.xlsx`, XLSX_MIME)}>
+            <button className="btn small" onClick={() => downloadBytes(writeXlsx(writtenSheets(s, r, stamp, !!cloud)), `${safeFileName(title)}_추정분할점수_잠정_${stamp}.xlsx`, XLSX_MIME)}>
               근거 자료 엑셀
             </button>
             <button className="btn small primary" onClick={() => window.print()}>
@@ -147,12 +172,41 @@ export function OutputStep() {
         <p className="small">
           최종 마감은 결과를 저장하고 문항·정답률 원자료를 지우는 되돌릴 수 없는 작업입니다. 마감 뒤에는 복원하거나 다시 산출할 수 없으므로, 마감 전에 엑셀·PDF를 먼저 받아 두세요.
         </p>
-        <div className="notice info small">이 기능은 로그인과 서버 저장이 연결되는 4단계에서 열립니다. 지금 화면의 작업은 이 탭을 닫으면 사라집니다.</div>
-        <div>
-          <button className="btn danger" disabled>
-            최종 마감(4단계에서 사용 가능)
-          </button>
-        </div>
+        {!cloud ? (
+          <div className="notice info small">
+            저장 없이 계산하는 화면에는 마감이 없습니다. 이 탭을 닫으면 작업이 사라지므로 엑셀·PDF를 받아 두세요. 결과를 보관하려면 로그인 후 공동 평가로 진행합니다.
+          </div>
+        ) : (
+          <>
+            {cloud.status !== 'reviewing' && <div className="notice warn small">‘잠정 산출’에서 산출을 확정(검토 상태)해야 마감할 수 있습니다.</div>}
+            <ul className="small">
+              <li>남는 것: 기본 정보, 교사 번호별 분할점수·평균·편차(이름 없음), 마감 시각</li>
+              <li>지워지는 것: 문항 목록·타겟팅, 교사 이름과 정답률, 참여 교사 연결, 초대 코드</li>
+            </ul>
+            <div>
+              <button
+                className="btn danger"
+                disabled={cloud.status !== 'reviewing' || closing}
+                onClick={async () => {
+                  if (!window.confirm('최종 마감할까요? 문항·정답률 원자료가 지워지고 되돌릴 수 없습니다. 엑셀·PDF를 먼저 받아 두었는지 확인해 주세요.')) return;
+                  setClosing(true);
+                  let u: Record<string, unknown>;
+                  try {
+                    u = closeUpdate(cloud.pid, cloud.snap, r);
+                  } catch (e) {
+                    setMsg(e instanceof Error ? e.message : String(e));
+                    setClosing(false);
+                    return;
+                  }
+                  await cloud.run(u);
+                  setClosing(false);
+                }}
+              >
+                {closing ? '마감 중…' : '최종 마감'}
+              </button>
+            </div>
+          </>
+        )}
       </section>
     </div>
   );

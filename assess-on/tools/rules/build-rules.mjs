@@ -58,6 +58,8 @@ const allSubmitted = (PN) =>
 const PN_META_STATUS = up(2); // meta/status 기준 프로젝트
 const ROOT_FROM_STATUS = up(4);
 const CLOSE_OK = [
+  // 쓰기 직전 상태에서 모든 지정 칸이 현재 revision으로 제출되어 있어야 한다
+  `(${allSubmitted(P)})`,
   `${PN_META_STATUS}.child('result').exists()`,
   `${PN_META_STATUS}.child('result/revision').val() === newData.parent().child('revision').val()`,
   ...['working', 'slots', 'membership', 'joinRequests', 'invite'].map((k) => `!${PN_META_STATUS}.child('${k}').exists()`),
@@ -122,18 +124,19 @@ const item = strict({
   pointsRaw: { '.validate': str(40) },
   typeAssumed: { '.validate': 'newData.isBoolean()' },
   rows: { $i: { '.validate': num } },
+  // 공통 타겟팅(문항 번호에 '.' 등이 있어도 안전하도록 키 대신 문항에 둔다)
+  level: { '.validate': "newData.val().matches(/^[A-E]$/)" },
 });
 
 const working = {
   '.read': `${OWNER} || ${MEMBER}`,
   '.write': [
     // 문항·타겟팅은 draft/targeting 상태에서만 바뀐다(collecting 중 수정하려면 같은 쓰기에서 targeting으로 되돌림)
-    `(${OWNER} && ${STATUS} !== 'closed' && newData.exists() && newData.parent().child('meta/status').val().matches(/^(draft|targeting)$/))`,
+    `(${OWNER} && ${STATUS} !== 'closed' && newData.parent().child('meta/status').val().matches(/^(draft|targeting)$/))`,
     `(${OWNER} && !newData.exists() && newData.parent().child('meta/status').val() === 'closed')`,
   ].join(' || '),
   ...strict({
     items: { $i: item },
-    targeting: { $k: { '.validate': "newData.val().matches(/^[A-E]$/)" } },
     groups: {
       $g: {
         '.validate': `$g.matches(/^(objective|subjective)-(easy|medium|hard)$/) && newData.hasChildren(['count', 'points'])`,

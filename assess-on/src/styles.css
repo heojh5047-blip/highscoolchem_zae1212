@@ -51,6 +51,9 @@ p { margin: 0; }
 .topbar .right { margin-left: auto; display: flex; align-items: center; gap: 14px; font-size: 14px; }
 .save { display: flex; align-items: center; gap: 6px; color: #c9d9e8; }
 .save.warn { color: #ffd58a; }
+.topbar .who { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 4px 12px; font-size: 13px; white-space: nowrap; }
+.topbar .who:hover { background: rgba(255,255,255,.12); }
+details.card > summary { cursor: pointer; list-style-position: inside; }
 .menu-toggle { display: none; height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid #3d6283; background: #21496d; color: #fff; font: inherit; }
 .layout { display: flex; min-height: calc(100vh - 60px); }
 .side { flex: 0 0 232px; background: var(--side); padding: 18px 12px; display: flex; flex-direction: column; gap: 4px; }

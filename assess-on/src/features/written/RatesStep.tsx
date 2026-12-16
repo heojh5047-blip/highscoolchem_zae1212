@@ -7,6 +7,7 @@ import { useWritten } from './context';
 import type { SlotStatus } from './state';
 import { groupInputs, groupSummaries } from './state';
 import { RatesTable } from './RatesTable';
+import type { DbSlot } from './cloud';
 
 const STATUS: Record<SlotStatus, { label: string; cls: string }> = {
   empty: { label: '미입력', cls: 'gray' },
@@ -14,8 +15,20 @@ const STATUS: Record<SlotStatus, { label: string; cls: string }> = {
   submitted: { label: '제출됨', cls: 'ok' },
 };
 
+function SlotEditNote({ d, me }: { d: DbSlot | undefined; me: string }) {
+  if (!d) return null;
+  const who = d.uid ? (d.editedBy === d.uid ? '참여 교사 본인' : d.editedBy === me ? '대표 교사(대신 입력)' : '') : '';
+  const when = d.editedAt ? new Date(d.editedAt).toLocaleString('ko-KR') : '';
+  return (
+    <p className="small muted">
+      {d.uid ? '참여 교사가 연결된 칸입니다.' : '연결된 참여 교사가 없어 대표 교사가 입력하는 칸입니다.'}
+      {when && ` 마지막 수정: ${when}${who ? ` · ${who}` : ''}`}
+    </p>
+  );
+}
+
 export function RatesStep({ next }: { next: () => void }) {
-  const { s, dispatch } = useWritten();
+  const { s, dispatch, cloud } = useWritten();
   const [active, setActive] = useState(s.slots[0]?.id ?? 'teacher1');
   const slot = s.slots.find((x) => x.id === active) ?? s.slots[0]!;
   const bs: readonly Boundary[] = boundariesFor(s.info.includeE);
@@ -32,13 +45,19 @@ export function RatesStep({ next }: { next: () => void }) {
         나이스 ‘예상정답률입력’ 화면과 같은 구성입니다. 각 수준의 <strong>최소능력자</strong>가 그 집단에서 얻을 것으로 예상하는 비율(%)을 0~100, 5% 단위로 입력합니다.
         서답형은 부분점수를 고려한 예상 득점률입니다. 빈칸은 미입력이며 0%와 다릅니다.
         <br />
-        지금은 이 브라우저에서 대표 교사가 모든 칸을 대신 입력합니다. 초대한 교사가 각자 입력하는 기능은 4단계(로그인·공유)에서 연결됩니다.
+        {cloud
+          ? '초대한 교사는 각자 자기 칸에 입력하고 제출합니다. 대표 교사는 모든 칸을 보고 대신 입력하거나 제출을 취소할 수 있습니다(수정 기록이 남습니다).'
+          : '이 화면은 저장 없이 대표 교사가 모든 칸을 대신 입력합니다. 교사를 초대해 각자 입력하려면 로그인 후 공동 평가를 만드세요.'}
       </div>
+      {cloud?.status === 'reviewing' && (
+        <div className="notice warn small">산출·검토 중이라 참여 교사 입력이 잠겨 있습니다. 대표 교사가 값을 고치면 입력 단계로 돌아갑니다.</div>
+      )}
 
       <div className="row" role="tablist" aria-label="교사 칸">
         {s.slots.map((x) => (
           <button key={x.id} role="tab" aria-selected={x.id === slot.id} className={`btn small ${x.id === slot.id ? 'primary' : ''}`} onClick={() => setActive(x.id)}>
             {x.name || x.id} <span className={`chip ${STATUS[x.status].cls}`}>{STATUS[x.status].label}</span>
+            {cloud?.snap.slots?.[x.id]?.uid ? <span className="chip teal">참여 교사</span> : null}
           </button>
         ))}
       </div>
@@ -51,6 +70,7 @@ export function RatesStep({ next }: { next: () => void }) {
           </label>
           <span className={`chip ${STATUS[slot.status].cls} spacer`}>{STATUS[slot.status].label}</span>
         </div>
+        {cloud && <SlotEditNote d={cloud.snap.slots?.[slot.id]} me={cloud.uid} />}
         <RatesTable
           groups={groups}
           boundaries={bs}

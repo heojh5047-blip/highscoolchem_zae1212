@@ -41,11 +41,10 @@ const slotsUpdate = (n: number, pid = PID) =>
 
 const working = {
   items: [
-    { key: 'objective-1', type: 'objective', no: '1', standardsText: '[12화학01-01] x', codes: ['[12화학01-01]'], difficulty: 'easy', marks: ['easy'], points: '5', pointsRaw: '5', rows: [5] },
-    { key: 'objective-2', type: 'objective', no: '2', standardsText: '[12화학01-01] x', codes: ['[12화학01-01]'], difficulty: 'easy', marks: ['easy'], points: '5', pointsRaw: '5', rows: [6] },
-    { key: 'subjective-1', type: 'subjective', no: '1', standardsText: '[12화학01-02] y', codes: ['[12화학01-02]'], difficulty: 'hard', marks: ['hard'], points: '10', pointsRaw: '10', rows: [9] },
+    { key: 'objective-1', type: 'objective', no: '1', standardsText: '[12화학01-01] x', codes: ['[12화학01-01]'], difficulty: 'easy', marks: ['easy'], points: '5', pointsRaw: '5', rows: [5], level: 'B' },
+    { key: 'objective-2', type: 'objective', no: '2', standardsText: '[12화학01-01] x', codes: ['[12화학01-01]'], difficulty: 'easy', marks: ['easy'], points: '5', pointsRaw: '5', rows: [6], level: 'C' },
+    { key: 'subjective-1', type: 'subjective', no: '1', standardsText: '[12화학01-02] y', codes: ['[12화학01-02]'], difficulty: 'hard', marks: ['hard'], points: '10', pointsRaw: '10', rows: [9], level: 'A' },
   ],
-  targeting: { 'objective-1': 'B', 'objective-2': 'C', 'subjective-1': 'A' },
   groups: { 'objective-easy': { count: 2, points: '10' }, 'subjective-hard': { count: 1, points: '10' } },
   uploaded: true,
 };
@@ -292,7 +291,7 @@ describe('초대·참여', () => {
     await assertFails(g.ref(`projects/${PID}/slots/teacher1`).once('value'));
     await assertFails(g.ref(`projects/${PID}/slots`).once('value'));
     await assertFails(g.ref(`projects/${PID}/invite`).once('value'));
-    await assertFails(g.ref(`projects/${PID}/working/targeting/objective-1`).set('A'));
+    await assertFails(g.ref(`projects/${PID}/working/items/0/level`).set('A'));
     await assertFails(g.ref(`projects/${PID}/meta/status`).set('reviewing'));
   });
 });
