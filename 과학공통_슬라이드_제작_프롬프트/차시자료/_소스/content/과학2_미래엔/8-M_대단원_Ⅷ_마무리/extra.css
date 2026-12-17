@@ -1,0 +1,7 @@
+/* 8-M 대단원 Ⅷ 마무리 — 덱 전용 (.ms289-) */
+.slide.cover h1.ms289-h1{font-size:72px;line-height:1.2}
+.ms289-btns .btn.on{background:#2E9E6A;color:#fff;border-color:#2E9E6A}
+.ms289-msg{font-size:20px;line-height:1.5}
+.ms289-list{list-style:none;padding-left:0}
+.ms289-tbl td,.ms289-tbl th{text-align:center}
+.ms289-board{min-height:80px}
