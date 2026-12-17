@@ -1,0 +1,7 @@
+/* 8-1-2 별의 밝기와 색 — 덱 전용 (.ms2812-) */
+.slide.cover h1.ms2812-h1{font-size:66px;line-height:1.2}
+.ms2812-btns .btn.on{background:#2E9E6A;color:#fff;border-color:#2E9E6A}
+.ms2812-msg{font-size:20px;line-height:1.5}
+.ms2812-list{list-style:none;padding-left:0}
+.ms2812-tbl td,.ms2812-tbl th{text-align:center}
+.ms2812-news{min-height:150px}
