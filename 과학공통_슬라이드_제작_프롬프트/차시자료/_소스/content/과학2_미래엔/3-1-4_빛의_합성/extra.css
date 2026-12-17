@@ -1,0 +1,6 @@
+/* 3-1-4 빛의 합성 — 덱 전용 (.ms2314-) */
+.slide.cover h1.ms2314-h1{font-size:84px}
+.ms2314-btns .btn.on{background:#2E9E6A;color:#fff;border-color:#2E9E6A}
+.ms2314-msg{font-size:20px;line-height:1.5}
+.ms2314-list{list-style:none;padding-left:0}
+.ms2314-tbl td,.ms2314-tbl th{text-align:center}
