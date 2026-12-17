@@ -1,0 +1,9 @@
+/* 8-2-2 팽창하는 우주와 우주 탐사 — 덱 전용 (.ms2822-) */
+.slide.cover h1.ms2822-h1{font-size:66px;line-height:1.2}
+.ms2822-btns .btn.on{background:#2E9E6A;color:#fff;border-color:#2E9E6A}
+.ms2822-msg{font-size:20px;line-height:1.5}
+.ms2822-list{list-style:none;padding-left:0}
+.ms2822-tbl td,.ms2822-tbl th{text-align:center}
+.ms2822-board{min-height:90px}
+.ms2822-mini{min-height:110px}
+.ms2822-left td{text-align:left}
