@@ -1,0 +1,6 @@
+/* 7-1-2 전류, 전압, 저항 — 덱 전용 (.ms2712-) */
+.slide.cover h1.ms2712-h1{font-size:84px}
+.ms2712-btns .btn.on{background:#2E9E6A;color:#fff;border-color:#2E9E6A}
+.ms2712-msg{font-size:20px;line-height:1.5}
+.ms2712-list{list-style:none;padding-left:0}
+.ms2712-tbl td,.ms2712-tbl th{text-align:center}

@@ -1,0 +1,341 @@
+<!-- ════════ 1. 표지 ════════ -->
+<section class="slide cover" data-sec="1 전기" data-title="표지">
+  <div class="cover-text">
+    <div class="kicker">Ⅶ 전기와 자기 › 1 전기 › 02</div>
+    <h1 class="ms2712-h1">전류, 전압, <span class="acc">저항</span></h1>
+    <p class="sub">전지는 전기 기구에서 무슨 일을 할까?</p>
+    <p class="meta">중학교 과학2 248–253쪽</p>
+  </div>
+  <svg class="cover-fig" viewBox="0 0 540 540" data-audit="skip" aria-label="전지와 전구가 연결된 회로">
+    <circle cx="270" cy="270" r="250" fill="#FFF6E5"/>
+    <rect x="120" y="150" width="300" height="240" rx="20" fill="none" stroke="#5B6B7F" stroke-width="10"/>
+    <rect x="96" y="230" width="48" height="80" fill="#FFF6E5"/>
+    <line x1="90" y1="245" x2="150" y2="245" stroke="#333" stroke-width="8"/><line x1="105" y1="290" x2="135" y2="290" stroke="#333" stroke-width="12"/>
+    <circle cx="420" cy="270" r="50" fill="#FFE27A" stroke="#E0A100" stroke-width="6"/>
+    <g stroke="#E0A100" stroke-width="6"><line x1="490" y1="270" x2="520" y2="270"/><line x1="470" y1="220" x2="492" y2="198"/><line x1="470" y1="320" x2="492" y2="342"/></g>
+    <g fill="#3E6FD0"><circle cx="200" cy="150" r="10"/><circle cx="270" cy="150" r="10"/><circle cx="340" cy="150" r="10"/><circle cx="200" cy="390" r="10"/><circle cx="300" cy="390" r="10"/></g>
+  </svg>
+</section>
+
+<!-- ════════ 2. 학습 목표 ════════ -->
+<section class="slide" data-sec="1-3 전류와 전압" data-title="학습 목표: 전류, 전압, 저항">
+  <h2>학습 목표</h2>
+  <div class="std"><span class="code">[9과14-02]</span> 전기 회로에서 전류를 모형으로 설명하고, 실험을 통해 저항, 전류, 전압 사이의 관계를 이끌어낼 수 있다.</div>
+  <ol class="goals">
+    <li>전류와 전압의 개념을 설명하고, 전류를 모형으로 설명할 수 있다.</li>
+    <li>실험을 통해 전류, 전압, 저항 사이의 관계를 이끌어낼 수 있다.</li>
+    <li>도체와 부도체의 예를 들고, 반도체를 소개할 수 있다.</li>
+  </ol>
+  <div class="card tip mt12"><p class="f20"><b>떠올리기</b> 금속에는 자유롭게 움직이는 전자가 많다. 전자는 (−)전하를 띤다. (지난 시간)</p></div>
+</section>
+
+<!-- ════════ 3. 생각 열기 ════════ -->
+<section class="slide" data-sec="1-3 전류와 전압" data-title="생각 열기: 전지의 역할">
+  <h2><span class="tag q">생각 열기</span>전기 기구에서 전지는 어떤 역할을 할까?</h2>
+  <div class="card"><p class="f21">“시계가 멈췄네. 전지를 바꿀 때가 되었나 봐.” 시계, 디지털 잠금장치, 휴대 전화는 모두 전지를 연결해야 작동한다.</p></div>
+  <div class="card q mt12"><p class="f22"><b>Q</b> 전지를 연결하면 전기 기구가 작동하는 까닭은?</p></div>
+  <div class="answer step">전기 기구가 작동하려면 전류가 흘러야 하는데, 전지는 전류가 흐르게 하는 역할을 한다.</div>
+</section>
+
+<!-- ════════ 4. 디지털 해 보기 ════════ -->
+<section class="slide" data-sec="1-3 전류와 전압" data-title="해 보기: 전류가 흐르는 과정">
+  <h2><span class="tag ex">디지털 해 보기</span>전기 회로에서 전류가 흐르는 과정 살펴보기</h2>
+  <p class="f20"><b>준비물</b> 스마트 기기 (전기 회로 시뮬레이션)</p>
+  <div class="stages mt8">
+    <div class="stage"><h3>1 예상</h3><p class="f20">전지, 스위치, 전구로 된 회로에서 스위치를 닫을 때 전선 속 전자의 움직임을 예상한다.</p></div>
+    <div class="stage"><h3>2 실행</h3><p class="f20">전기 회로 시뮬레이션을 실행한다.</p></div>
+    <div class="stage"><h3>3 비교</h3><p class="f20">스위치를 닫기 전과 닫은 후 전자의 움직임을 비교한다.</p></div>
+  </div>
+  <div class="card tip mt12"><p class="f20">다음 쪽의 가상 실험으로 직접 해 보자. 전지의 방향을 바꾸어 보는 것도 좋다.</p></div>
+</section>
+
+<!-- ════════ 5. 실험실 A ════════ -->
+<section class="slide" data-sec="1-3 전류와 전압" data-title="실험실: 전선 속 전자의 움직임">
+  <h2><span class="tag ex">가상 실험</span>스위치를 닫으면 전자는 어떻게 움직일까?</h2>
+  <div class="lab" data-lab="ms2712wire">
+    <div class="lab-ctl">
+      <div class="small">스위치를 열고 닫으며 전선 속 전자(파란 점)를 관찰하자.</div>
+      <div class="ms2712-btns mt8"><button class="btn" data-o="sw">스위치 닫기</button><button class="btn" data-o="flip">전지 방향 바꾸기</button></div>
+      <div class="ms2712-btns mt8"><button class="btn" data-o="arrow">전류 방향 보기</button></div>
+      <output class="kind ms2712-msg" data-o="msg"></output>
+    </div>
+    <div class="lab-fig" style="width:563px;height:443px">
+      <svg viewBox="0 0 560 440" width="560" height="440" aria-label="전지, 스위치, 전구로 된 회로와 전선 속 전자"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 6. 해 보기 정리 + 전류 ════════ -->
+<section class="slide" data-sec="1-3 전류와 전압" data-title="전류">
+  <h2><span class="no">1</span>전류: 전하의 흐름</h2>
+  <div class="card q"><p class="f20"><b>Q</b> 스위치를 닫기 전과 닫은 후 전자의 움직임을 비교하면?</p></div>
+  <div class="answer step">닫기 전에는 전자가 방향 없이 불규칙하게 움직이고, 닫으면 전지의 (+)극을 향해 일정한 방향으로 움직인다.</div>
+  <div class="card tip mt12"><p class="f21"><b>전류</b>: 전하의 흐름. 전자들이 일정한 방향으로 움직이면 전류가 흐른다.</p></div>
+  <div class="row mt12">
+    <div class="col"><div class="card"><p class="f20">전류의 단위: <b>A</b>(암페어)</p></div></div>
+    <div class="col"><div class="card"><p class="f20">$1\ \text{mA}=\dfrac{1}{1000}\ \text{A}$ (밀리암페어)</p></div></div>
+  </div>
+</section>
+
+<!-- ════════ 7. 전류 방향 ════════ -->
+<section class="slide" data-sec="1-3 전류와 전압" data-title="전류의 방향과 전자의 이동 방향">
+  <h2><span class="no">2</span>전류의 방향과 전자의 이동 방향</h2>
+  <div class="row">
+    <div class="col" style="flex:0 0 560px">
+      <svg viewBox="0 0 560 300" width="560" height="300" aria-label="전지의 (+)극에서 나오는 전류 방향과 그 반대인 전자 이동 방향">
+        <rect x="0" y="0" width="560" height="300" rx="14" fill="#F6F8FB"/>
+        <rect x="90" y="60" width="380" height="190" rx="14" fill="none" stroke="#5B6B7F" stroke-width="5"/>
+        <rect x="64" y="120" width="52" height="70" fill="#F6F8FB"/>
+        <line x1="62" y1="132" x2="118" y2="132" stroke="#333" stroke-width="5"/><line x1="76" y1="176" x2="104" y2="176" stroke="#333" stroke-width="9"/>
+        <text class="tex" x="126" y="138" data-size="18" data-mix="(+)"></text><text class="tex" x="112" y="186" data-size="18" data-mix="(−)"></text>
+        <circle cx="470" cy="155" r="30" fill="#FFE27A" stroke="#E0A100" stroke-width="4"/>
+        <g data-arw="200,40,340,40,#C8323F,4"></g><text class="tex" x="270" y="28" data-size="18" data-anchor="middle" data-mix="전류의 방향: (+)극 → (−)극"></text>
+        <g data-arw="340,96,200,96,#3E6FD0,4"></g><text class="tex" x="270" y="124" data-size="18" data-anchor="middle" data-mix="전자의 이동 방향"></text><text class="tex" x="270" y="150" data-size="16" data-anchor="middle" data-mix="(−)극 → 전선 → (+)극"></text>
+        <g fill="#3E6FD0"><circle cx="200" cy="250" r="7"/><circle cx="260" cy="250" r="7"/><circle cx="320" cy="250" r="7"/><circle cx="380" cy="250" r="7"/><circle cx="200" cy="60" r="7"/><circle cx="270" cy="60" r="7"/><circle cx="340" cy="60" r="7"/></g>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card"><p class="f20">전류의 방향은 과거에 (+)전하의 이동 방향으로 정해졌다.</p></div>
+      <div class="card tip mt12"><p class="f20">그래서 실제 <b>전자의 이동 방향</b>은 <b>전류의 방향과 반대</b>이다.</p></div>
+      <div class="card q mt12"><p class="f20"><b>Q</b> 전자는 전지의 어느 극 쪽으로 이동할까?</p></div>
+      <div class="answer step">(+)극 쪽</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 8. 전압: 물의 흐름 비유 ════════ -->
+<section class="slide" data-sec="1-3 전류와 전압" data-title="전압: 물의 흐름에 비유">
+  <h2><span class="no">3</span>전압: 전류를 흐르게 하는 능력</h2>
+  <div class="row">
+    <div class="col" style="flex:0 0 560px">
+      <svg viewBox="0 0 560 320" width="560" height="320" aria-label="펌프가 물을 퍼 올리고 물이 흘러내리며 물레방아를 돌리는 모형">
+        <rect x="0" y="0" width="560" height="320" rx="14" fill="#F6F8FB"/>
+        <rect x="40" y="60" width="200" height="40" fill="#8FC1F0"/><rect x="40" y="250" width="480" height="40" fill="#8FC1F0"/>
+        <rect x="60" y="100" width="40" height="150" fill="#5B6B7F"/>
+        <rect x="50" y="160" width="60" height="44" rx="8" fill="#E0A100"/>
+        <text class="tex" x="80" y="232" data-size="17" data-anchor="middle" data-mix="펌프"></text>
+        <path d="M240 80 L 380 80 L 380 120" fill="none" stroke="#5B6B7F" stroke-width="14"/>
+        <circle cx="380" cy="190" r="48" fill="none" stroke="#7A5A2A" stroke-width="6"/>
+        <g stroke="#7A5A2A" stroke-width="5"><line x1="332" y1="190" x2="428" y2="190"/><line x1="380" y1="142" x2="380" y2="238"/><line x1="346" y1="156" x2="414" y2="224"/><line x1="414" y1="156" x2="346" y2="224"/></g>
+        <text class="tex" x="440" y="160" data-size="17" data-mix="물레방아"></text>
+        <text class="tex" x="300" y="68" data-size="17" data-anchor="middle" data-mix="수도관"></text>
+        <g data-arw="390,124,390,150,#3E6FD0,4"></g>
+        <g data-arw="160,50,220,50,#3E6FD0,3"></g><text class="tex" x="140" y="40" data-size="16" data-anchor="middle" data-mix="높은 곳"></text>
+        <text class="tex" x="460" y="310" data-size="16" data-anchor="middle" data-mix="낮은 곳"></text>
+        <g data-arw="20,240,20,110,#555,3"></g><text class="tex" x="26" y="130" data-size="16" data-mix="높이 차"></text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card"><p class="f20">펌프가 물을 퍼 올려 <b>높이 차이</b>를 만들면 물이 높은 곳에서 낮은 곳으로 계속 흐른다.</p></div>
+      <div class="card tip mt12"><p class="f20"><b>전압</b>: 전기 회로에서 전류를 흐르게 하는 능력. 전지는 펌프처럼 전류가 계속 흐르게 한다.</p></div>
+      <div class="card mt12"><p class="f20">전압의 단위: <b>V</b>(볼트)</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 9. 비유 대응 ════════ -->
+<section class="slide" data-sec="1-3 전류와 전압" data-title="물의 흐름과 전기 회로 비교">
+  <h2><span class="tag q">생각 정리</span>물의 흐름 모형과 전기 회로</h2>
+  <table class="tight ms2712-tbl">
+    <tr><th>물의 흐름 모형</th><th>전기 회로</th></tr>
+    <tr><td>펌프</td><td><span class="ans step">전지</span></td></tr>
+    <tr><td>수도관</td><td><span class="ans step">전선</span></td></tr>
+    <tr><td>물레방아</td><td><span class="ans step">전구</span></td></tr>
+    <tr><td>수도꼭지</td><td><span class="ans step">스위치</span></td></tr>
+    <tr><td>물의 흐름</td><td><span class="ans step">전류</span></td></tr>
+    <tr><td>물의 높이 차</td><td><span class="ans step">전압</span></td></tr>
+  </table>
+</section>
+
+<!-- ════════ 10. 스스로 확인하기 1 ════════ -->
+<section class="slide" data-sec="1-3 전류와 전압" data-title="스스로 확인하기: 전류와 전압">
+  <h2><span class="tag q">스스로 확인하기</span>전류와 전압</h2>
+  <div class="card q"><p class="f21"><b>1</b> 전기 회로에서 전류를 흐르게 하는 능력을 (<span class="blank"><span class="step">전압</span></span>)(이)라고 한다.</p></div>
+  <div class="card q mt12"><p class="f21"><b>2</b> <span class="small">사고력</span> 전기 회로에서 전류가 흐르는 과정을 물의 흐름에 비유하여 설명해 보자.</p></div>
+  <div class="answer step">펌프가 물을 높은 곳으로 퍼 올리면 물이 높이 차이로 흘러내리며 물레방아를 돌리듯, 전지를 연결하면 전압에 의해 전선에 전류가 흘러 전구에 불이 켜진다.</div>
+</section>
+
+<!-- ════════ 11. 생각 열기 2 ════════ -->
+<section class="slide" data-sec="1-4 전류, 전압, 저항" data-title="생각 열기: 전압과 전류">
+  <h2><span class="tag q">생각 열기</span>전구에 걸리는 전압이 커지면 전류는?</h2>
+  <div class="card"><p class="f21">전지와 전구를 전선으로 연결하면 불이 켜진다. 전지를 직렬로 더 연결하여 전압을 크게 하면 전구가 더 밝아진다.</p></div>
+  <div class="card q mt12"><p class="f22"><b>Q</b> 전구에 걸리는 전압이 커지면 전류의 세기는 어떻게 될까?</p></div>
+  <div class="answer step">전압이 커지면 전류의 세기도 전압에 비례해서 커진다.</div>
+</section>
+
+<!-- ════════ 12. 탐구 과정 ════════ -->
+<section class="slide" data-sec="1-4 전류, 전압, 저항" data-title="탐구: 전류, 전압, 저항 사이의 관계">
+  <h2><span class="tag ex">탐구</span>전류, 전압, 저항 사이의 관계 탐구하기</h2>
+  <p class="f19"><b>준비물</b> 전원 장치, 길이가 다른 니크롬선 2개, 전압 센서, 전류 센서, 집게 달린 전선, 스마트 기기, 면장갑</p>
+  <div class="stages mt8">
+    <div class="stage"><h3>1</h3><p class="f20">전원 장치, 긴 니크롬선, 전압 센서, 전류 센서를 연결한다.</p></div>
+    <div class="stage"><h3>2</h3><p class="f20">센서를 스마트 기기의 프로그램과 연결한다.</p></div>
+    <div class="stage"><h3>3</h3><p class="f20">전압을 조금씩 바꾸며 전류의 세기 변화를 관찰한다.</p></div>
+    <div class="stage"><h3>4</h3><p class="f20">전압을 0으로 낮춘 뒤 짧은 니크롬선으로 바꾸어 3을 반복한다.</p></div>
+  </div>
+  <div class="card tip mt12"><p class="f19"><b>안전</b> 젖은 손으로 만지지 않는다. 전원을 켜고 끌 때 전압 조절 손잡이를 0으로 맞춘다. 니크롬선은 뜨거워질 수 있으니 맨손으로 만지지 않는다.</p></div>
+</section>
+
+<!-- ════════ 13. 실험실 B ════════ -->
+<section class="slide" data-sec="1-4 전류, 전압, 저항" data-title="실험실: 전압과 전류 측정">
+  <h2><span class="tag ex">가상 실험</span>니크롬선의 전압과 전류 측정하기</h2>
+  <div class="lab" data-lab="ms2712ohm">
+    <div class="lab-ctl">
+      <div class="small">니크롬선을 고르고 전압을 바꾸며 기록하자. 두 니크롬선의 그래프를 비교해 보자.</div>
+      <div class="ms2712-btns mt8"><button class="btn" data-o="long">긴 니크롬선</button><button class="btn" data-o="short">짧은 니크롬선</button></div>
+      <div class="ms2712-btns mt8"><button class="btn" data-o="down">전압 −1 V</button><button class="btn" data-o="up">전압 +1 V</button><button class="btn" data-o="rec">기록</button></div>
+      <div class="ms2712-btns mt8"><button class="btn" data-o="reset">처음으로</button></div>
+      <output class="kind ms2712-msg" data-o="msg"></output>
+    </div>
+    <div class="lab-fig" style="width:563px;height:443px">
+      <svg viewBox="0 0 560 440" width="560" height="440" aria-label="전압계와 전류계 눈금, 전압-전류 그래프"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 14. 결과 및 정리 ════════ -->
+<section class="slide" data-sec="1-4 전류, 전압, 저항" data-title="탐구: 결과 및 정리">
+  <h2><span class="tag q">결과 및 정리</span>실험 결과로 생각하기</h2>
+  <div class="card q"><p class="f20"><b>2</b> 전압이 커질 때 전류의 세기는 어떻게 달라지는가?</p></div>
+  <div class="answer step">니크롬선에 걸리는 전압이 커지면 전류의 세기도 커진다.</div>
+  <div class="card q mt12"><p class="f20"><b>3</b> 전압이 같을 때 니크롬선의 길이에 따라 전류의 세기는?</p></div>
+  <div class="answer step">전압이 같을 때 니크롬선의 길이가 짧을수록 전류의 세기가 크다.</div>
+  <div class="card q mt12"><p class="f20"><b>4</b> 회로에 흐르는 전류의 세기에 영향을 미치는 요인은?</p></div>
+  <div class="answer step">전압과 니크롬선의 길이(전류의 흐름을 방해하는 정도)</div>
+</section>
+
+<!-- ════════ 15. 전압과 전류 ════════ -->
+<section class="slide" data-sec="1-4 전류, 전압, 저항" data-title="전압과 전류의 관계">
+  <h2><span class="no">4</span>전압과 전류의 관계</h2>
+  <div class="row">
+    <div class="col" style="flex:0 0 460px">
+      <svg viewBox="0 0 460 320" width="460" height="320" aria-label="원점을 지나는 직선: 전류는 전압에 비례">
+        <rect x="0" y="0" width="460" height="320" rx="14" fill="#F6F8FB"/>
+        <g data-arw="70,280,430,280,#333,3"></g><g data-arw="70,280,70,30,#333,3"></g>
+        <line x1="70" y1="280" x2="400" y2="70" stroke="#C8323F" stroke-width="5"/>
+        <g fill="#C8323F"><circle cx="180" cy="210" r="7"/><circle cx="290" cy="140" r="7"/></g>
+        <line x1="180" y1="210" x2="180" y2="280" stroke="#999" stroke-dasharray="5 4"/><line x1="290" y1="140" x2="290" y2="280" stroke="#999" stroke-dasharray="5 4"/>
+        <line x1="70" y1="210" x2="180" y2="210" stroke="#999" stroke-dasharray="5 4"/><line x1="70" y1="140" x2="290" y2="140" stroke="#999" stroke-dasharray="5 4"/>
+        <text class="tex" x="420" y="306" data-size="18" data-anchor="end" data-mix="전압"></text>
+        <text class="tex" x="80" y="36" data-size="18" data-mix="전류"></text>
+        <text class="tex" x="58" y="298" data-size="16" data-anchor="middle" data-mix="0"></text>
+      </svg>
+    </div>
+    <div class="col">
+      <div class="card"><p class="f20">전압을 2배, 3배로 하면 전류의 세기도 2배, 3배가 된다.</p></div>
+      <div class="card tip mt12"><p class="f21">전류의 세기는 <b>전압에 비례</b>한다.</p></div>
+      <div class="card q mt12"><p class="f20"><b>Q</b> 어떤 니크롬선에 3 V를 걸었더니 0.3 A가 흘렀다. 6 V를 걸면?</p></div>
+      <div class="answer step">0.6 A (전압이 2배 → 전류도 2배)</div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 16. 저항 ════════ -->
+<section class="slide" data-sec="1-4 전류, 전압, 저항" data-title="전기 저항">
+  <h2><span class="no">5</span>전기 저항</h2>
+  <div class="row">
+    <div class="col">
+      <div class="card tip"><p class="f20"><b>전기 저항(저항)</b>: 전류의 흐름을 방해하는 정도. 물질의 종류와 모양에 따라 다르다.</p></div>
+      <div class="card mt12"><p class="f20">저항의 단위: <b>Ω</b>(옴)<br>1 Ω: 1 V의 전압을 걸었을 때 1 A의 전류가 흐르는 저항</p></div>
+      <div class="card mt12"><p class="f20">같은 전압이 걸릴 때 <b>저항이 클수록 전류의 세기는 감소</b>한다. → 전류의 세기는 저항에 반비례</p></div>
+    </div>
+    <div class="col" style="flex:0 0 420px">
+      <svg viewBox="0 0 420 300" width="420" height="300" aria-label="저항이 커질수록 전류가 줄어드는 반비례 곡선">
+        <rect x="0" y="0" width="420" height="300" rx="14" fill="#F6F8FB"/>
+        <g data-arw="60,260,400,260,#333,3"></g><g data-arw="60,260,60,24,#333,3"></g>
+        <path d="M90 40 C 120 170, 200 220, 390 238" fill="none" stroke="#3E6FD0" stroke-width="5"/>
+        <text class="tex" x="392" y="286" data-size="18" data-anchor="end" data-mix="저항"></text>
+        <text class="tex" x="70" y="32" data-size="18" data-mix="전류"></text>
+        <text class="tex" x="48" y="278" data-size="16" data-anchor="middle" data-mix="0"></text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 17. 옴의 법칙 ════════ -->
+<section class="slide" data-sec="1-4 전류, 전압, 저항" data-title="옴의 법칙">
+  <h2><span class="no">6</span>옴의 법칙</h2>
+  <div class="card tip"><p class="f21">회로에 흐르는 전류의 세기는 전압에 비례하고 저항에 반비례한다. 이 관계를 <b>옴의 법칙</b>이라고 한다.</p></div>
+  <div class="row mt16">
+    <div class="col"><div class="formula">$\text{전류의 세기}(I)=\dfrac{\text{전압}(V)}{\text{저항}(R)}$</div></div>
+    <div class="col"><div class="formula">$V=IR$</div></div>
+  </div>
+  <div class="card mt16"><p class="f20"><b>옴</b>(1789~1854): 독일의 과학자. 1826년 전류와 전압 사이의 관계를 발견했고, 저항의 단위 Ω은 그의 이름에서 왔다.</p></div>
+</section>
+
+<!-- ════════ 18. 계산 연습 ════════ -->
+<section class="slide" data-sec="1-4 전류, 전압, 저항" data-title="옴의 법칙 계산하기">
+  <h2><span class="tag q">계산해 보기</span>옴의 법칙 적용하기</h2>
+  <div class="card q"><p class="f21"><b>1</b> 저항이 2 Ω인 물체에 6 V의 전압이 걸릴 때 흐르는 전류의 세기는?</p></div>
+  <div class="answer step">$I=\dfrac{6\ \text{V}}{2\ \Omega}=3\ \text{A}$</div>
+  <div class="card q mt12"><p class="f21"><b>2</b> 저항이 10 Ω인 니크롬선에 0.5 A의 전류가 흐를 때 걸린 전압은?</p></div>
+  <div class="answer step">$V=IR=0.5\ \text{A}\times10\ \Omega=5\ \text{V}$</div>
+  <div class="card q mt12"><p class="f21"><b>3</b> 12 V의 전압을 걸었더니 3 A의 전류가 흘렀다. 저항은?</p></div>
+  <div class="answer step">$R=\dfrac{12\ \text{V}}{3\ \text{A}}=4\ \Omega$</div>
+</section>
+
+<!-- ════════ 19. 도체·부도체·반도체 ════════ -->
+<section class="slide" data-sec="1-4 전류, 전압, 저항" data-title="도체, 부도체, 반도체">
+  <h2><span class="no">7</span>도체, 부도체, 반도체</h2>
+  <table class="tight ms2712-tbl">
+    <tr><th>구분</th><th>특징</th><th>예</th></tr>
+    <tr><td><b>도체</b></td><td>저항이 작아 전류가 잘 흐른다.</td><td>금, 은, 구리, 철</td></tr>
+    <tr><td><b>부도체</b></td><td>저항이 커서 전류가 잘 흐르지 않는다.</td><td>유리, 고무, 플라스틱, 종이</td></tr>
+    <tr><td><b>반도체</b></td><td>순수한 상태에서는 전류가 잘 흐르지 않지만 특정 조건이 되면 전류가 흐른다.</td><td>규소, 저마늄</td></tr>
+  </table>
+  <div class="card tip mt16"><p class="f20">대표적인 반도체 물질인 <b>규소</b>는 컴퓨터, 휴대 전화 같은 전자 제품의 반도체 부품 재료로 많이 쓰인다.</p></div>
+</section>
+
+<!-- ════════ 20. 해 보기: 도체·부도체 제품 ════════ -->
+<section class="slide" data-sec="1-4 전류, 전압, 저항" data-title="해 보기: 도체, 부도체를 활용한 제품">
+  <h2><span class="tag ex">해 보기</span>도체, 부도체를 활용한 제품 찾아보기</h2>
+  <div class="card"><p class="f20">우리 주변에서 도체, 부도체를 활용한 제품을 스마트 기기로 조사하고 발표해 보자.</p></div>
+  <div class="row mt12">
+    <div class="col"><div class="card"><h3>도체 활용</h3><p class="f20">정전기 방지 패드<br><span class="ans step">피뢰침, 전력 케이블의 전선</span></p><p class="f19">까닭: 전류가 잘 흐르기 때문</p></div></div>
+    <div class="col"><div class="card"><h3>부도체 활용</h3><p class="f20">절연 장갑<br><span class="ans step">전선의 피복, 플러그 겉면</span></p><p class="f19">까닭: 전류가 잘 흐르지 않기 때문</p></div></div>
+  </div>
+  <div class="card q mt12"><p class="f20"><b>Q</b> 전선은 왜 구리선 겉을 플라스틱으로 감쌀까?</p></div>
+  <div class="answer step">구리(도체)로 전류를 잘 흐르게 하고, 플라스틱(부도체)으로 감싸 전류가 밖으로 새거나 감전되는 것을 막는다.</div>
+</section>
+
+<!-- ════════ 21. 스스로 확인하기 2 ════════ -->
+<section class="slide" data-sec="1-4 전류, 전압, 저항" data-title="스스로 확인하기: 옴의 법칙">
+  <h2><span class="tag q">스스로 확인하기</span>전류, 전압, 저항 사이의 관계</h2>
+  <div class="card q"><p class="f21"><b>1</b> 회로에 흐르는 전류의 세기는 전압의 크기에 (비례, 반비례)한다. <span class="ans step">비례</span></p></div>
+  <div class="card q mt12"><p class="f21"><b>2</b> 전류의 흐름을 방해하는 정도를 (<span class="blank"><span class="step">저항(전기 저항)</span></span>)(이)라고 한다.</p></div>
+  <div class="card q mt12"><p class="f21"><b>3</b> <span class="small">사고력</span> 전기 기구를 만질 때 절연 장갑을 사용하는 까닭은?</p></div>
+  <div class="answer step">절연 장갑은 저항이 커서 전류가 잘 흐르지 않기 때문이다.</div>
+</section>
+
+<!-- ════════ 22. 스스로 평가하기 ════════ -->
+<section class="slide" data-sec="1-4 전류, 전압, 저항" data-title="스스로 평가하기">
+  <h2><span class="tag alt">스스로 평가하기</span>활동을 잘했는지 표시해 보자</h2>
+  <div class="chips col1">
+    <button class="chk">[지식·이해] 전류, 전압, 저항 사이의 관계를 설명할 수 있다.</button>
+    <button class="chk">[과정·기능] 센서와 연결된 프로그램을 활용해 실험 결과를 기록하고 분석했다.</button>
+    <button class="chk">[가치·태도] 탐구를 통해 전류, 전압, 저항 사이의 관계에 대한 궁금증을 해소하려고 했다.</button>
+  </div>
+</section>
+
+<!-- ════════ 23. 개념 다지기 ════════ -->
+<section class="slide" data-sec="1-4 전류, 전압, 저항" data-title="개념 다지기">
+  <h2><span class="tag q">개념 다지기</span>맞으면 ○, 틀리면 ×</h2>
+  <table class="tight">
+    <tr><th>문장</th><th style="width:330px">판단</th></tr>
+    <tr><td>스위치가 열려 있으면 전자가 불규칙하게 움직인다.</td><td style="text-align:center"><span class="ans step">○</span></td></tr>
+    <tr><td>전자는 전류와 같은 방향으로 이동한다.</td><td style="text-align:center"><span class="ans step">× (반대 방향)</span></td></tr>
+    <tr><td>전압의 단위는 A(암페어)이다.</td><td style="text-align:center"><span class="ans step">× (V, 볼트)</span></td></tr>
+    <tr><td>같은 전압에서 저항이 클수록 전류의 세기가 작다.</td><td style="text-align:center"><span class="ans step">○</span></td></tr>
+    <tr><td>규소는 반도체 부품의 재료로 쓰인다.</td><td style="text-align:center"><span class="ans step">○</span></td></tr>
+  </table>
+</section>
+
+<!-- ════════ 24. 정리 ════════ -->
+<section class="slide" data-sec="1-4 전류, 전압, 저항" data-title="정리하기">
+  <h2><span class="tag alt">정리</span>이 단원에서 배운 내용</h2>
+  <div class="row">
+    <div class="col"><div class="card"><h3>전류와 전압</h3><p class="f20">전류: 전하의 흐름 (A)<br>전자 이동은 전류와 반대 방향<br>전압: 전류를 흐르게 하는 능력 (V)</p></div></div>
+    <div class="col"><div class="card"><h3>저항과 옴의 법칙</h3><p class="f20">저항: 전류의 흐름을 방해하는 정도 (Ω)<br>$I=\dfrac{V}{R}$ — 전압에 비례, 저항에 반비례</p></div></div>
+  </div>
+  <div class="card tip mt12"><p class="f20"><b>다음 시간</b> 저항을 직렬, 병렬로 연결하면 전류와 전압은 어떻게 될까?</p></div>
+</section>
