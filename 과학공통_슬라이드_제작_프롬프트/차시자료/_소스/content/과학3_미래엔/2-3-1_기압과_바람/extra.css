@@ -1,0 +1,5 @@
+/* 2-3-1 기압과 바람 — 덱 전용 (.ms3231-) */
+.slide.cover h1.ms3231-h1{font-size:76px}
+.ms3231-btns .btn.on{background:#2E9E6A;color:#fff;border-color:#2E9E6A}
+.ms3231-msg{font-size:20px;line-height:1.5}
+.ms3231-tbl td,.ms3231-tbl th{text-align:center}
