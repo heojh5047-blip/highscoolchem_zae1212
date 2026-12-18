@@ -14,7 +14,7 @@ window.SITE_CONFIG = {
     messagingSenderId: "981600934788",
     appId: "1:981600934788:web:acf80504d136d18859dbd1"
   },
-  ADMIN_EMAILS: ["heojh5047@gmail.com"],
+  ADMIN_EMAILS: ["heojh5047@gmail.com", "k203719@ai.jne.kr"],
   SITE_TITLE: "과학 수업 슬라이드",
   SCHOOL: ""          // 첫 화면 부제(학교 이름 등, 비워도 됨)
 };

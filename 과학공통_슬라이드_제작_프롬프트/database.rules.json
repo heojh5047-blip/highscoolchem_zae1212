@@ -5,20 +5,20 @@
     "decks": {
       ".read": true,
       "$deck": {
-        ".write": "auth != null && auth.token.email_verified == true && auth.token.email == 'heojh5047@gmail.com'",
+        ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'heojh5047@gmail.com' || auth.token.email == 'k203719@ai.jne.kr')",
         ".validate": "newData.hasChildren(['slides', 'updatedAt', 'by']) && newData.child('slides').isString() && newData.child('slides').val().length < 2000000"
       }
     },
     "meta": {
       ".read": true,
       "$deck": {
-        ".write": "auth != null && auth.token.email_verified == true && auth.token.email == 'heojh5047@gmail.com'"
+        ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'heojh5047@gmail.com' || auth.token.email == 'k203719@ai.jne.kr')"
       }
     },
     "backups": {
-      ".read": "auth != null && auth.token.email_verified == true && auth.token.email == 'heojh5047@gmail.com'",
+      ".read": "auth != null && auth.token.email_verified == true && (auth.token.email == 'heojh5047@gmail.com' || auth.token.email == 'k203719@ai.jne.kr')",
       "$deck": {
-        ".write": "auth != null && auth.token.email_verified == true && auth.token.email == 'heojh5047@gmail.com'"
+        ".write": "auth != null && auth.token.email_verified == true && (auth.token.email == 'heojh5047@gmail.com' || auth.token.email == 'k203719@ai.jne.kr')"
       }
     }
   }
