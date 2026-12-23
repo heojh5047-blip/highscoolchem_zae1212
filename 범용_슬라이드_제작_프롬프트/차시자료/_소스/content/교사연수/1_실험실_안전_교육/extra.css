@@ -104,3 +104,8 @@
 .ts1-me-list li b{display:inline-block;width:72px;color:#2E9E6A}
 .ts1-me-chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
 .ts1-me-chips .c{font-size:21px;padding:6px 16px;border-radius:999px;background:#F2F4F7;border:1.5px solid var(--line)}
+.ts1-esc{display:flex;justify-content:center;gap:60px;margin-top:18px}
+.ts1-esc .card{text-align:center;padding:18px 28px;width:340px}
+.ts1-esc img{width:270px;height:270px;display:block;margin:0 auto}
+.ts1-esc h3{font-size:30px;margin:10px 0 2px}
+.ts1-url{font-size:20px;color:var(--muted)}
