@@ -40,5 +40,39 @@ window.DECK_LABS = {
     I('c').addEventListener('input', draw);
     root.querySelector('[data-act="reset"]').addEventListener('click', () => { I('sub').value = 0; setMax(); I('c').value = 9; draw(); });
     setMax(); draw();
+  },
+  // 활동 7 교구 수량 산출(지도안 예시: 29명, 4학생당 1, 목록 8개 중 고장 2개)
+  ts1qty(root, API){
+    const O = k => root.querySelector(`[data-o="${k}"]`), I = k => root.querySelector(`[data-i="${k}"]`);
+    const D = {n: 29, h: 8, b: 2, c: 1};
+    function draw(){
+      const n = +I('n').value, h = +I('h').value, b = Math.min(+I('b').value, h), c = +I('c').value;
+      const min = Math.ceil(n / 4), use = h - b, lack = Math.max(0, min - use), need = min * c;
+      O('n').textContent = n + '명'; O('h').textContent = h + '개'; O('b').textContent = b + '개'; O('c').textContent = c + '학급';
+      O('min').textContent = min + '개';
+      O('use').textContent = use + '개 · 부족 ' + lack + '개';
+      O('use').style.color = lack ? API.COL.plus : API.COL.field;
+      O('msg').textContent = lack ? '목록상으로는 ' + h + '개지만 수업에 쓸 수 있는 것은 ' + use + '개입니다' : '최소 기준량은 채웠습니다';
+      O('need').textContent = need + '개' + (need > use ? ' (부족 ' + (need - use) + '개)' : '');
+    }
+    root.querySelectorAll('input').forEach(i => i.addEventListener('input', draw));
+    root.querySelector('[data-act="reset"]').addEventListener('click', () => { for (const k in D) I(k).value = D[k]; draw(); });
+    draw();
+  },
+  // 활동 8 예산 미션(지도안 가정값, 만 원 단위)
+  ts1budget(root, API){
+    const O = k => root.querySelector(`[data-o="${k}"]`), C = [...root.querySelectorAll('input[type=checkbox]')];
+    const cost = [40, 20, 40, 35];
+    function draw(){
+      const sum = C.reduce((a, c, i) => a + (c.checked ? cost[i] : 0), 0);
+      O('sum').textContent = sum + '만 원';
+      O('sum').style.color = sum > 100 ? API.COL.plus : API.COL.field;
+      O('msg').textContent = sum > 100 ? '예산 초과 — 무엇을 연기하거나 다른 예산으로 돌릴까요?'
+        : sum === 0 ? '항목을 골라 보세요'
+        : !C[0].checked ? '안전장비 보완이 빠졌습니다 — 먼저 검토할까요?' : '남은 예산 ' + (100 - sum) + '만 원';
+    }
+    C.forEach(c => c.addEventListener('change', draw));
+    root.querySelector('[data-act="reset"]').addEventListener('click', () => { C.forEach(c => c.checked = false); draw(); });
+    draw();
   }
 };

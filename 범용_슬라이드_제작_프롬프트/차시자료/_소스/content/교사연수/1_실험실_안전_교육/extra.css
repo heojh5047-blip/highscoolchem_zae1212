@@ -109,3 +109,12 @@
 .ts1-esc img{width:270px;height:270px;display:block;margin:0 auto}
 .ts1-esc h3{font-size:30px;margin:10px 0 2px}
 .ts1-url{font-size:20px;color:var(--muted)}
+.ts1-wcards{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:12px}
+.ts1-wcards .card{padding:12px 14px;min-height:190px}
+.ts1-wcards h3{font-size:22px;margin-bottom:8px}
+.ts1-wcards p{font-size:20px;line-height:1.45;color:#1F6FD1}
+.ts1-bud{display:flex;flex-direction:column;gap:10px}
+.ts1-bud label{display:flex;align-items:center;gap:12px;font-size:23px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:12px 16px;cursor:pointer}
+.ts1-bud input{width:24px;height:24px;accent-color:#2E9E6A}
+.slide td.ts1-blank{height:90px}
+.ts1-bud label p{font-size:23px}
