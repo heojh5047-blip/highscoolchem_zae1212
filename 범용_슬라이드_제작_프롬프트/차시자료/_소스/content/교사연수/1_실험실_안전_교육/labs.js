@@ -16,12 +16,13 @@ window.DECK_LABS = {
     B('reset').addEventListener('click', () => { clearInterval(id); id = 0; left = full; show(); });
     show();
   },
-  // 유해화학물질 판단: 원고 초안 Ⅴ-2 표의 기준함량(%) — 0 = 해당 없음
+  // 유해화학물질 판단: 원고 Ⅰ-5 나 표의 기준함량(%) — 0 = 해당 없음 (선택 순서와 같음)
   ts1hazard(root, API){
     const D = [ // [유독물질, 사고대비물질, 슬라이더 최댓값]
-      [10, 10, 40], [10, 10, 100], [6, 35, 50], [5, 0, 50], [10, 10, 30], [10, 85, 100], [5, 98, 100], [1, 0, 10] ];
+      [10, 10, 40], [10, 10, 100], [6, 35, 50], [5, 0, 50], [5, 0, 50], [10, 10, 30], [10, 85, 100], [5, 98, 100],
+      [1, 0, 10], [1, 0, 10], [0.1, 0, 1], [25, 0, 100] ];
     const O = k => root.querySelector(`[data-o="${k}"]`), I = k => root.querySelector(`[data-i="${k}"]`);
-    const fmt = v => (Math.round(v * 10) / 10).toString();
+    const fmt = v => (Math.round(v * 100) / 100).toString();
     function setMax(){ const d = D[+I('sub').value]; const r = I('c'); r.max = d[2]; r.step = d[2] / 200; if (+r.value > d[2]) r.value = d[2]; }
     function draw(){
       const d = D[+I('sub').value], c = +I('c').value;
