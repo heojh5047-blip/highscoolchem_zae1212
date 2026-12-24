@@ -1,0 +1,336 @@
+<!-- ════════ 1. 표지 ════════ -->
+<section class="slide cover" data-sec="Ⅵ. 생식과 유전" data-title="표지">
+  <div class="cover-text">
+    <div class="kicker">Ⅵ 생식과 유전 › 대단원 마무리</div>
+    <h1 class="ms369-h1">대단원 Ⅵ 마무리</h1>
+    <p class="sub">창의 활동 · 마무리 문항 · 과학 역량 · 과학 글쓰기</p>
+    <p class="meta">중학교 과학3 262–267쪽</p>
+  </div>
+  <svg class="cover-fig" viewBox="0 0 540 540" aria-label="상동염색체 두 쌍과 가상 가족 가계도">
+<circle cx="270" cy="270" r="250" fill="#EEF3F8"/>
+<g transform="translate(170.0,200.0) rotate(0)"><rect x="-17" y="-60.0" width="16" height="120" rx="4" fill="#E57373" stroke="none" stroke-width="0"/><rect x="1" y="-60.0" width="16" height="120" rx="4" fill="#E57373" stroke="none" stroke-width="0"/><circle cx="0.0" cy="0.0" r="4" fill="#333" opacity="1"/></g>
+<g transform="translate(240.0,200.0) rotate(0)"><rect x="-17" y="-60.0" width="16" height="120" rx="4" fill="#5B8DD6" stroke="none" stroke-width="0"/><rect x="1" y="-60.0" width="16" height="120" rx="4" fill="#5B8DD6" stroke="none" stroke-width="0"/><circle cx="0.0" cy="0.0" r="4" fill="#333" opacity="1"/></g>
+<g transform="translate(310.0,220.0) rotate(0)"><rect x="-17" y="-40.0" width="16" height="80" rx="4" fill="#E57373" stroke="none" stroke-width="0"/><rect x="1" y="-40.0" width="16" height="80" rx="4" fill="#E57373" stroke="none" stroke-width="0"/><circle cx="0.0" cy="0.0" r="4" fill="#333" opacity="1"/></g>
+<g transform="translate(370.0,220.0) rotate(0)"><rect x="-17" y="-40.0" width="16" height="80" rx="4" fill="#5B8DD6" stroke="none" stroke-width="0"/><rect x="1" y="-40.0" width="16" height="80" rx="4" fill="#5B8DD6" stroke="none" stroke-width="0"/><circle cx="0.0" cy="0.0" r="4" fill="#333" opacity="1"/></g>
+<rect x="172.0" y="332.0" width="56" height="56" rx="2" fill="#FFFFFF" stroke="#2E2E2E" stroke-width="2.5"/>
+<circle cx="340" cy="360" r="28.0" fill="#5B6B7F" stroke="#2E2E2E" stroke-width="2.5"/>
+<line x1="228.0" y1="360.0" x2="312.0" y2="360.0" stroke="#2E2E2E" stroke-width="4"/>
+<line x1="270.0" y1="360.0" x2="270.0" y2="420.0" stroke="#2E2E2E" stroke-width="4"/>
+<rect x="242.0" y="422.0" width="56" height="56" rx="2" fill="#FFFFFF" stroke="#2E2E2E" stroke-width="2.5"/>
+  </svg>
+</section>
+
+<!-- ════════ 2. 창의 활동 ════════ -->
+<section class="slide" data-sec="Ⅵ 마무리 · 창의 활동" data-title="창의 활동: 블록 코딩으로 멘델의 유전 원리 표현하기">
+  <h2><span class="tag alt">창의 활동</span>블록 코딩으로 멘델의 유전 원리 표현하기</h2>
+  <p class="f20">멘델의 유전 원리를 표현하는 프로그램을 블록 코딩으로 만들면 가상의 교배를 빠르게 여러 번 반복하여 예측되는 교배 결과를 쉽게 확인할 수 있다.</p>
+  <ol class="f19 mt12">
+    <li>표현하고 싶은 유전 원리를 유전형질과 함께 정한다. (예: 완두 씨 모양에서 분리의 법칙)</li>
+    <li>프로그램이 작동하는 과정을 순서대로 정리한다.</li>
+    <li>블록 코딩 도구로 새 작품을 만들고, 부모·자손의 유전자형과 표현형을 저장할 <b>리스트</b>와 <b>변수</b>를 만든다.</li>
+  </ol>
+  <p class="small mt8">리스트는 여러 값을 모아 놓은 목록이고, 변수는 어떤 값을 저장하는 공간이다. 이름은 자유롭게 정할 수 있다.</p>
+</section>
+
+<!-- ════════ 3. 프로그램 순서 ════════ -->
+<section class="slide" data-sec="Ⅵ 마무리 · 창의 활동" data-title="창의 활동: 프로그램 작동 순서">
+  <h2><span class="tag alt">창의 활동</span>프로그램이 작동하는 순서</h2>
+  <div class="stages">
+    <div class="stage"><h3>01 부모의 유전자형 정하기</h3><p class="f19">시작 버튼을 누르면 리스트 '부모 1', '부모 2'에 R, r를 추가한다.</p></div>
+    <div class="stage"><h3>02 대립유전자 전달하기</h3><p class="f19">각 부모 리스트에서 1부터 2 사이의 무작위 수 번째 항목을 골라 '유전자 1', '유전자 2'로 정한다.</p></div>
+    <div class="stage"><h3>03 자손의 유전자형</h3><p class="f19">'유전자 1'과 '유전자 2'를 합친 값을 '자손의 유전자형'으로 정한다.</p></div>
+    <div class="stage"><h3>04 자손의 표현형</h3><p class="f19">'만일 ~(이)라면' 블록으로 RR·Rr(rR)이면 둥글다, rr이면 주름지다로 정한다.</p></div>
+  </div>
+  <p class="f19 mt12">❻ 프로그램에서 표현한 원리를 설명하고, ❼ 친구들과 공유하여 의견을 반영해 개선해 보자.</p>
+  <p class="small">더 해 보기: RR·Rr·rr의 수를 세는 변수를 추가하거나, 형질을 하나 더 넣어 독립의 법칙을 표현할 수도 있다.</p>
+</section>
+
+<!-- ════════ 4. 실험실 A ════════ -->
+<section class="slide" data-sec="Ⅵ 마무리 · 실험실" data-title="실험실: 가상 교배 프로그램 실행하기">
+  <h2><span class="tag ex">실험실</span>가상 교배 프로그램 실행하기</h2>
+  <div class="lab" data-lab="ms369code">
+    <div class="lab-ctl">
+      <p class="small">블록 코딩 프로그램처럼 작동하는 가상 교배기이다. 부모의 유전자형을 고르고 실행해 보자.</p>
+      <p class="small">부모 1 × 부모 2</p>
+      <div class="ms369-btns"><button class="btn" data-o="p0">Rr × Rr</button><button class="btn" data-o="p1">Rr × rr</button><button class="btn" data-o="p2">RR × rr</button></div>
+      <div class="ms369-btns"><button class="btn" data-o="r1">1번 실행</button><button class="btn" data-o="r100">100번 실행</button><button class="btn" data-o="reset">처음으로</button></div>
+      <output class="kind ms369-msg" data-o="msg"></output>
+    </div>
+    <div class="lab-fig" style="width:563px;height:443px">
+      <svg viewBox="0 0 560 440" width="560" height="440" data-audit="skip" aria-label="변수 값과 RR, Rr, rr 개수 막대"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 5. 생각 그물 ════════ -->
+<section class="slide" data-sec="Ⅵ 마무리" data-title="생각 그물로 정리하기">
+  <h2><span class="tag alt">대단원 정리</span>생각 그물로 정리하기</h2>
+  <p class="f19">핵심 단어(염색체, 체세포분열, 감수분열, 발생, 멘델의 유전 원리, 사람의 유전)로 생각 그물을 만들어 공유해 보자.</p>
+  <svg class="fig" viewBox="0 10 680 390" style="width:740px" aria-label="생식과 유전을 중심으로 생식과 유전 두 가지로 뻗은 생각 그물">
+<line x1="130.0" y1="200.0" x2="70.0" y2="50.0" stroke="#B5C4D3" stroke-width="2"/>
+<line x1="130.0" y1="200.0" x2="210.0" y2="50.0" stroke="#B5C4D3" stroke-width="2"/>
+<line x1="130.0" y1="200.0" x2="70.0" y2="350.0" stroke="#B5C4D3" stroke-width="2"/>
+<line x1="130.0" y1="200.0" x2="200.0" y2="350.0" stroke="#B5C4D3" stroke-width="2"/>
+<line x1="530.0" y1="200.0" x2="470.0" y2="50.0" stroke="#B5C4D3" stroke-width="2"/>
+<line x1="530.0" y1="200.0" x2="560.0" y2="350.0" stroke="#B5C4D3" stroke-width="2"/>
+<line x1="330.0" y1="200.0" x2="130.0" y2="200.0" stroke="#5B6B7F" stroke-width="2"/>
+<line x1="330.0" y1="200.0" x2="530.0" y2="200.0" stroke="#5B6B7F" stroke-width="2"/>
+<rect x="269.0" y="182" width="122" height="36" rx="18" fill="#2F6FD0" stroke="#2F6FD0" stroke-width="2"/><text class="tex" x="330" y="206" data-size="19" data-anchor="middle" data-mix="생식과 유전" fill="#FFFFFF"></text>
+<rect x="98.0" y="182" width="64" height="36" rx="18" fill="#E3F4E8" stroke="#2E9E6A" stroke-width="2"/><text class="tex" x="130" y="206" data-size="19" data-anchor="middle" data-mix="생식"></text>
+<rect x="498.0" y="182" width="64" height="36" rx="18" fill="#E3F4E8" stroke="#2E9E6A" stroke-width="2"/><text class="tex" x="530" y="206" data-size="19" data-anchor="middle" data-mix="유전"></text>
+<rect x="29.5" y="32" width="81" height="36" rx="18" fill="#FFFFFF" stroke="#B5C4D3" stroke-width="2"/><text class="tex" x="70" y="56" data-size="17" data-anchor="middle" data-mix="염색체"></text>
+<rect x="152.5" y="32" width="115" height="36" rx="18" fill="#FFFFFF" stroke="#B5C4D3" stroke-width="2"/><text class="tex" x="210" y="56" data-size="17" data-anchor="middle" data-mix="체세포분열"></text>
+<rect x="21.0" y="332" width="98" height="36" rx="18" fill="#FFFFFF" stroke="#B5C4D3" stroke-width="2"/><text class="tex" x="70" y="356" data-size="17" data-anchor="middle" data-mix="감수분열"></text>
+<rect x="168.0" y="332" width="64" height="36" rx="18" fill="#FFFFFF" stroke="#B5C4D3" stroke-width="2"/><text class="tex" x="200" y="356" data-size="17" data-anchor="middle" data-mix="발생"></text>
+<rect x="378.5" y="32" width="183" height="36" rx="18" fill="#FFFFFF" stroke="#B5C4D3" stroke-width="2"/><text class="tex" x="470" y="56" data-size="17" data-anchor="middle" data-mix="멘델의 유전 원리"></text>
+<rect x="494.0" y="332" width="132" height="36" rx="18" fill="#FFFFFF" stroke="#B5C4D3" stroke-width="2"/><text class="tex" x="560" y="356" data-size="17" data-anchor="middle" data-mix="사람의 유전"></text>
+  </svg>
+</section>
+
+<!-- ════════ 6. 문항 1·2 ════════ -->
+<section class="slide" data-sec="Ⅵ 마무리 · 마무리 문항" data-title="마무리 문항 1·2">
+  <h2><span class="tag q">문항 1 · 2</span>세포분열과 염색체</h2>
+  <p class="f19">1. 세포분열에 대한 설명으로 옳은 것을 모두 고르시오.</p>
+  <p class="f19">ㄱ. 다세포생물의 성장은 세포분열을 통해 일어난다.<br>ㄴ. 사람의 정자와 난자는 모두 체세포분열에 의해서만 만들어진다.<br>ㄷ. 하나의 세포가 계속 커지는 것보다 세포분열을 하여 여러 개의 세포로 나누어지는 것이 물질 교환에 유리하다.</p>
+  <p class="f19"><span class="ans step">ㄱ, ㄷ — 정자와 난자는 감수분열로 만들어진다.</span></p>
+  <p class="f19 mt12">2. 분열 중인 세포에서 염색체는 2개의 가닥으로 이루어져 있고, 각각의 가닥을 (㉠)(이)라고 한다. DNA에서 유전정보를 저장하고 있는 부분은 (㉡)이다.</p>
+  <p class="f19"><span class="ans step">㉠ 염색분체, ㉡ 유전자</span></p>
+</section>
+
+<!-- ════════ 7. 문항 3·4 ════════ -->
+<section class="slide" data-sec="Ⅵ 마무리 · 마무리 문항" data-title="마무리 문항 3·4">
+  <h2><span class="tag q">문항 3 · 4</span>꿀벌의 염색체 수 · 체세포분열 관찰</h2>
+  <p class="f19">3. 여왕벌의 난자와 수벌의 정자가 수정한 후 발생하면 암벌(일벌)이, 정자 없이 난자만으로 발생하면 수벌이 태어난다. 여왕벌, 수벌, 암벌의 염색체 수는 같을까?</p>
+  <div class="answer step">여왕벌과 암벌은 난자와 정자의 수정으로 태어나므로 염색체 수가 같고, 수벌은 난자만으로 태어나므로 여왕벌·암벌보다 염색체 수가 적다.</div>
+  <p class="f19 mt12">4. 양파 뿌리 끝의 체세포분열 관찰 과정에서 (가) 아세트올세인 용액을 떨어뜨리는 까닭과 (나) 해부 침으로 뿌리 끝 조각을 잘게 찢는 까닭은?</p>
+  <div class="answer step">(가) 세포의 유전물질(핵, 염색체)을 염색하기 위해 · (나) 세포가 겹치지 않게 펼쳐 잘 관찰하기 위해</div>
+</section>
+
+<!-- ════════ 8. 문항 5·6 ════════ -->
+<section class="slide" data-sec="Ⅵ 마무리 · 마무리 문항" data-title="마무리 문항 5·6">
+  <h2><span class="tag q">문항 5 · 6</span>멘델의 가상 일기 · 분열 중인 세포</h2>
+  <div class="row">
+    <div class="col">
+      <p class="f19">5. 멘델의 가상 일기<br>"순종의 (㉠) 완두와 순종의 주름진 완두를 교배하였더니 잡종 1대는 모두 둥근 완두였다." "잡종 1대를 자가수분한 결과 잡종 2대에서 둥근 완두와 (㉡) 완두가 모두 나왔다."</p>
+      <p class="f19"><span class="ans step">㉠ 둥근, ㉡ 주름진</span></p>
+    </div>
+    <div class="col">
+      <svg class="fig" viewBox="40 20 320 260" style="width:320px" aria-label="염색체 4개가 세포 가운데에 늘어선 체세포분열 중기 세포, 한 염색체의 두 가닥에 ㉠ ㉡ 표시">
+<ellipse cx="200" cy="150" rx="150" ry="120" fill="#F1F7EC" stroke="#2E9E6A" stroke-width="3"/>
+<line x1="200.0" y1="40.0" x2="200.0" y2="260.0" stroke="#9AA5B1" stroke-width="1.5" stroke-dasharray="5 5"/>
+<g transform="translate(200.0,62.0) rotate(0)"><rect x="-11" y="-22.0" width="10" height="44" rx="4" fill="#E57373" stroke="none" stroke-width="0"/><rect x="1" y="-22.0" width="10" height="44" rx="4" fill="#E57373" stroke="none" stroke-width="0"/><circle cx="0.0" cy="0.0" r="4" fill="#333" opacity="1"/></g>
+<g transform="translate(200.0,117.0) rotate(0)"><rect x="-11" y="-22.0" width="10" height="44" rx="4" fill="#5B8DD6" stroke="none" stroke-width="0"/><rect x="1" y="-22.0" width="10" height="44" rx="4" fill="#5B8DD6" stroke="none" stroke-width="0"/><circle cx="0.0" cy="0.0" r="4" fill="#333" opacity="1"/></g>
+<g transform="translate(200.0,172.0) rotate(0)"><rect x="-11" y="-15.0" width="10" height="30" rx="4" fill="#E57373" stroke="none" stroke-width="0"/><rect x="1" y="-15.0" width="10" height="30" rx="4" fill="#E57373" stroke="none" stroke-width="0"/><circle cx="0.0" cy="0.0" r="4" fill="#333" opacity="1"/></g>
+<g transform="translate(200.0,227.0) rotate(0)"><rect x="-11" y="-15.0" width="10" height="30" rx="4" fill="#5B8DD6" stroke="none" stroke-width="0"/><rect x="1" y="-15.0" width="10" height="30" rx="4" fill="#5B8DD6" stroke="none" stroke-width="0"/><circle cx="0.0" cy="0.0" r="4" fill="#333" opacity="1"/></g>
+<line x1="190.0" y1="52.0" x2="120.0" y2="40.0" stroke="#2E2E2E" stroke-width="1.5"/>
+<text class="tex" x="112" y="46" data-size="22" data-anchor="end" data-mix="㉠"></text>
+<line x1="210.0" y1="52.0" x2="280.0" y2="40.0" stroke="#2E2E2E" stroke-width="1.5"/>
+<text class="tex" x="288" y="46" data-size="22" data-anchor="start" data-mix="㉡"></text>
+      </svg>
+      <p class="f19">6. 옳은 것을 모두 고르시오.<br>ㄱ. 체세포분열 중기의 세포이다.<br>ㄴ. 분열 결과 염색체 수가 4개인 딸세포가 만들어진다.<br>ㄷ. ㉠과 ㉡은 각각 부모로부터 하나씩 물려받은 것이다.</p>
+      <p class="f19"><span class="ans step">ㄱ, ㄴ — ㉠과 ㉡은 DNA 복제로 만들어진 염색분체이다.</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 9. 문항 7·8 ════════ -->
+<section class="slide" data-sec="Ⅵ 마무리 · 마무리 문항" data-title="마무리 문항 7·8">
+  <h2><span class="tag q">문항 7 · 8</span>완두의 교배</h2>
+  <div class="row" style="align-items:center">
+    <svg class="fig" viewBox="20 20 300 260" style="width:300px" aria-label="보라색 꽃을 자가수분하여 보라색, 보라색, 흰색 꽃 자손이 나온 그림">
+<text class="tex" x="30" y="60" data-size="19" data-anchor="start" data-mix="어버이"></text>
+<ellipse cx="192.0" cy="55.0" rx="16" ry="11" transform="rotate(0,192.0,55.0)" fill="#8E5BC7" stroke="#2E2E2E" stroke-width="1.2"/><ellipse cx="176.8" cy="75.9" rx="16" ry="11" transform="rotate(72,176.8,75.9)" fill="#8E5BC7" stroke="#2E2E2E" stroke-width="1.2"/><ellipse cx="152.2" cy="67.9" rx="16" ry="11" transform="rotate(144,152.2,67.9)" fill="#8E5BC7" stroke="#2E2E2E" stroke-width="1.2"/><ellipse cx="152.2" cy="42.1" rx="16" ry="11" transform="rotate(216,152.2,42.1)" fill="#8E5BC7" stroke="#2E2E2E" stroke-width="1.2"/><ellipse cx="176.8" cy="34.1" rx="16" ry="11" transform="rotate(288,176.8,34.1)" fill="#8E5BC7" stroke="#2E2E2E" stroke-width="1.2"/><circle cx="170.0" cy="55.0" r="8" fill="#F2C94C" opacity="1"/>
+<text class="tex" x="170" y="105" data-size="18" data-anchor="middle" data-mix="보라색"></text>
+<g data-arw="170,120,170,170,#2E2E2E,2.5"></g>
+<text class="tex" x="185" y="152" data-size="18" data-anchor="start" data-mix="자가수분"></text>
+<text class="tex" x="30" y="215" data-size="19" data-anchor="start" data-mix="자손"></text>
+<ellipse cx="132.0" cy="210.0" rx="16" ry="11" transform="rotate(0,132.0,210.0)" fill="#8E5BC7" stroke="#2E2E2E" stroke-width="1.2"/><ellipse cx="116.8" cy="230.9" rx="16" ry="11" transform="rotate(72,116.8,230.9)" fill="#8E5BC7" stroke="#2E2E2E" stroke-width="1.2"/><ellipse cx="92.2" cy="222.9" rx="16" ry="11" transform="rotate(144,92.2,222.9)" fill="#8E5BC7" stroke="#2E2E2E" stroke-width="1.2"/><ellipse cx="92.2" cy="197.1" rx="16" ry="11" transform="rotate(216,92.2,197.1)" fill="#8E5BC7" stroke="#2E2E2E" stroke-width="1.2"/><ellipse cx="116.8" cy="189.1" rx="16" ry="11" transform="rotate(288,116.8,189.1)" fill="#8E5BC7" stroke="#2E2E2E" stroke-width="1.2"/><circle cx="110.0" cy="210.0" r="8" fill="#F2C94C" opacity="1"/>
+<text class="tex" x="110" y="260" data-size="17" data-anchor="middle" data-mix="보라색"></text>
+<ellipse cx="197.0" cy="210.0" rx="16" ry="11" transform="rotate(0,197.0,210.0)" fill="#8E5BC7" stroke="#2E2E2E" stroke-width="1.2"/><ellipse cx="181.8" cy="230.9" rx="16" ry="11" transform="rotate(72,181.8,230.9)" fill="#8E5BC7" stroke="#2E2E2E" stroke-width="1.2"/><ellipse cx="157.2" cy="222.9" rx="16" ry="11" transform="rotate(144,157.2,222.9)" fill="#8E5BC7" stroke="#2E2E2E" stroke-width="1.2"/><ellipse cx="157.2" cy="197.1" rx="16" ry="11" transform="rotate(216,157.2,197.1)" fill="#8E5BC7" stroke="#2E2E2E" stroke-width="1.2"/><ellipse cx="181.8" cy="189.1" rx="16" ry="11" transform="rotate(288,181.8,189.1)" fill="#8E5BC7" stroke="#2E2E2E" stroke-width="1.2"/><circle cx="175.0" cy="210.0" r="8" fill="#F2C94C" opacity="1"/>
+<text class="tex" x="175" y="260" data-size="17" data-anchor="middle" data-mix="보라색"></text>
+<ellipse cx="262.0" cy="210.0" rx="16" ry="11" transform="rotate(0,262.0,210.0)" fill="#FFFFFF" stroke="#2E2E2E" stroke-width="1.2"/><ellipse cx="246.8" cy="230.9" rx="16" ry="11" transform="rotate(72,246.8,230.9)" fill="#FFFFFF" stroke="#2E2E2E" stroke-width="1.2"/><ellipse cx="222.2" cy="222.9" rx="16" ry="11" transform="rotate(144,222.2,222.9)" fill="#FFFFFF" stroke="#2E2E2E" stroke-width="1.2"/><ellipse cx="222.2" cy="197.1" rx="16" ry="11" transform="rotate(216,222.2,197.1)" fill="#FFFFFF" stroke="#2E2E2E" stroke-width="1.2"/><ellipse cx="246.8" cy="189.1" rx="16" ry="11" transform="rotate(288,246.8,189.1)" fill="#FFFFFF" stroke="#2E2E2E" stroke-width="1.2"/><circle cx="240.0" cy="210.0" r="8" fill="#F2C94C" opacity="1"/>
+<text class="tex" x="240" y="260" data-size="17" data-anchor="middle" data-mix="흰색"></text>
+    </svg>
+    <div class="col">
+      <p class="f19">7. 옳은 것을 모두 고르시오.<br>ㄱ. 어버이의 유전자형은 잡종이다.<br>ㄴ. 완두의 꽃잎 색깔에서 흰색이 우성이다.<br>ㄷ. 자손에서 보라색 꽃 : 흰색 꽃이 1 : 1로 나타난다.</p>
+      <p class="f19"><span class="ans step">ㄱ — 보라색 어버이에게서 흰색이 나왔으므로 보라색이 우성이고 어버이는 잡종이다. 자손은 3 : 1</span></p>
+    </div>
+  </div>
+  <p class="f19 mt8">8. 둥글고 노란색인 완두(RRYY)와 주름지고 초록색인 완두(rryy)를 교배하여 얻은 완두를 자가수분하여 ㉠ 1600개의 완두를 얻었다. ㉠의 표현형에 따른 비율은?</p>
+  <div class="answer step">잡종 1대(RrYy)를 자가수분하면 독립의 법칙에 따라 둥글고 노란색 : 둥글고 초록색 : 주름지고 노란색 : 주름지고 초록색 = 9 : 3 : 3 : 1 (약 900 : 300 : 300 : 100개)</div>
+</section>
+
+<!-- ════════ 10. 문항 9·10 ════════ -->
+<section class="slide" data-sec="Ⅵ 마무리 · 마무리 문항" data-title="마무리 문항 9·10">
+  <h2><span class="tag q">문항 9 · 10</span>사람의 유전</h2>
+  <p class="f19">9. 초파리의 유전과 달리 사람의 유전 현상을 연구하기 어려운 까닭을 두 가지 쓰시오. <span class="ans step">한 세대가 길다 · 자손의 수가 적다 · 자유롭게 교배할 수 없다</span></p>
+  <div class="row mt8" style="align-items:center">
+    <svg class="fig" viewBox="0 10 600 310" style="width:520px" aria-label="가상 집안 미맹 가계도, 구성원 1부터 4">
+<circle cx="150" cy="50" r="20.0" fill="#FFFFFF" stroke="#2E2E2E" stroke-width="2.5"/><text class="tex" x="150" y="94" data-size="19.5" data-anchor="middle" data-mix="1" fill="#2F6FD0"></text>
+<rect x="270.0" y="30.0" width="40" height="40" rx="2" fill="#5B6B7F" stroke="#2E2E2E" stroke-width="2.5"/><text class="tex" x="290" y="94" data-size="19.5" data-anchor="middle" data-mix="2" fill="#2F6FD0"></text>
+<line x1="170.0" y1="50.0" x2="270.0" y2="50.0" stroke="#2E2E2E" stroke-width="2.5"/>
+<line x1="220.0" y1="50.0" x2="220.0" y2="80.0" stroke="#2E2E2E" stroke-width="2.5"/>
+<line x1="160.0" y1="80.0" x2="280.0" y2="80.0" stroke="#2E2E2E" stroke-width="2.5"/>
+<line x1="160.0" y1="80.0" x2="160.0" y2="140.0" stroke="#2E2E2E" stroke-width="2.5"/>
+<line x1="280.0" y1="80.0" x2="280.0" y2="140.0" stroke="#2E2E2E" stroke-width="2.5"/>
+<rect x="140.0" y="140.0" width="40" height="40" rx="2" fill="#FFFFFF" stroke="#2E2E2E" stroke-width="2.5"/><text class="tex" x="160" y="204" data-size="19.5" data-anchor="middle" data-mix="3" fill="#2F6FD0"></text>
+<rect x="260.0" y="140.0" width="40" height="40" rx="2" fill="#5B6B7F" stroke="#2E2E2E" stroke-width="2.5"/>
+<line x1="40.0" y1="160.0" x2="140.0" y2="160.0" stroke="#2E2E2E" stroke-width="2.5"/>
+<circle cx="20" cy="160" r="20.0" fill="#FFFFFF" stroke="#2E2E2E" stroke-width="2.5"/><text class="tex" x="20" y="204" data-size="19.5" data-anchor="middle" data-mix="4" fill="#2F6FD0"></text>
+<line x1="90.0" y1="160.0" x2="90.0" y2="190.0" stroke="#2E2E2E" stroke-width="2.5"/>
+<line x1="50.0" y1="190.0" x2="130.0" y2="190.0" stroke="#2E2E2E" stroke-width="2.5"/>
+<line x1="50.0" y1="190.0" x2="50.0" y2="250.0" stroke="#2E2E2E" stroke-width="2.5"/>
+<line x1="130.0" y1="190.0" x2="130.0" y2="250.0" stroke="#2E2E2E" stroke-width="2.5"/>
+<circle cx="50" cy="270" r="20.0" fill="#FFFFFF" stroke="#2E2E2E" stroke-width="2.5"/>
+<rect x="110.0" y="250.0" width="40" height="40" rx="2" fill="#5B6B7F" stroke="#2E2E2E" stroke-width="2.5"/>
+<rect x="380.0" y="20.0" width="40" height="40" rx="2" fill="#FFFFFF" stroke="#2E2E2E" stroke-width="2.5"/>
+<text class="tex" x="432" y="47" data-size="20" data-anchor="start" data-mix="미맹이 아닌 남자"></text>
+<circle cx="400" cy="100" r="20.0" fill="#FFFFFF" stroke="#2E2E2E" stroke-width="2.5"/>
+<text class="tex" x="432" y="107" data-size="20" data-anchor="start" data-mix="미맹이 아닌 여자"></text>
+<rect x="380.0" y="140.0" width="40" height="40" rx="2" fill="#5B6B7F" stroke="#2E2E2E" stroke-width="2.5"/>
+<text class="tex" x="432" y="167" data-size="20" data-anchor="start" data-mix="미맹 남자"></text>
+    </svg>
+    <div class="col">
+      <p class="f19">10. 가상 집안의 미맹 가계도이다. 옳지 <b>않은</b> 것은?</p>
+      <p class="f19">① 2의 유전자형은 aa이다.<br>② 1, 3, 4는 모두 유전자형이 같다.<br>③ 1은 3에게 대립유전자 A를 물려주었다.<br>④ 미맹이 아닌 경우가 우성이다.<br>⑤ 3과 4의 아이가 미맹이 아닐 확률은 50 %이다.</p>
+      <p class="f19"><span class="ans step">⑤ — 3(Aa) × 4(Aa) → AA : Aa : aa = 1 : 2 : 1, 미맹이 아닐 확률 75 %</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 11. 문항 11 ════════ -->
+<section class="slide" data-sec="Ⅵ 마무리 · 마무리 문항" data-title="마무리 문항 11">
+  <h2><span class="tag q">문항 11</span>ABO식 혈액형 추리</h2>
+  <p class="f19">가상의 가족(아버지, 어머니, 딸, 아들)의 혈액형이다.</p>
+  <table class="tight">
+    <tr><th>구성원</th><td>아버지</td><td>딸</td><td>(가)</td><td>(나)</td></tr>
+    <tr><th>혈액형</th><td>A형</td><td>O형</td><td>B형</td><td>AB형</td></tr>
+  </table>
+  <p class="f19 mt12">(가)와 (나)는 각각 누구인가?</p>
+  <div class="answer step">(가) 어머니, (나) 아들. 어머니가 AB형이라면 O형 딸이 태어날 수 없으므로 어머니는 B형(BO), 아버지는 AO이다. AB형인 (나)는 아들이다.</div>
+</section>
+
+<!-- ════════ 12. 문항 12 ════════ -->
+<section class="slide" data-sec="Ⅵ 마무리 · 과학 역량 키우기" data-title="과학 역량 키우기 12">
+  <h2><span class="tag q">문제 해결 능력</span>12. 세포분열 구분 순서도</h2>
+  <div class="row" style="align-items:center">
+    <svg class="fig" viewBox="150 0 520 370" style="width:500px" aria-label="시작에서 (가) 예이면 난자(정자) 형성, 아니요이면 (나), (나) 예이면 난할, 아니요이면 간세포의 분열">
+<rect x="230" y="10" width="100" height="40" rx="20" fill="#2F6FD0" stroke="none" stroke-width="0"/>
+<text class="tex" x="280" y="37" data-size="19" data-anchor="middle" data-mix="시작" fill="#FFFFFF"></text>
+<g data-arw="280,50,280,80,#2E2E2E,2.5"></g>
+<path d="M280 80 L400 125 L280 170 L160 125 Z" fill="#FFF8E1" stroke="#E0B400" stroke-width="2.5" opacity="1"/>
+<text class="tex" x="280" y="132" data-size="22" data-anchor="middle" data-mix="(가)"></text>
+<g data-arw="400,125,470,125,#2E2E2E,2.5"></g>
+<text class="tex" x="435" y="115" data-size="17" data-anchor="middle" data-mix="예" fill="#5B6B7F"></text>
+<rect x="470" y="105" width="190" height="40" rx="8" fill="#E3F4EA" stroke="#2E9E6A" stroke-width="2"/>
+<text class="tex" x="565" y="131" data-size="18" data-anchor="middle" data-mix="난자(정자) 형성"></text>
+<g data-arw="280,170,280,200,#2E2E2E,2.5"></g>
+<text class="tex" x="294" y="192" data-size="17" data-anchor="start" data-mix="아니요" fill="#5B6B7F"></text>
+<path d="M280 200 L400 245 L280 290 L160 245 Z" fill="#FFF8E1" stroke="#E0B400" stroke-width="2.5" opacity="1"/>
+<text class="tex" x="280" y="252" data-size="22" data-anchor="middle" data-mix="(나)"></text>
+<g data-arw="400,245,470,245,#2E2E2E,2.5"></g>
+<text class="tex" x="435" y="235" data-size="17" data-anchor="middle" data-mix="예" fill="#5B6B7F"></text>
+<rect x="470" y="225" width="190" height="40" rx="8" fill="#E3F4EA" stroke="#2E9E6A" stroke-width="2"/>
+<text class="tex" x="565" y="251" data-size="18" data-anchor="middle" data-mix="난할"></text>
+<g data-arw="280,290,280,320,#2E2E2E,2.5"></g>
+<text class="tex" x="294" y="312" data-size="17" data-anchor="start" data-mix="아니요" fill="#5B6B7F"></text>
+<rect x="185" y="320" width="190" height="40" rx="8" fill="#E3F4EA" stroke="#2E9E6A" stroke-width="2"/>
+<text class="tex" x="280" y="346" data-size="18" data-anchor="middle" data-mix="간세포의 분열"></text>
+    </svg>
+    <div class="col">
+      <p class="f19">(가)와 (나)에 들어갈 구분 기준을 '분리, 세포의 크기, 상동염색체'를 이용해 쓰시오.</p>
+      <p class="f19 mt8">(가) <span class="ans step">상동염색체의 분리가 일어나는가?</span></p>
+      <p class="f19 mt8">(나) <span class="ans step">세포분열을 반복할수록 세포의 크기가 점점 작아지는가?</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 13. 문항 13 ════════ -->
+<section class="slide" data-sec="Ⅵ 마무리 · 과학 역량 키우기" data-title="과학 역량 키우기 13">
+  <h2><span class="tag q">탐구 능력</span>13. 귀지 상태 유전</h2>
+  <div class="row" style="align-items:center">
+    <svg class="fig" viewBox="40 0 520 330" style="width:480px" aria-label="젖은 귀지 어머니의 생식세포 b와 ㉠, 아버지의 생식세포 b와 ㉡, 자녀 (가)~(라)">
+<circle cx="170" cy="40" r="20.0" fill="#C9A26B" stroke="#2E2E2E" stroke-width="2.5"/><text class="tex" x="170" y="84" data-size="19.5" data-anchor="middle" data-mix="어머니" fill="#2F6FD0"></text>
+<rect x="370.0" y="20.0" width="40" height="40" rx="2" fill="#C9A26B" stroke="#2E2E2E" stroke-width="2.5"/><text class="tex" x="390" y="84" data-size="19.5" data-anchor="middle" data-mix="아버지" fill="#2F6FD0"></text>
+<g data-arw="170,82,120,112,#2E2E2E,2"></g>
+<circle cx="120.0" cy="135.0" r="22" fill="#FCE8D5" opacity="1"/>
+<text class="tex" x="120" y="142" data-size="20" data-anchor="middle" data-mix="b"></text>
+<g data-arw="170,82,220,112,#2E2E2E,2"></g>
+<circle cx="220.0" cy="135.0" r="22" fill="#FCE8D5" opacity="1"/>
+<text class="tex" x="220" y="142" data-size="20" data-anchor="middle" data-mix="㉠"></text>
+<g data-arw="390,82,340,112,#2E2E2E,2"></g>
+<circle cx="340.0" cy="135.0" r="22" fill="#DCE8F8" opacity="1"/>
+<text class="tex" x="340" y="142" data-size="20" data-anchor="middle" data-mix="b"></text>
+<g data-arw="390,82,440,112,#2E2E2E,2"></g>
+<circle cx="440.0" cy="135.0" r="22" fill="#DCE8F8" opacity="1"/>
+<text class="tex" x="440" y="142" data-size="20" data-anchor="middle" data-mix="㉡"></text>
+<text class="tex" x="170" y="185" data-size="19" data-anchor="middle" data-mix="난자" fill="#5B6B7F"></text>
+<text class="tex" x="390" y="185" data-size="19" data-anchor="middle" data-mix="정자" fill="#5B6B7F"></text>
+<circle cx="100.0" cy="250.0" r="30" fill="#FFFFFF" opacity="1"/>
+<circle cx="100" cy="250" r="30" fill="none" stroke="#2E2E2E" stroke-width="2"/>
+<text class="tex" x="100" y="257" data-size="18" data-anchor="middle" data-mix="(가)"></text>
+<circle cx="220.0" cy="250.0" r="30" fill="#FFFFFF" opacity="1"/>
+<circle cx="220" cy="250" r="30" fill="none" stroke="#2E2E2E" stroke-width="2"/>
+<text class="tex" x="220" y="257" data-size="18" data-anchor="middle" data-mix="(나)"></text>
+<circle cx="340.0" cy="250.0" r="30" fill="#FFFFFF" opacity="1"/>
+<circle cx="340" cy="250" r="30" fill="none" stroke="#2E2E2E" stroke-width="2"/>
+<text class="tex" x="340" y="257" data-size="18" data-anchor="middle" data-mix="(다)"></text>
+<circle cx="460.0" cy="250.0" r="30" fill="#FFFFFF" opacity="1"/>
+<circle cx="460" cy="250" r="30" fill="none" stroke="#2E2E2E" stroke-width="2"/>
+<text class="tex" x="460" y="257" data-size="18" data-anchor="middle" data-mix="(라)"></text>
+<text class="tex" x="280" y="312" data-size="19" data-anchor="middle" data-mix="수정으로 태어날 수 있는 자녀" fill="#5B6B7F"></text>
+    </svg>
+    <div class="col">
+      <p class="f19">젖은 귀지인 부모의 생식세포 조합으로 태어날 수 있는 자녀 (가)~(라) 중 한 명만 마른 귀지를 가진다. ㉠, ㉡의 대립유전자와, 자녀가 젖은 귀지를 가질 확률은?</p>
+      <p class="f19 mt8"><span class="ans step">㉠ B, ㉡ B</span> — 부모 모두 젖은 귀지(우성)인데 b를 가진 생식세포를 만들므로 둘 다 Bb이다.</p>
+      <p class="f19 mt8"><span class="ans step">부모 모두 Bb → BB, Bb, Bb, bb → 젖은 귀지 75 %</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 14. 과학 글쓰기 ════════ -->
+<section class="slide" data-sec="Ⅵ 마무리 · 과학 글쓰기" data-title="과학 글쓰기: 골수 줄기세포와 적혈구">
+  <h2><span class="tag alt">과학 글쓰기</span>14. 골수 줄기세포와 적혈구</h2>
+  <p class="f19">뼈 안의 골수 줄기세포는 분열하여 적혈구, 백혈구, 혈소판을 만든다. 적혈구는 수명이 약 120일이며 성숙하면서 핵이 사라진다. 건강한 사람은 적혈구 수가 혈액 1 mm³당 400만 개 이상으로 유지된다.</p>
+  <p class="f19 mt8">(1) 골수 줄기세포의 분열은 감수분열과 체세포분열 중 무엇이며, 분열할 때 염색체는 어떻게 행동할까?</p>
+  <div class="answer step f19">체세포분열이다. 각각 2개의 염색분체로 된 46개의 염색체가 세포 가운데에 배열한 뒤 염색분체가 분리되어, 46개의 염색체를 가진 딸세포가 만들어진다.</div>
+  <p class="f19 mt8">(2) 적혈구는 수명이 있는데도 혈액 속 적혈구 수가 일정하게 유지되는 까닭은?</p>
+  <div class="answer step f19">골수 줄기세포는 수명이 길고 계속 세포분열을 할 수 있어 적혈구를 꾸준히 만들어 내기 때문이다.</div>
+</section>
+
+<!-- ════════ 15. 실험실 B ════════ -->
+<section class="slide" data-sec="Ⅵ 마무리 · 실험실" data-title="실험실: Ⅵ 단원 ○× 점검">
+  <h2><span class="tag ex">실험실</span>Ⅵ 단원 ○× 점검</h2>
+  <div class="lab" data-lab="ms369ox">
+    <div class="lab-ctl">
+      <p class="small">문장을 읽고 ○ 또는 ×를 골라 보자.</p>
+      <div class="ms369-btns"><button class="btn" data-o="yes">○</button><button class="btn" data-o="no">×</button><button class="btn" data-o="nx">다음 문제</button><button class="btn" data-o="reset">처음으로</button></div>
+      <output class="kind ms369-msg" data-o="msg"></output>
+    </div>
+    <div class="lab-fig" style="width:563px;height:443px">
+      <svg viewBox="0 0 560 440" width="560" height="440" data-audit="skip" aria-label="○× 문제 카드"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ════════ 16. 스스로 점검 ════════ -->
+<section class="slide" data-sec="Ⅵ 마무리" data-title="스스로 점검하기">
+  <h2><span class="tag q">스스로 점검하기</span>학습한 내용을 생각하며 표시해 보자</h2>
+  <div class="chips col1">
+    <button class="chk">염색체와 유전자의 관계를 설명할 수 있다.</button>
+    <button class="chk">체세포분열과 생식세포 형성 과정을 비교하여 설명할 수 있다.</button>
+    <button class="chk">멘델 유전 실험의 의의와 원리를 설명할 수 있다.</button>
+    <button class="chk">사람의 유전형질이 유전되는 원리를 설명할 수 있다.</button>
+    <button class="chk">세포분열이 필요한 까닭을 표면적과 부피의 관계로 추론했다.</button>
+    <button class="chk">개체 발생 과정을 모형으로 표현했다.</button>
+    <button class="chk">멘델의 유전 원리가 적용되는 유전 현상을 조사하여 협력적으로 소통했다.</button>
+    <button class="chk">사람의 유전형질에 대한 가계도를 분석했다.</button>
+    <button class="chk">생식과 발생 과정에서 생명의 경이로움과 생명 존중의 마음을 가졌다.</button>
+  </div>
+</section>
+
+<!-- ════════ 17. 다음 단원 ════════ -->
+<section class="slide" data-sec="Ⅵ 마무리" data-title="다음 단원 예고">
+  <h2><span class="tag alt">다음 단원</span>Ⅶ 과학과 재해 · 재난</h2>
+  <div class="card"><p class="f22">지진, 태풍, 감염병, 화학 물질 유출 사고 — 재해·재난은 왜 일어나고, 과학은 피해를 줄이는 데 어떻게 도움이 될까?</p></div>
+</section>
